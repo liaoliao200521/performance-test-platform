@@ -1,0 +1,1191 @@
+2025-09-20 15:37:47 [main] INFO  c.p.c.TestExecutionResultControllerTest - Starting TestExecutionResultControllerTest using Java 15.0.1 on linjingdeMacBook-Pro-2.local with PID 77629 (started by hugo in /Users/hugo/Downloads/code_liaoliao/performance-test-platform)
+2025-09-20 15:37:47 [main] DEBUG c.p.c.TestExecutionResultControllerTest - Running with Spring Boot v2.7.14, Spring v5.3.29
+2025-09-20 15:37:47 [main] INFO  c.p.c.TestExecutionResultControllerTest - No active profile set, falling back to 1 default profile: "default"
+2025-09-20 15:37:52 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-09-20 15:37:52 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-09-20 15:37:52 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-09-20 15:37:52 [main] INFO  c.p.c.TestExecutionResultControllerTest - Started TestExecutionResultControllerTest in 6.748 seconds (JVM running for 10.199)
+2025-09-20 15:37:54 [main] INFO  o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-09-20 15:37:54 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-09-20 15:37:54 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-09-20 15:37:54 [main] ERROR c.p.c.DistributedExecutionController - Failed to get registered nodes
+java.lang.RuntimeException: 获取失败
+	at com.performance.engine.manager.DistributedExecutionManager.getRegisteredNodes(DistributedExecutionManager.java:106)
+	at com.performance.controller.DistributedExecutionController.getRegisteredNodes(DistributedExecutionController.java:89)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:205)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:150)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:895)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:808)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1072)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:965)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1006)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:898)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:529)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:883)
+	at org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:623)
+	at org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:167)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:134)
+	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:201)
+	at com.performance.controller.DistributedExecutionControllerTest.testGetRegisteredNodes(DistributedExecutionControllerTest.java:126)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:727)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:217)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:213)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:138)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:68)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:147)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:127)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:90)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:55)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:102)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:54)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:86)
+	at org.junit.platform.launcher.core.DefaultLauncherSession$DelegatingLauncher.execute(DefaultLauncherSession.java:86)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:50)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2025-09-20 15:37:54 [main] INFO  o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-09-20 15:37:54 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-09-20 15:37:54 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2025-09-20 15:37:54 [main] INFO  c.p.c.DistributedExecutionController - Registering distributed node: node-1 at localhost:8081
+2025-09-20 15:37:54 [main] INFO  c.p.c.DistributedExecutionController - Registering distributed node: node-2 at localhost:8082
+2025-09-20 15:37:54 [main] ERROR c.p.c.DistributedExecutionController - Failed to register distributed node: node-2 at localhost:8082
+java.lang.RuntimeException: 注册失败
+	at com.performance.engine.manager.DistributedExecutionManager.registerNode(DistributedExecutionManager.java:89)
+	at com.performance.controller.DistributedExecutionController.registerNode(DistributedExecutionController.java:40)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:205)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:150)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:895)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:808)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1072)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:965)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1006)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:909)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:555)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:883)
+	at org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:623)
+	at org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:167)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:134)
+	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:201)
+	at com.performance.controller.DistributedExecutionControllerTest.testRegisterNode(DistributedExecutionControllerTest.java:69)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:727)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:217)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:213)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:138)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:68)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:147)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:127)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:90)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:55)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:102)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:54)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:86)
+	at org.junit.platform.launcher.core.DefaultLauncherSession$DelegatingLauncher.execute(DefaultLauncherSession.java:86)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:50)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2025-09-20 15:37:54 [main] INFO  o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-09-20 15:37:54 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-09-20 15:37:54 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-09-20 15:37:54 [main] INFO  c.p.c.DistributedExecutionController - Unregistering distributed node: node-1
+2025-09-20 15:37:54 [main] INFO  c.p.c.DistributedExecutionController - Unregistering distributed node: node-2
+2025-09-20 15:37:54 [main] ERROR c.p.c.DistributedExecutionController - Failed to unregister distributed node: node-2
+java.lang.RuntimeException: 注销失败
+	at com.performance.engine.manager.DistributedExecutionManager.unregisterNode(DistributedExecutionManager.java:98)
+	at com.performance.controller.DistributedExecutionController.unregisterNode(DistributedExecutionController.java:65)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:205)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:150)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:895)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:808)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1072)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:965)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1006)
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:909)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:555)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:883)
+	at org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:623)
+	at org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:167)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:134)
+	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:201)
+	at com.performance.controller.DistributedExecutionControllerTest.testUnregisterNode(DistributedExecutionControllerTest.java:95)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:727)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:217)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:213)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:138)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:68)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:147)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:127)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:90)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:55)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:102)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:54)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:86)
+	at org.junit.platform.launcher.core.DefaultLauncherSession$DelegatingLauncher.execute(DefaultLauncherSession.java:86)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:50)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2025-09-20 15:37:54 [main] INFO  o.s.mock.web.MockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-09-20 15:37:54 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-09-20 15:37:54 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2025-09-20 15:37:54 [main] ERROR c.p.c.DistributedExecutionController - Failed to check node availability: node-3
+java.lang.RuntimeException: 检查失败
+	at com.performance.engine.manager.DistributedExecutionManager.isNodeAvailable(DistributedExecutionManager.java:113)
+	at com.performance.controller.DistributedExecutionController.isNodeAvailable(DistributedExecutionController.java:113)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:205)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:150)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:895)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:808)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1072)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:965)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1006)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:898)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:529)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:883)
+	at org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72)
+	at javax.servlet.http.HttpServlet.service(HttpServlet.java:623)
+	at org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:167)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:134)
+	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:201)
+	at com.performance.controller.DistributedExecutionControllerTest.testIsNodeAvailable(DistributedExecutionControllerTest.java:157)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:727)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:217)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:213)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:138)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:68)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:147)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:127)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:90)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:55)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:102)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:54)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:86)
+	at org.junit.platform.launcher.core.DefaultLauncherSession$DelegatingLauncher.execute(DefaultLauncherSession.java:86)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:50)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2025-09-20 15:37:54 [main] INFO  o.s.b.t.a.w.s.WebMvcTestContextBootstrapper - Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.performance.controller.TestScenarioControllerTest], using SpringBootContextLoader
+2025-09-20 15:37:54 [main] INFO  o.s.t.c.s.AbstractContextLoader - Could not detect default resource locations for test class [com.performance.controller.TestScenarioControllerTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+2025-09-20 15:37:54 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.performance.controller.TestScenarioControllerTest]: TestScenarioControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-09-20 15:37:54 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.performance.PerformanceTestPlatformApplication for test class com.performance.controller.TestScenarioControllerTest
+2025-09-20 15:37:54 [main] INFO  o.s.b.t.a.w.s.WebMvcTestContextBootstrapper - Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+2025-09-20 15:37:54 [main] INFO  o.s.b.t.a.w.s.WebMvcTestContextBootstrapper - Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@4895e8f6, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@62808e9e, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@58b03029, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@539dd2d0, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@3428420d, org.springframework.test.context.support.DirtiesContextTestExecutionListener@523ade68, org.springframework.test.context.transaction.TransactionalTestExecutionListener@b529d7e, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@3664c596, org.springframework.test.context.event.EventPublishingTestExecutionListener@40aad17d, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@44e79e9e, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@5bc14211, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@4b99648a, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@5d2e65bd, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@254513e8, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@74450c9b]
+2025-09-20 15:37:54 [main] INFO  c.p.c.TestScenarioControllerTest - Starting TestScenarioControllerTest using Java 15.0.1 on linjingdeMacBook-Pro-2.local with PID 77629 (started by hugo in /Users/hugo/Downloads/code_liaoliao/performance-test-platform)
+2025-09-20 15:37:54 [main] DEBUG c.p.c.TestScenarioControllerTest - Running with Spring Boot v2.7.14, Spring v5.3.29
+2025-09-20 15:37:54 [main] INFO  c.p.c.TestScenarioControllerTest - No active profile set, falling back to 1 default profile: "default"
+2025-09-20 15:37:56 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-09-20 15:37:56 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-09-20 15:37:56 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2025-09-20 15:37:56 [main] INFO  c.p.c.TestScenarioControllerTest - Started TestScenarioControllerTest in 1.482 seconds (JVM running for 13.517)
+2025-09-20 15:37:56 [main] INFO  c.p.c.TestScenarioController - Deleting test scenario: 1
+2025-09-20 15:37:56 [main] INFO  c.p.c.TestScenarioController - Creating test scenario: Test Scenario
+2025-09-20 15:37:56 [main] DEBUG c.p.c.TestScenarioController - Fetching all test scenarios
+2025-09-20 15:37:56 [main] DEBUG c.p.c.TestScenarioController - Searching test scenarios by name: test
+2025-09-20 15:37:56 [main] DEBUG c.p.c.TestScenarioController - Fetching test scenario by ID: 1
+2025-09-20 15:37:56 [main] INFO  c.p.c.TestScenarioController - Copying test scenario: 1
+2025-09-20 15:37:56 [main] DEBUG c.p.c.TestScenarioController - Fetching test scenario by ID: 1
+2025-09-20 15:37:56 [main] INFO  c.p.c.TestScenarioController - Updating test scenario: 1
+2025-09-20 15:37:56 [main] INFO  o.s.b.t.a.w.s.WebMvcTestContextBootstrapper - Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.performance.controller.PerformanceReportControllerTest], using SpringBootContextLoader
+2025-09-20 15:37:56 [main] INFO  o.s.t.c.s.AbstractContextLoader - Could not detect default resource locations for test class [com.performance.controller.PerformanceReportControllerTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+2025-09-20 15:37:56 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.performance.controller.PerformanceReportControllerTest]: PerformanceReportControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-09-20 15:37:56 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.performance.PerformanceTestPlatformApplication for test class com.performance.controller.PerformanceReportControllerTest
+2025-09-20 15:37:56 [main] INFO  o.s.b.t.a.w.s.WebMvcTestContextBootstrapper - Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+2025-09-20 15:37:56 [main] INFO  o.s.b.t.a.w.s.WebMvcTestContextBootstrapper - Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@6765b6a2, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@75c589f2, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@6db04a6, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@8f374de, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@426913c4, org.springframework.test.context.support.DirtiesContextTestExecutionListener@1bba9862, org.springframework.test.context.transaction.TransactionalTestExecutionListener@451a4187, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@565c887e, org.springframework.test.context.event.EventPublishingTestExecutionListener@5c215642, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@1317ac2c, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@416c1b0, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@363ba634, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@60fe75f7, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@4e26c308, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@7c8f803d]
+2025-09-20 15:37:56 [main] INFO  c.p.c.PerformanceReportControllerTest - Starting PerformanceReportControllerTest using Java 15.0.1 on linjingdeMacBook-Pro-2.local with PID 77629 (started by hugo in /Users/hugo/Downloads/code_liaoliao/performance-test-platform)
+2025-09-20 15:37:56 [main] DEBUG c.p.c.PerformanceReportControllerTest - Running with Spring Boot v2.7.14, Spring v5.3.29
+2025-09-20 15:37:56 [main] INFO  c.p.c.PerformanceReportControllerTest - No active profile set, falling back to 1 default profile: "default"
+2025-09-20 15:37:57 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-09-20 15:37:57 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-09-20 15:37:57 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-09-20 15:37:57 [main] INFO  c.p.c.PerformanceReportControllerTest - Started PerformanceReportControllerTest in 1.305 seconds (JVM running for 15.314)
+2025-09-20 15:37:57 [main] ERROR c.p.c.PerformanceReportController - 查找报告失败: Report not found with ID: 1
+2025-09-20 15:37:58 [main] INFO  o.s.b.t.a.w.s.WebMvcTestContextBootstrapper - Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.performance.controller.PerformanceTrendControllerTest], using SpringBootContextLoader
+2025-09-20 15:37:58 [main] INFO  o.s.t.c.s.AbstractContextLoader - Could not detect default resource locations for test class [com.performance.controller.PerformanceTrendControllerTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+2025-09-20 15:37:58 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.performance.controller.PerformanceTrendControllerTest]: PerformanceTrendControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-09-20 15:37:58 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.performance.PerformanceTestPlatformApplication for test class com.performance.controller.PerformanceTrendControllerTest
+2025-09-20 15:37:58 [main] INFO  o.s.b.t.a.w.s.WebMvcTestContextBootstrapper - Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+2025-09-20 15:37:58 [main] INFO  o.s.b.t.a.w.s.WebMvcTestContextBootstrapper - Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@47fce2c4, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@3810806c, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@2b76ecd5, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@7bd7c4cf, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@5b9df3b3, org.springframework.test.context.support.DirtiesContextTestExecutionListener@67b20b4c, org.springframework.test.context.transaction.TransactionalTestExecutionListener@7bbe532b, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@3e0a112f, org.springframework.test.context.event.EventPublishingTestExecutionListener@abe7d36, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@7da1ef46, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@740fccd2, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@1ae23815, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@63ccb1b2, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@1165a952, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@1b868ef0]
+2025-09-20 15:37:58 [main] INFO  c.p.c.PerformanceTrendControllerTest - Starting PerformanceTrendControllerTest using Java 15.0.1 on linjingdeMacBook-Pro-2.local with PID 77629 (started by hugo in /Users/hugo/Downloads/code_liaoliao/performance-test-platform)
+2025-09-20 15:37:58 [main] DEBUG c.p.c.PerformanceTrendControllerTest - Running with Spring Boot v2.7.14, Spring v5.3.29
+2025-09-20 15:37:58 [main] INFO  c.p.c.PerformanceTrendControllerTest - No active profile set, falling back to 1 default profile: "default"
+2025-09-20 15:37:59 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-09-20 15:37:59 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-09-20 15:37:59 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-09-20 15:37:59 [main] INFO  c.p.c.PerformanceTrendControllerTest - Started PerformanceTrendControllerTest in 1.062 seconds (JVM running for 16.731)
+2025-09-20 15:37:59 [main] WARN  o.s.w.s.m.s.DefaultHandlerExceptionResolver - Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<com.performance.model.PerformanceTrend> com.performance.controller.PerformanceTrendController.saveTrend(com.performance.model.PerformanceTrend) with 2 errors: [Field error in object 'performanceTrend' on field 'analysisEndTime': rejected value [null]; codes [NotNull.performanceTrend.analysisEndTime,NotNull.analysisEndTime,NotNull.java.time.LocalDateTime,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [performanceTrend.analysisEndTime,analysisEndTime]; arguments []; default message [analysisEndTime]]; default message [分析结束时间不能为空]] [Field error in object 'performanceTrend' on field 'analysisStartTime': rejected value [null]; codes [NotNull.performanceTrend.analysisStartTime,NotNull.analysisStartTime,NotNull.java.time.LocalDateTime,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [performanceTrend.analysisStartTime,analysisStartTime]; arguments []; default message [analysisStartTime]]; default message [分析开始时间不能为空]] ]
+2025-09-20 15:37:59 [main] INFO  o.s.b.t.a.w.s.WebMvcTestContextBootstrapper - Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.performance.controller.ExperienceRepositoryControllerTest], using SpringBootContextLoader
+2025-09-20 15:37:59 [main] INFO  o.s.t.c.s.AbstractContextLoader - Could not detect default resource locations for test class [com.performance.controller.ExperienceRepositoryControllerTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+2025-09-20 15:37:59 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.performance.controller.ExperienceRepositoryControllerTest]: ExperienceRepositoryControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-09-20 15:37:59 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.performance.PerformanceTestPlatformApplication for test class com.performance.controller.ExperienceRepositoryControllerTest
+2025-09-20 15:37:59 [main] INFO  o.s.b.t.a.w.s.WebMvcTestContextBootstrapper - Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+2025-09-20 15:37:59 [main] INFO  o.s.b.t.a.w.s.WebMvcTestContextBootstrapper - Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@1d01fa0c, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@44bd7f24, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@6e3acd7, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@55b78dad, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@47f4dc8d, org.springframework.test.context.support.DirtiesContextTestExecutionListener@689fcf08, org.springframework.test.context.transaction.TransactionalTestExecutionListener@738153d8, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@1a3272e0, org.springframework.test.context.event.EventPublishingTestExecutionListener@7bc3c59f, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@6db2a260, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@1454339d, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@1df8e685, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@78723798, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@ab3b54, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@35d62807]
+2025-09-20 15:37:59 [main] INFO  c.p.c.ExperienceRepositoryControllerTest - Starting ExperienceRepositoryControllerTest using Java 15.0.1 on linjingdeMacBook-Pro-2.local with PID 77629 (started by hugo in /Users/hugo/Downloads/code_liaoliao/performance-test-platform)
+2025-09-20 15:37:59 [main] DEBUG c.p.c.ExperienceRepositoryControllerTest - Running with Spring Boot v2.7.14, Spring v5.3.29
+2025-09-20 15:37:59 [main] INFO  c.p.c.ExperienceRepositoryControllerTest - No active profile set, falling back to 1 default profile: "default"
+2025-09-20 15:38:00 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-09-20 15:38:00 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-09-20 15:38:00 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2025-09-20 15:38:00 [main] INFO  c.p.c.ExperienceRepositoryControllerTest - Started ExperienceRepositoryControllerTest in 0.823 seconds (JVM running for 17.829)
+2025-09-20 15:38:00 [main] ERROR c.p.c.ExperienceRepositoryController - 查找经验失败: Experience not found
+2025-09-20 15:38:00 [main] INFO  o.s.b.t.a.w.s.WebMvcTestContextBootstrapper - Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.performance.controller.ReportTemplateControllerTest], using SpringBootContextLoader
+2025-09-20 15:38:00 [main] INFO  o.s.t.c.s.AbstractContextLoader - Could not detect default resource locations for test class [com.performance.controller.ReportTemplateControllerTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+2025-09-20 15:38:00 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.performance.controller.ReportTemplateControllerTest]: ReportTemplateControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-09-20 15:38:00 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.performance.PerformanceTestPlatformApplication for test class com.performance.controller.ReportTemplateControllerTest
+2025-09-20 15:38:00 [main] INFO  o.s.b.t.a.w.s.WebMvcTestContextBootstrapper - Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+2025-09-20 15:38:00 [main] INFO  o.s.b.t.a.w.s.WebMvcTestContextBootstrapper - Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@cc3fc5c, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@2aac60b, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@173602c0, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@fdeec12, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@1cecd0a9, org.springframework.test.context.support.DirtiesContextTestExecutionListener@4822d7a1, org.springframework.test.context.transaction.TransactionalTestExecutionListener@6fa5fc67, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@17e323fd, org.springframework.test.context.event.EventPublishingTestExecutionListener@6df0d030, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@33319df0, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@73b71935, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@7d453075, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@16df0ebd, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@29becf8b, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@628b1538]
+2025-09-20 15:38:00 [main] INFO  c.p.c.ReportTemplateControllerTest - Starting ReportTemplateControllerTest using Java 15.0.1 on linjingdeMacBook-Pro-2.local with PID 77629 (started by hugo in /Users/hugo/Downloads/code_liaoliao/performance-test-platform)
+2025-09-20 15:38:00 [main] DEBUG c.p.c.ReportTemplateControllerTest - Running with Spring Boot v2.7.14, Spring v5.3.29
+2025-09-20 15:38:00 [main] INFO  c.p.c.ReportTemplateControllerTest - No active profile set, falling back to 1 default profile: "default"
+2025-09-20 15:38:01 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-09-20 15:38:01 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-09-20 15:38:01 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-09-20 15:38:01 [main] INFO  c.p.c.ReportTemplateControllerTest - Started ReportTemplateControllerTest in 1.167 seconds (JVM running for 19.224)
+2025-09-20 15:38:02 [main] ERROR c.p.c.ReportTemplateController - 查找模板失败: Template not found with ID: 1
+2025-09-20 15:38:02 [main] INFO  o.s.b.t.a.w.s.WebMvcTestContextBootstrapper - Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.performance.controller.TestReportControllerTest], using SpringBootContextLoader
+2025-09-20 15:38:02 [main] INFO  o.s.t.c.s.AbstractContextLoader - Could not detect default resource locations for test class [com.performance.controller.TestReportControllerTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+2025-09-20 15:38:02 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.performance.controller.TestReportControllerTest]: TestReportControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-09-20 15:38:02 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.performance.PerformanceTestPlatformApplication for test class com.performance.controller.TestReportControllerTest
+2025-09-20 15:38:02 [main] INFO  o.s.b.t.a.w.s.WebMvcTestContextBootstrapper - Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+2025-09-20 15:38:02 [main] INFO  o.s.b.t.a.w.s.WebMvcTestContextBootstrapper - Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@54d0d561, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@489a722d, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@3448a248, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@8788194, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@5a513627, org.springframework.test.context.support.DirtiesContextTestExecutionListener@41413c5a, org.springframework.test.context.transaction.TransactionalTestExecutionListener@306a9cd8, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@7c52df60, org.springframework.test.context.event.EventPublishingTestExecutionListener@2fe12ec3, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@678a7489, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@3e2a8fc, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@6921ce3f, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@4f1072ee, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@7b0a69b9, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@6d398b6c]
+2025-09-20 15:38:02 [main] INFO  c.p.c.TestReportControllerTest - Starting TestReportControllerTest using Java 15.0.1 on linjingdeMacBook-Pro-2.local with PID 77629 (started by hugo in /Users/hugo/Downloads/code_liaoliao/performance-test-platform)
+2025-09-20 15:38:02 [main] DEBUG c.p.c.TestReportControllerTest - Running with Spring Boot v2.7.14, Spring v5.3.29
+2025-09-20 15:38:02 [main] INFO  c.p.c.TestReportControllerTest - No active profile set, falling back to 1 default profile: "default"
+2025-09-20 15:38:03 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-09-20 15:38:03 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-09-20 15:38:03 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-09-20 15:38:03 [main] INFO  c.p.c.TestReportControllerTest - Started TestReportControllerTest in 1.31 seconds (JVM running for 21.052)
+2025-09-20 15:38:03 [main] INFO  o.s.b.t.a.w.s.WebMvcTestContextBootstrapper - Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.performance.controller.PerformanceMetricControllerTest], using SpringBootContextLoader
+2025-09-20 15:38:03 [main] INFO  o.s.t.c.s.AbstractContextLoader - Could not detect default resource locations for test class [com.performance.controller.PerformanceMetricControllerTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+2025-09-20 15:38:03 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.performance.controller.PerformanceMetricControllerTest]: PerformanceMetricControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-09-20 15:38:03 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.performance.PerformanceTestPlatformApplication for test class com.performance.controller.PerformanceMetricControllerTest
+2025-09-20 15:38:03 [main] INFO  o.s.b.t.a.w.s.WebMvcTestContextBootstrapper - Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+2025-09-20 15:38:03 [main] INFO  o.s.b.t.a.w.s.WebMvcTestContextBootstrapper - Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@41e156ee, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@24e6bd00, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@5522f9b, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@70bbc163, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@3b26afbc, org.springframework.test.context.support.DirtiesContextTestExecutionListener@2ab91b65, org.springframework.test.context.transaction.TransactionalTestExecutionListener@3e03d75e, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@109db924, org.springframework.test.context.event.EventPublishingTestExecutionListener@1ec8afc4, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@7cc8fd4b, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@5c516cab, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@21f8aa9c, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@7a1587e8, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@410c1f44, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@16ef07fa]
+2025-09-20 15:38:04 [main] INFO  c.p.c.PerformanceMetricControllerTest - Starting PerformanceMetricControllerTest using Java 15.0.1 on linjingdeMacBook-Pro-2.local with PID 77629 (started by hugo in /Users/hugo/Downloads/code_liaoliao/performance-test-platform)
+2025-09-20 15:38:04 [main] DEBUG c.p.c.PerformanceMetricControllerTest - Running with Spring Boot v2.7.14, Spring v5.3.29
+2025-09-20 15:38:04 [main] INFO  c.p.c.PerformanceMetricControllerTest - No active profile set, falling back to 1 default profile: "default"
+2025-09-20 15:38:04 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-09-20 15:38:04 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-09-20 15:38:04 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-09-20 15:38:04 [main] INFO  c.p.c.PerformanceMetricControllerTest - Started PerformanceMetricControllerTest in 1.068 seconds (JVM running for 22.423)
+2025-09-20 15:38:05 [main] INFO  o.s.b.t.a.w.s.WebMvcTestContextBootstrapper - Neither @ContextConfiguration nor @ContextHierarchy found for test class [com.performance.controller.PerformanceComparisonControllerTest], using SpringBootContextLoader
+2025-09-20 15:38:05 [main] INFO  o.s.t.c.s.AbstractContextLoader - Could not detect default resource locations for test class [com.performance.controller.PerformanceComparisonControllerTest]: no resource found for suffixes {-context.xml, Context.groovy}.
+2025-09-20 15:38:05 [main] INFO  o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.performance.controller.PerformanceComparisonControllerTest]: PerformanceComparisonControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2025-09-20 15:38:05 [main] INFO  o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.performance.PerformanceTestPlatformApplication for test class com.performance.controller.PerformanceComparisonControllerTest
+2025-09-20 15:38:05 [main] INFO  o.s.b.t.a.w.s.WebMvcTestContextBootstrapper - Loaded default TestExecutionListener class names from location [META-INF/spring.factories]: [org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener, org.springframework.test.context.web.ServletTestExecutionListener, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener, org.springframework.test.context.event.ApplicationEventsTestExecutionListener, org.springframework.test.context.support.DependencyInjectionTestExecutionListener, org.springframework.test.context.support.DirtiesContextTestExecutionListener, org.springframework.test.context.transaction.TransactionalTestExecutionListener, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener, org.springframework.test.context.event.EventPublishingTestExecutionListener]
+2025-09-20 15:38:05 [main] INFO  o.s.b.t.a.w.s.WebMvcTestContextBootstrapper - Using TestExecutionListeners: [org.springframework.test.context.web.ServletTestExecutionListener@122e2306, org.springframework.test.context.support.DirtiesContextBeforeModesTestExecutionListener@342615e2, org.springframework.test.context.event.ApplicationEventsTestExecutionListener@72548e3c, org.springframework.boot.test.mock.mockito.MockitoTestExecutionListener@24a024c8, org.springframework.boot.test.autoconfigure.SpringBootDependencyInjectionTestExecutionListener@47f50549, org.springframework.test.context.support.DirtiesContextTestExecutionListener@43f88150, org.springframework.test.context.transaction.TransactionalTestExecutionListener@158bd27d, org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener@30282260, org.springframework.test.context.event.EventPublishingTestExecutionListener@5f18a661, org.springframework.boot.test.mock.mockito.ResetMocksTestExecutionListener@58ed5ed3, org.springframework.boot.test.autoconfigure.restdocs.RestDocsTestExecutionListener@133e7789, org.springframework.boot.test.autoconfigure.web.client.MockRestServiceServerResetTestExecutionListener@62f47cac, org.springframework.boot.test.autoconfigure.web.servlet.MockMvcPrintOnlyOnFailureTestExecutionListener@7845f53d, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverTestExecutionListener@4a6c3720, org.springframework.boot.test.autoconfigure.webservices.client.MockWebServiceServerTestExecutionListener@2a8e93db]
+2025-09-20 15:38:05 [main] INFO  c.p.c.PerformanceComparisonControllerTest - Starting PerformanceComparisonControllerTest using Java 15.0.1 on linjingdeMacBook-Pro-2.local with PID 77629 (started by hugo in /Users/hugo/Downloads/code_liaoliao/performance-test-platform)
+2025-09-20 15:38:05 [main] DEBUG c.p.c.PerformanceComparisonControllerTest - Running with Spring Boot v2.7.14, Spring v5.3.29
+2025-09-20 15:38:05 [main] INFO  c.p.c.PerformanceComparisonControllerTest - No active profile set, falling back to 1 default profile: "default"
+2025-09-20 15:38:06 [main] INFO  o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2025-09-20 15:38:06 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2025-09-20 15:38:06 [main] INFO  o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2025-09-20 15:38:06 [main] INFO  c.p.c.PerformanceComparisonControllerTest - Started PerformanceComparisonControllerTest in 1.275 seconds (JVM running for 24.175)
+2025-09-20 15:38:07 [main] INFO  c.p.service.impl.AlertServiceImpl - Creating alert: 响应时间过高
+2025-09-20 15:38:07 [main] DEBUG c.p.service.impl.AlertServiceImpl - Evaluating rules for metric: response_time = 5000.0
+2025-09-20 15:38:07 [main] WARN  c.p.service.impl.AlertServiceImpl - Alert triggered: 响应时间告警规则 for metric response_time = 5000.0
+2025-09-20 15:38:07 [main] INFO  c.p.service.impl.AlertServiceImpl - Alert 1 resolved with notes: 问题已解决
+2025-09-20 15:38:07 [main] INFO  c.p.service.impl.AlertServiceImpl - Batch acknowledged 3 alerts by admin
+2025-09-20 15:38:07 [main] INFO  c.p.service.impl.AlertServiceImpl - Alert 1 acknowledged by admin
+2025-09-20 15:38:07 [main] DEBUG c.p.service.impl.AlertServiceImpl - Evaluating rules for metric: response_time = 1500.0
+2025-09-20 15:38:07 [main] WARN  c.p.service.impl.AlertServiceImpl - Alert triggered: 响应时间告警规则 for metric response_time = 1500.0
+2025-09-20 15:38:07 [main] DEBUG c.p.service.impl.AlertServiceImpl - Evaluating rules for metric: response_time = 1000.0
+2025-09-20 15:38:07 [main] DEBUG c.p.service.impl.AlertServiceImpl - Evaluating rules for metric: response_time = 500.0
+2025-09-20 15:38:07 [main] DEBUG c.p.service.impl.AlertServiceImpl - Evaluating rules for metric: response_time = 5000.0
+2025-09-20 15:38:07 [main] WARN  c.p.service.impl.AlertServiceImpl - Alert triggered: rule1 for metric response_time = 5000.0
+2025-09-20 15:38:07 [main] WARN  c.p.service.impl.AlertServiceImpl - Alert triggered: rule2 for metric response_time = 5000.0
+2025-09-20 15:38:07 [main] DEBUG c.p.service.impl.AlertServiceImpl - Evaluating rules for metric: response_time = 5000.0
+2025-09-20 15:38:07 [main] INFO  c.p.service.impl.AlertServiceImpl - Sending alert notification: 响应时间过高
+2025-09-20 15:38:07 [main] DEBUG c.p.service.impl.AlertServiceImpl - Evaluating rules for metric: response_time = 500.0
+2025-09-20 15:38:07 [main] WARN  c.p.service.impl.AlertServiceImpl - Alert triggered: 响应时间告警规则 for metric response_time = 500.0
+2025-09-20 15:38:07 [main] DEBUG c.p.service.impl.AlertServiceImpl - Evaluating rules for metric: response_time = 1000.0
+2025-09-20 15:38:07 [main] DEBUG c.p.service.impl.AlertServiceImpl - Evaluating rules for metric: response_time = 1500.0
+2025-09-20 15:38:07 [main] DEBUG c.p.service.impl.AlertServiceImpl - Evaluating rules for metric: response_time = 500.0
+2025-09-20 15:38:07 [main] DEBUG c.p.service.impl.AlertServiceImpl - Evaluating rules for metric: response_time = 1000.0
+2025-09-20 15:38:07 [main] WARN  c.p.service.impl.AlertServiceImpl - Alert triggered: 响应时间告警规则 for metric response_time = 1000.0
+2025-09-20 15:38:07 [main] DEBUG c.p.service.impl.AlertServiceImpl - Evaluating rules for metric: response_time = 1001.0
+2025-09-20 15:38:07 [main] DEBUG c.p.service.impl.AlertServiceImpl - Evaluating rules for metric: response_time = 999.0
+2025-09-20 15:38:07 [main] INFO  c.p.service.impl.AlertServiceImpl - Cleaning up alerts before: 2025-08-21T15:38:07.621613
+2025-09-20 15:38:07 [main] DEBUG c.p.s.i.PerformanceMetricServiceImpl - Saving performance metric: PerformanceMetric{id=null, executionId='test_execution_123', metricType=CPU_USAGE, metricName='cpu_usage', metricValue=75.5, metricUnit='%', timestamp=2025-09-20T15:38:07.778735, nodeId='null'}
+2025-09-20 15:38:07 [main] DEBUG c.p.s.i.PerformanceMetricServiceImpl - Collected real-time metric: cpu_usage = 75.5 %
+2025-09-20 15:38:07 [main] DEBUG c.p.s.i.PerformanceMetricServiceImpl - Saving performance metric: PerformanceMetric{id=1, executionId='test_execution_123', metricType=RESPONSE_TIME, metricName='response_time', metricValue=150.0, metricUnit='ms', timestamp=2025-09-20T15:38:07.811143, nodeId='null'}
+2025-09-20 15:38:07 [main] INFO  c.p.s.i.PerformanceMetricServiceImpl - Deleting all metrics for execution: test_execution_123
+2025-09-20 15:38:07 [main] DEBUG c.p.s.i.PerformanceMetricServiceImpl - Saving performance metric: PerformanceMetric{id=null, executionId='null', metricType=null, metricName='null', metricValue=null, metricUnit='null', timestamp=2025-09-20T15:38:07.822143, nodeId='null'}
+2025-09-20 15:38:07 [main] DEBUG c.p.s.i.PerformanceMetricServiceImpl - Saving 3 performance metrics
+2025-09-20 15:38:07 [main] DEBUG c.p.s.i.PerformanceMetricServiceImpl - Saving 3 performance metrics
+2025-09-20 15:38:07 [main] DEBUG c.p.s.i.PerformanceMetricServiceImpl - Collected 3 metrics in batch for execution: test_execution_123
+2025-09-20 15:38:07 [main] INFO  c.p.s.i.PerformanceMetricServiceImpl - Cleaning up metrics data before: 2025-08-21T15:38:07.872972
+2025-09-20 15:38:08 [main] INFO  c.p.service.MetricCollectionService - Starting monitoring for execution: test_execution_123
+2025-09-20 15:38:08 [main] DEBUG c.p.service.MetricCollectionService - Collected 0 metrics for execution: test_execution_123
+2025-09-20 15:38:08 [main] INFO  c.p.service.MetricCollectionService - Starting monitoring for execution: test_execution_123
+2025-09-20 15:38:08 [main] INFO  c.p.service.MetricCollectionService - Stopping monitoring for execution: test_execution_123
+2025-09-20 15:38:08 [main] DEBUG c.p.service.MetricCollectionService - Execution test_execution_123 is not being monitored, skipping metric collection
+2025-09-20 15:38:08 [main] DEBUG c.p.service.MetricCollectionService - Execution test_execution_123 is not being monitored, skipping metric collection
+2025-09-20 15:38:08 [main] INFO  c.p.service.MetricCollectionService - Starting monitoring for execution: test_execution_123
+2025-09-20 15:38:08 [main] INFO  c.p.service.MetricCollectionService - Starting monitoring for execution: execution_2
+2025-09-20 15:38:08 [main] DEBUG c.p.service.MetricCollectionService - Collected 3 metrics for execution: test_execution_123
+2025-09-20 15:38:08 [main] DEBUG c.p.service.MetricCollectionService - Collected 3 metrics for execution: execution_2
+2025-09-20 15:38:08 [main] INFO  c.p.service.MetricCollectionService - Starting monitoring for execution: test_execution_123
+2025-09-20 15:38:08 [main] DEBUG c.p.service.MetricCollectionService - Collected 1 metrics for execution: test_execution_123
+2025-09-20 15:38:08 [main] INFO  c.p.service.MetricCollectionService - Starting monitoring for execution: test_execution_123
+2025-09-20 15:38:08 [main] DEBUG c.p.service.MetricCollectionService - Collected 3 metrics for execution: test_execution_123
+2025-09-20 15:38:08 [main] INFO  c.p.service.MetricCollectionService - Starting monitoring for execution: test_execution_123
+2025-09-20 15:38:08 [main] DEBUG c.p.service.MetricCollectionService - Collected 3 metrics for execution: test_execution_123
+2025-09-20 15:38:08 [main] INFO  c.p.service.MetricCollectionService - Starting monitoring for execution: test_execution_123
+2025-09-20 15:38:08 [main] DEBUG c.p.service.MetricCollectionService - Collected 3 metrics for execution: test_execution_123
+2025-09-20 15:38:08 [main] INFO  c.p.service.MetricCollectionService - Starting monitoring for execution: test_execution_123
+2025-09-20 15:38:08 [main] DEBUG c.p.service.MetricCollectionService - Collected 5 metrics for execution: test_execution_123
+2025-09-20 15:38:08 [main] INFO  c.p.service.MetricCollectionService - Starting cleanup of expired monitoring data
+2025-09-20 15:38:08 [main] INFO  c.p.service.MetricCollectionService - Completed cleanup of expired monitoring data
+2025-09-20 15:38:08 [main] INFO  c.p.service.MetricCollectionService - Starting monitoring for execution: test_execution_123
+2025-09-20 15:38:08 [main] ERROR c.p.service.MetricCollectionService - Failed to check alert rules for execution: test_execution_123
+java.lang.RuntimeException: Alert service error
+	at com.performance.service.MetricCollectionService.checkAlertRules(MetricCollectionService.java:204)
+	at com.performance.service.MetricCollectionService.collectMetrics(MetricCollectionService.java:110)
+	at com.performance.service.MetricCollectionServiceTest.lambda$testCheckAlertRules_Exception$11(MetricCollectionServiceTest.java:308)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:49)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:36)
+	at org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3136)
+	at com.performance.service.MetricCollectionServiceTest.testCheckAlertRules_Exception(MetricCollectionServiceTest.java:308)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:727)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:217)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:213)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:138)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:68)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:147)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:127)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:90)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:55)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:102)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:54)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:86)
+	at org.junit.platform.launcher.core.DefaultLauncherSession$DelegatingLauncher.execute(DefaultLauncherSession.java:86)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:50)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2025-09-20 15:38:08 [main] DEBUG c.p.service.MetricCollectionService - Collected 3 metrics for execution: test_execution_123
+2025-09-20 15:38:08 [main] INFO  c.p.service.MetricCollectionService - Starting monitoring for execution: test_execution_123
+2025-09-20 15:38:08 [main] ERROR c.p.service.MetricCollectionService - Failed to collect metrics asynchronously for execution: test_execution_123
+java.lang.RuntimeException: Database error
+	at com.performance.service.MetricCollectionService.collectMetrics(MetricCollectionService.java:107)
+	at com.performance.service.MetricCollectionService.collectMetricsAsync(MetricCollectionService.java:71)
+	at com.performance.service.MetricCollectionServiceTest.testCollectMetricsAsync_Failure(MetricCollectionServiceTest.java:101)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:727)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:217)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:213)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:138)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:68)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:147)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:127)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:90)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:55)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:102)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:54)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:86)
+	at org.junit.platform.launcher.core.DefaultLauncherSession$DelegatingLauncher.execute(DefaultLauncherSession.java:86)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:50)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2025-09-20 15:38:08 [main] INFO  c.p.service.MetricCollectionService - Starting monitoring for execution: test_execution_123
+2025-09-20 15:38:08 [main] DEBUG c.p.service.MetricCollectionService - Collected 3 metrics for execution: test_execution_123
+2025-09-20 15:38:08 [main] INFO  c.p.service.MetricCollectionService - Starting monitoring for execution: test_execution_123
+2025-09-20 15:38:08 [main] DEBUG c.p.service.MetricCollectionService - Collected 3 metrics for execution: test_execution_123
+2025-09-20 15:38:08 [main] INFO  c.p.service.MetricCollectionService - Starting cleanup of expired monitoring data
+2025-09-20 15:38:08 [main] ERROR c.p.service.MetricCollectionService - Failed to cleanup expired monitoring data
+java.lang.RuntimeException: Database error
+	at com.performance.service.MetricCollectionService.cleanupExpiredData(MetricCollectionService.java:124)
+	at com.performance.service.MetricCollectionServiceTest.lambda$testCleanupExpiredData_Exception$10(MetricCollectionServiceTest.java:257)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:49)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:36)
+	at org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3136)
+	at com.performance.service.MetricCollectionServiceTest.testCleanupExpiredData_Exception(MetricCollectionServiceTest.java:257)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:727)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:217)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:213)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:138)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:68)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:147)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:127)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:90)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:55)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:102)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:54)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:86)
+	at org.junit.platform.launcher.core.DefaultLauncherSession$DelegatingLauncher.execute(DefaultLauncherSession.java:86)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:50)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2025-09-20 15:38:08 [main] INFO  c.p.service.MetricCollectionService - Starting cleanup of expired monitoring data
+2025-09-20 15:38:08 [main] INFO  c.p.service.MetricCollectionService - Completed cleanup of expired monitoring data
+2025-09-20 15:38:08 [main] INFO  c.p.s.impl.MonitorConfigServiceImpl - Creating monitor config: IntegrationTestConfig_1758353888504
+2025-09-20 15:38:08 [main] INFO  c.p.s.impl.MonitorRuleServiceImpl - Creating monitor rule: IntegrationTestRule_1758353888504
+2025-09-20 15:38:08 [main] INFO  c.p.s.impl.MonitorConfigServiceImpl - Creating monitor config: IntegrationTestConfig_1758353888510
+2025-09-20 15:38:08 [main] INFO  c.p.s.impl.MonitorRuleServiceImpl - Creating monitor rule: IntegrationTestRule_1758353888510
+2025-09-20 15:38:08 [main] INFO  c.p.service.impl.AlertServiceImpl - Alert 1 acknowledged by test_user
+2025-09-20 15:38:08 [main] INFO  c.p.service.impl.AlertServiceImpl - Alert 1 resolved with notes: 问题已修复
+2025-09-20 15:38:08 [main] DEBUG c.p.s.impl.TestScenarioServiceImpl - Fetching all test scenarios
+2025-09-20 15:38:08 [main] INFO  c.p.s.impl.TestScenarioServiceImpl - Deleting test scenario with ID: 1
+2025-09-20 15:38:08 [main] INFO  c.p.s.impl.TestScenarioServiceImpl - Creating test scenario: Test Scenario
+2025-09-20 15:38:08 [main] INFO  c.p.s.impl.TestScenarioServiceImpl - Test scenario created successfully with ID: null
+2025-09-20 15:38:08 [main] DEBUG c.p.s.impl.TestScenarioServiceImpl - Fetching test scenarios by name: test
+2025-09-20 15:38:08 [main] DEBUG c.p.s.impl.TestScenarioServiceImpl - Fetching test scenario by ID: 1
+2025-09-20 15:38:08 [main] INFO  c.p.s.impl.TestScenarioServiceImpl - Updating test scenario with ID: 1
+2025-09-20 15:38:08 [main] INFO  c.p.s.impl.TestScenarioServiceImpl - Test scenario updated successfully with ID: 1
+2025-09-20 15:38:08 [main] INFO  c.p.s.impl.TestScenarioServiceImpl - Updating test scenario with ID: 1
+2025-09-20 15:38:08 [main] INFO  c.p.s.impl.TestScenarioServiceImpl - Copying test scenario with ID: 1
+2025-09-20 15:38:08 [main] INFO  c.p.s.impl.TestScenarioServiceImpl - Test scenario copied successfully with ID: 2
+2025-09-20 15:38:08 [main] INFO  c.p.s.impl.TestScenarioServiceImpl - Deleting test scenario with ID: 1
+2025-09-20 15:38:08 [main] INFO  c.p.s.impl.TestScenarioServiceImpl - Test scenario deleted successfully with ID: 1
+2025-09-20 15:38:08 [main] DEBUG c.p.s.impl.TestScenarioServiceImpl - Fetching test scenarios with pagination
+2025-09-20 15:38:08 [main] DEBUG c.p.s.impl.TestScenarioServiceImpl - Fetching test scenario by ID: 1
+2025-09-20 15:38:08 [main] DEBUG c.p.e.i.DistributedK6ExecutionEngine - Validating execution config for engine: Distributed K6
+2025-09-20 15:38:08 [main] WARN  c.p.e.i.DistributedK6ExecutionEngine - K6 execution requires test script path or content
+2025-09-20 15:38:08 [main] INFO  c.p.e.i.DistributedK6ExecutionEngine - Registering distributed node: node-1 at localhost:8081
+2025-09-20 15:38:08 [main] INFO  c.p.e.i.DistributedK6ExecutionEngine - Registering distributed node: node-2 at localhost:8082
+2025-09-20 15:38:08 [main] INFO  c.p.e.i.DistributedK6ExecutionEngine - Unregistering distributed node: node-1
+2025-09-20 15:38:08 [main] DEBUG c.p.e.i.DistributedK6ExecutionEngine - Failed to detect K6 version
+java.io.IOException: Cannot run program "k6": error=2, No such file or directory
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1142)
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1073)
+	at com.performance.engine.impl.DistributedK6ExecutionEngine.detectK6Version(DistributedK6ExecutionEngine.java:282)
+	at com.performance.engine.impl.DistributedK6ExecutionEngine.getEngineVersion(DistributedK6ExecutionEngine.java:52)
+	at com.performance.engine.impl.DistributedK6ExecutionEngineTest.testEngineBasicProperties(DistributedK6ExecutionEngineTest.java:31)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:727)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:217)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:213)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:138)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:68)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:147)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:127)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:90)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:55)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:102)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:54)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:86)
+	at org.junit.platform.launcher.core.DefaultLauncherSession$DelegatingLauncher.execute(DefaultLauncherSession.java:86)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:50)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: java.io.IOException: error=2, No such file or directory
+	at java.base/java.lang.ProcessImpl.forkAndExec(Native Method)
+	at java.base/java.lang.ProcessImpl.<init>(ProcessImpl.java:313)
+	at java.base/java.lang.ProcessImpl.start(ProcessImpl.java:244)
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1109)
+	... 75 common frames omitted
+2025-09-20 15:38:08 [main] DEBUG c.p.e.i.DistributedK6ExecutionEngine - Failed to detect K6 version
+java.io.IOException: Cannot run program "k6": error=2, No such file or directory
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1142)
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1073)
+	at com.performance.engine.impl.DistributedK6ExecutionEngine.detectK6Version(DistributedK6ExecutionEngine.java:282)
+	at com.performance.engine.impl.DistributedK6ExecutionEngine.getEngineVersion(DistributedK6ExecutionEngine.java:52)
+	at com.performance.engine.impl.DistributedK6ExecutionEngineTest.testEngineBasicProperties(DistributedK6ExecutionEngineTest.java:32)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:64)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:564)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:727)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:217)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:213)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:138)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:68)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:151)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:147)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:127)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:90)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:55)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:102)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:54)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:114)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:86)
+	at org.junit.platform.launcher.core.DefaultLauncherSession$DelegatingLauncher.execute(DefaultLauncherSession.java:86)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:50)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: java.io.IOException: error=2, No such file or directory
+	at java.base/java.lang.ProcessImpl.forkAndExec(Native Method)
+	at java.base/java.lang.ProcessImpl.<init>(ProcessImpl.java:313)
+	at java.base/java.lang.ProcessImpl.start(ProcessImpl.java:244)
+	at java.base/java.lang.ProcessBuilder.start(ProcessBuilder.java:1109)
+	... 75 common frames omitted
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - Initializing ExecutionEngineFactory
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Discovering execution engines from Spring context
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Discovered engine: JMeter - Apache JMeter
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Checking engine availability
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - Engine JMeter availability: true
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - ExecutionEngineFactory initialized with 1 engines
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - Initializing ExecutionEngineFactory
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Discovering execution engines from Spring context
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Discovered engine: JMeter - Apache JMeter
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Checking engine availability
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - Engine JMeter availability: true
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - ExecutionEngineFactory initialized with 1 engines
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - Initializing ExecutionEngineFactory
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Discovering execution engines from Spring context
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Discovered engine: JMeter - Apache JMeter
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Checking engine availability
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - Engine JMeter availability: true
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - ExecutionEngineFactory initialized with 1 engines
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - Initializing ExecutionEngineFactory
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Discovering execution engines from Spring context
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Discovered engine: JMeter - Apache JMeter
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Checking engine availability
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - Engine JMeter availability: true
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - ExecutionEngineFactory initialized with 1 engines
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - Initializing ExecutionEngineFactory
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Discovering execution engines from Spring context
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Discovered engine: JMeter - Apache JMeter
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Checking engine availability
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - Engine JMeter availability: true
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - ExecutionEngineFactory initialized with 1 engines
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - Initializing ExecutionEngineFactory
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Discovering execution engines from Spring context
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Discovered engine: JMeter - Apache JMeter
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Checking engine availability
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - Engine JMeter availability: true
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - ExecutionEngineFactory initialized with 1 engines
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - Initializing ExecutionEngineFactory
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Discovering execution engines from Spring context
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Discovered engine: JMeter - Apache JMeter
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Checking engine availability
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - Engine JMeter availability: true
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - ExecutionEngineFactory initialized with 1 engines
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - Initializing ExecutionEngineFactory
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Discovering execution engines from Spring context
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Discovered engine: JMeter - Apache JMeter
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Checking engine availability
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - Engine JMeter availability: true
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - ExecutionEngineFactory initialized with 1 engines
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - Initializing ExecutionEngineFactory
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Discovering execution engines from Spring context
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Discovered engine: JMeter - Apache JMeter
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Checking engine availability
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - Engine JMeter availability: true
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - ExecutionEngineFactory initialized with 1 engines
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - Initializing ExecutionEngineFactory
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Discovering execution engines from Spring context
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Discovered engine: JMeter - Apache JMeter
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Checking engine availability
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - Engine JMeter availability: true
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - ExecutionEngineFactory initialized with 1 engines
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - Initializing ExecutionEngineFactory
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Discovering execution engines from Spring context
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Discovered engine: JMeter - Apache JMeter
+2025-09-20 15:38:09 [main] DEBUG c.p.e.factory.ExecutionEngineFactory - Checking engine availability
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - Engine JMeter availability: true
+2025-09-20 15:38:09 [main] INFO  c.p.e.factory.ExecutionEngineFactory - ExecutionEngineFactory initialized with 1 engines
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Initializing DistributedExecutionManager
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Found distributed execution engine: Distributed K6
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Registering static nodes for distributed execution
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Registered distributed node: node-1 at localhost:8081
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Registered distributed node: node-2 at localhost:8082
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Registered distributed node: node-3 at localhost:8083
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Unregistered distributed node: node-3
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Initializing DistributedExecutionManager
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Found distributed execution engine: Distributed K6
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Registering static nodes for distributed execution
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Registered distributed node: node-1 at localhost:8081
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Registered distributed node: node-2 at localhost:8082
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Starting distributed execution for task: test-task
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Using distributed execution engine: Distributed K6
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Distributed execution started successfully: exec-001
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Initializing DistributedExecutionManager
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Found distributed execution engine: Distributed K6
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Registering static nodes for distributed execution
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Registered distributed node: node-1 at localhost:8081
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Registered distributed node: node-2 at localhost:8082
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Starting distributed execution for task: test-task
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Using distributed execution engine: Distributed K6
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Distributed execution started successfully: exec-001
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Stopping distributed execution: exec-001
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Distributed execution stopped successfully: exec-001
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Initializing DistributedExecutionManager
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Found distributed execution engine: Distributed K6
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Registering static nodes for distributed execution
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Registered distributed node: node-1 at localhost:8081
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Registered distributed node: node-2 at localhost:8082
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Starting distributed execution for task: test-task
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Using distributed execution engine: Distributed K6
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Distributed execution started successfully: exec-001
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Initializing DistributedExecutionManager
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Found distributed execution engine: Distributed K6
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Registering static nodes for distributed execution
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Registered distributed node: node-1 at localhost:8081
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Registered distributed node: node-2 at localhost:8082
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Starting distributed execution for task: test-task
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Using distributed execution engine: Distributed K6
+2025-09-20 15:38:09 [main] INFO  c.p.e.m.DistributedExecutionManager - Distributed execution started successfully: exec-001
+2025-09-20 15:39:56 [main] INFO  c.p.PerformanceTestPlatformApplication - Starting PerformanceTestPlatformApplication using Java 15.0.1 on linjingdeMacBook-Pro-2.local with PID 78259 (/Users/hugo/Downloads/code_liaoliao/performance-test-platform/target/classes started by hugo in /Users/hugo/Downloads/code_liaoliao/performance-test-platform)
+2025-09-20 15:39:56 [main] DEBUG c.p.PerformanceTestPlatformApplication - Running with Spring Boot v2.7.14, Spring v5.3.29
+2025-09-20 15:39:56 [main] INFO  c.p.PerformanceTestPlatformApplication - No active profile set, falling back to 1 default profile: "default"
+2025-09-20 15:39:58 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-09-20 15:39:58 [main] INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 139 ms. Found 21 JPA repository interfaces.
+2025-09-20 15:39:59 [main] INFO  o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2025-09-20 15:39:59 [main] INFO  o.a.catalina.core.StandardService - Starting service [Tomcat]
+2025-09-20 15:39:59 [main] INFO  o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/9.0.78]
+2025-09-20 15:39:59 [main] INFO  o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2025-09-20 15:39:59 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2777 ms
+2025-09-20 15:39:59 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2025-09-20 15:39:59 [main] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:testdb user=SA
+2025-09-20 15:39:59 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2025-09-20 15:39:59 [main] INFO  o.s.b.a.h.H2ConsoleAutoConfiguration - H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:testdb'
+2025-09-20 15:40:00 [main] INFO  o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-09-20 15:40:00 [main] INFO  org.hibernate.Version - HHH000412: Hibernate ORM core version 5.6.15.Final
+2025-09-20 15:40:00 [main] INFO  o.h.annotations.common.Version - HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2025-09-20 15:40:00 [main] INFO  org.hibernate.dialect.Dialect - HHH000400: Using dialect: org.hibernate.dialect.H2Dialect
+2025-09-20 15:40:00 [main] ERROR o.s.o.j.LocalContainerEntityManagerFactoryBean - Failed to initialize JPA EntityManagerFactory: mappedBy reference an unknown target entity property: com.performance.model.TestPlan.scenarioConfig in com.performance.model.ScenarioConfig.testPlans
+2025-09-20 15:40:00 [main] WARN  o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: Invocation of init method failed; nested exception is org.hibernate.AnnotationException: mappedBy reference an unknown target entity property: com.performance.model.TestPlan.scenarioConfig in com.performance.model.ScenarioConfig.testPlans
+2025-09-20 15:40:00 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2025-09-20 15:40:00 [main] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2025-09-20 15:40:00 [main] INFO  o.a.catalina.core.StandardService - Stopping service [Tomcat]
+2025-09-20 15:40:00 [main] INFO  o.s.b.a.l.ConditionEvaluationReportLoggingListener - 
+
+Error starting ApplicationContext. To display the conditions report re-run your application with 'debug' enabled.
+2025-09-20 15:40:00 [main] ERROR o.s.boot.SpringApplication - Application run failed
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: Invocation of init method failed; nested exception is org.hibernate.AnnotationException: mappedBy reference an unknown target entity property: com.performance.model.TestPlan.scenarioConfig in com.performance.model.ScenarioConfig.testPlans
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1804)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:620)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208)
+	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1157)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:911)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:583)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:147)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:731)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:408)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:307)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1303)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1292)
+	at com.performance.PerformanceTestPlatformApplication.main(PerformanceTestPlatformApplication.java:20)
+Caused by: org.hibernate.AnnotationException: mappedBy reference an unknown target entity property: com.performance.model.TestPlan.scenarioConfig in com.performance.model.ScenarioConfig.testPlans
+	at org.hibernate.cfg.annotations.CollectionBinder.bindStarToManySecondPass(CollectionBinder.java:875)
+	at org.hibernate.cfg.annotations.CollectionBinder$1.secondPass(CollectionBinder.java:826)
+	at org.hibernate.cfg.CollectionSecondPass.doSecondPass(CollectionSecondPass.java:54)
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.processSecondPasses(InFlightMetadataCollectorImpl.java:1653)
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.processSecondPasses(InFlightMetadataCollectorImpl.java:1629)
+	at org.hibernate.boot.model.process.spi.MetadataBuildingProcess.complete(MetadataBuildingProcess.java:295)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.metadata(EntityManagerFactoryBuilderImpl.java:1460)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1494)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:58)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:365)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:341)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1863)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1800)
+	... 16 common frames omitted
