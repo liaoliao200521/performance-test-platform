@@ -27,13 +27,72 @@ import java.util.regex.Pattern;
 @Component
 public class JMeterExecutionEngine extends AbstractExecutionEngine {
     
-    private static final String JMETER_HOME = System.getProperty("jmeter.home", "/opt/jmeter");
+    private static final String JMETER_HOME = determineJMeterHome();
     private static final String JMETER_EXECUTABLE = JMETER_HOME + "/bin/jmeter";
     private static final String WORK_DIR = System.getProperty("java.io.tmpdir") + "/jmeter_executions";
     
     // 执行进程管理
     private final Map<String, Process> runningProcesses = new ConcurrentHashMap<>();
     private final Map<String, CompletableFuture<Void>> executionFutures = new ConcurrentHashMap<>();
+    
+    /**
+     * 确定JMeter主目录
+     */
+    private static String determineJMeterHome() {
+        // 1. 检查系统属性
+        String jmeterHome = System.getProperty("jmeter.home");
+        if (jmeterHome != null && !jmeterHome.isEmpty()) {
+            return jmeterHome;
+        }
+        
+        // 2. 检查环境变量
+        jmeterHome = System.getenv("JMETER_HOME");
+        if (jmeterHome != null && !jmeterHome.isEmpty()) {
+            return jmeterHome;
+        }
+        
+        // 3. 检查用户指定的常见路径
+        String[] commonPaths = {
+            "/Users/hugo/Downloads/apache-jmeter-5.6.3_2",
+            "/opt/jmeter",
+            "/usr/local/jmeter",
+            "/Applications/JMeter"
+        };
+        
+        for (String path : commonPaths) {
+            File jmeterDir = new File(path);
+            if (jmeterDir.exists() && new File(jmeterDir, "bin/jmeter").exists()) {
+                return path;
+            }
+        }
+        
+        // 4. 检查PATH中的jmeter
+        if (isJMeterInPath()) {
+            return ""; // 空字符串表示使用PATH中的jmeter命令
+        }
+        
+        // 5. 返回默认路径
+        return "/opt/jmeter";
+    }
+    
+    /**
+     * 检查JMeter是否在系统PATH中
+     */
+    private static boolean isJMeterInPath() {
+        try {
+            Process process = new ProcessBuilder("which", "jmeter")
+                    .redirectErrorStream(true)
+                    .start();
+            
+            try (BufferedReader reader = new BufferedReader(
+                    new InputStreamReader(process.getInputStream()))) {
+                String line = reader.readLine();
+                return line != null && !line.isEmpty();
+            }
+        } catch (Exception e) {
+            return false;
+        }
+    }
     
     @Override
     public LoadTestEngine getEngineType() {
@@ -53,9 +112,19 @@ public class JMeterExecutionEngine extends AbstractExecutionEngine {
     @Override
     public boolean isAvailable() {
         try {
+            // 如果JMETER_HOME为空，表示使用PATH中的jmeter
+            if (JMETER_HOME.isEmpty()) {
+                return isJMeterInPath();
+            }
+            
             File jmeterExecutable = new File(JMETER_EXECUTABLE);
             if (!jmeterExecutable.exists() || !jmeterExecutable.canExecute()) {
                 logger.warn("JMeter executable not found or not executable: {}", JMETER_EXECUTABLE);
+                // 检查是否在PATH中
+                if (isJMeterInPath()) {
+                    logger.info("JMeter found in PATH, engine is available");
+                    return true;
+                }
                 return false;
             }
             
@@ -99,6 +168,33 @@ public class JMeterExecutionEngine extends AbstractExecutionEngine {
             }
         }
         
+        // 验证测试脚本内容是否有效
+        if (config.getTestScriptContent() != null) {
+            if (!isValidJmxContent(config.getTestScriptContent())) {
+                logger.warn("JMeter script content is not valid JMX format");
+                return false;
+            }
+        }
+        
+        return true;
+    }
+    
+    /**
+     * 验证JMX内容是否有效
+     */
+    private boolean isValidJmxContent(String content) {
+        // 简单验证JMX文件是否包含必要的元素
+        if (!content.contains("<jmeterTestPlan") || !content.contains("<hashTree")) {
+            logger.warn("JMX content missing required elements: jmeterTestPlan or hashTree");
+            return false;
+        }
+        
+        // 检查是否有明显的格式错误
+        if (content.contains("com.thoughtworks.xstream.io.StreamException")) {
+            logger.warn("JMX content contains StreamException markers");
+            return false;
+        }
+        
         return true;
     }
     
@@ -114,6 +210,12 @@ public class JMeterExecutionEngine extends AbstractExecutionEngine {
         String scriptPath = prepareTestScript(config, workDirPath);
         config.addCustomProperty("prepared_script_path", scriptPath);
         
+        // 记录脚本内容用于调试
+        logScriptContent(scriptPath);
+        
+        // 验证准备好的脚本
+        validatePreparedScript(scriptPath);
+        
         // 准备测试数据
         if (config.getTestDataPath() != null) {
             prepareTestData(config, workDirPath);
@@ -125,6 +227,38 @@ public class JMeterExecutionEngine extends AbstractExecutionEngine {
         logger.info("JMeter execution environment prepared successfully");
     }
     
+    /**
+     * 验证准备好的脚本
+     */
+    private void validatePreparedScript(String scriptPath) throws IOException {
+        String content = new String(Files.readAllBytes(Paths.get(scriptPath)));
+        
+        // 检查是否包含有效的XML结构
+        if (!content.trim().startsWith("<?xml") && !content.trim().startsWith("<jmeterTestPlan")) {
+            logger.warn("Prepared script does not start with valid XML declaration or jmeterTestPlan tag");
+        }
+        
+        // 检查是否包含必要的元素
+        if (!content.contains("<TestPlan") || !content.contains("<ThreadGroup")) {
+            logger.warn("Prepared script missing TestPlan or ThreadGroup elements");
+        }
+        
+        logger.debug("Script validation completed for: {}", scriptPath);
+    }
+    
+    /**
+     * 记录脚本内容用于调试
+     */
+    private void logScriptContent(String scriptPath) {
+        try {
+            String content = new String(Files.readAllBytes(Paths.get(scriptPath)));
+            logger.debug("JMX script content (first 2000 chars): {}", 
+                content.substring(0, Math.min(2000, content.length())));
+        } catch (Exception e) {
+            logger.warn("Failed to log script content: {}", e.getMessage());
+        }
+    }
+    
     @Override
     protected void doStartExecution(String executionId, ExecutionConfig config) throws Exception {
         logger.info("Starting JMeter execution: {}", executionId);
@@ -132,10 +266,17 @@ public class JMeterExecutionEngine extends AbstractExecutionEngine {
         String scriptPath = (String) config.getCustomProperties().get("prepared_script_path");
         Path workDirPath = Paths.get(WORK_DIR, config.getTaskId());
         
+        // 检查脚本文件是否存在
+        File scriptFile = new File(scriptPath);
+        if (!scriptFile.exists()) {
+            throw new ExecutionException("SCRIPT_NOT_FOUND", 
+                "JMeter script file not found: " + scriptPath, executionId);
+        }
+        
         // 构建JMeter命令
         List<String> command = buildJMeterCommand(config, scriptPath, workDirPath, executionId);
         
-        logger.debug("JMeter command: {}", String.join(" ", command));
+        logger.info("JMeter command: {}", String.join(" ", command));
         
         // 启动JMeter进程
         ProcessBuilder processBuilder = new ProcessBuilder(command);
@@ -310,7 +451,10 @@ public class JMeterExecutionEngine extends AbstractExecutionEngine {
     
     private String detectJMeterVersion() {
         try {
-            Process process = new ProcessBuilder(JMETER_EXECUTABLE, "--version")
+            // 如果JMETER_HOME为空，表示使用PATH中的jmeter
+            String jmeterCommand = JMETER_HOME.isEmpty() ? "jmeter" : JMETER_EXECUTABLE;
+            
+            Process process = new ProcessBuilder(jmeterCommand, "--version")
                     .redirectErrorStream(true)
                     .start();
             
@@ -408,7 +552,14 @@ public class JMeterExecutionEngine extends AbstractExecutionEngine {
     private List<String> buildJMeterCommand(ExecutionConfig config, String scriptPath, 
                                           Path workDirPath, String executionId) {
         List<String> command = new ArrayList<>();
-        command.add(JMETER_EXECUTABLE);
+        
+        // 如果JMETER_HOME为空，表示使用PATH中的jmeter
+        if (JMETER_HOME.isEmpty()) {
+            command.add("jmeter");
+        } else {
+            command.add(JMETER_EXECUTABLE);
+        }
+        
         command.add("-n"); // 非GUI模式
         command.add("-t");
         command.add(scriptPath);
@@ -447,16 +598,35 @@ public class JMeterExecutionEngine extends AbstractExecutionEngine {
     private void monitorExecution(String executionId, Process process, ExecutionConfig config) {
         try {
             // 读取进程输出
+            StringBuilder outputBuilder = new StringBuilder();
             try (BufferedReader reader = new BufferedReader(
                     new InputStreamReader(process.getInputStream()))) {
                 String line;
                 while ((line = reader.readLine()) != null) {
                     logger.debug("JMeter output [{}]: {}", executionId, line);
+                    outputBuilder.append(line).append("\n");
+                    
+                    // 检查是否有错误信息
+                    if (line.contains("ERROR") || line.contains("Error") || line.contains("Exception")) {
+                        logger.warn("JMeter error detected: {}", line);
+                    }
+                    
+                    // 检查NonGUIDriver错误
+                    if (line.contains("Error in NonGUIDriver")) {
+                        logger.error("NonGUIDriver error detected in JMeter output: {}", line);
+                    }
                 }
             }
             
             // 等待进程结束
             int exitCode = process.waitFor();
+            
+            logger.info("JMeter process finished with exit code: {}", exitCode);
+            
+            // 如果进程失败，记录完整的输出
+            if (exitCode != 0) {
+                logger.error("JMeter execution failed. Full output:\n{}", outputBuilder.toString());
+            }
             
             if (exitCode == 0) {
                 updateExecutionStatus(executionId, ExecutionStatus.COMPLETED);

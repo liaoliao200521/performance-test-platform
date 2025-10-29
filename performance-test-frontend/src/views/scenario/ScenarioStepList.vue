@@ -1,54 +1,39 @@
-<template>
-  <div class="scenario-step-list">
-    <div class="step-list-header">
-      <h3>场景步骤列表</h3>
-      <el-button type="primary" @click="handleCreateStep">添加步骤</el-button>
-    </div>
-    
-    <el-table :data="steps" style="width: 100%" v-loading="loading" row-key="id">
-      <el-table-column prop="stepOrder" label="顺序" width="60" />
-      <el-table-column prop="name" label="步骤名称" />
-      <el-table-column prop="type" label="类型" width="120">
-        <template #default="scope">
-          {{ formatStepType(scope.row.type) }}
-        </template>
-      </el-table-column>
-      <el-table-column prop="status" label="状态" width="80">
-        <template #default="scope">
-          <el-tag :type="getStepStatusType(scope.row.status)">{{ scope.row.status }}</el-tag>
-        </template>
-      </el-table-column>
-      <el-table-column prop="requestUrl" label="请求URL" />
-      <el-table-column prop="httpMethod" label="HTTP方法" width="80" />
-      <el-table-column label="操作" width="200">
-        <template #default="scope">
-          <el-button size="small" @click="handleEditStep(scope.row)">编辑</el-button>
-          <el-button size="small" @click="handleMoveUp(scope.row)" :disabled="scope.$index === 0">上移</el-button>
-          <el-button size="small" @click="handleMoveDown(scope.row)" :disabled="scope.$index === steps.length - 1">下移</el-button>
-          <el-button size="small" type="danger" @click="handleDeleteStep(scope.row)">删除</el-button>
-        </template>
-      </el-table-column>
-    </el-table>
-    
-    <!-- 步骤表单对话框 -->
-    <el-dialog v-model="dialogVisible" :title="dialogTitle" width="60%" destroy-on-close>
-      <ScenarioStepForm 
-        ref="stepFormRef"
-        :step="currentStep"
-        :scenario-config-id="scenarioConfigId"
-        @save-success="handleSaveSuccess"
-        @cancel="dialogVisible = false"
-      />
-    </el-dialog>
-  </div>
-</template>
-
 <script setup lang="ts">
 import { ref, onMounted, computed, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import ScenarioStepForm from '@/components/scenario/ScenarioStepForm.vue'
-import { ScenarioStep, StepType, StepStatus } from '@/types/scenario'
+import { ScenarioStep } from '@/types/scenario'
 import * as scenarioApi from '@/api/scenario'
+
+// 定义步骤类型和状态枚举（从scenario.ts中导入）
+enum StepType {
+  HTTP_REQUEST = 'HTTP_REQUEST',
+  API_CALL = 'API_CALL',
+  DATABASE_QUERY = 'DATABASE_QUERY',
+  FILE_UPLOAD = 'FILE_UPLOAD',
+  FILE_DOWNLOAD = 'FILE_DOWNLOAD',
+  SOAP_REQUEST = 'SOAP_REQUEST',
+  TCP_REQUEST = 'TCP_REQUEST',
+  UDP_REQUEST = 'UDP_REQUEST',
+  WEBSOCKET = 'WEBSOCKET',
+  SCRIPT_EXECUTION = 'SCRIPT_EXECUTION',
+  WAIT = 'WAIT',
+  LOOP_START = 'LOOP_START',
+  LOOP_END = 'LOOP_END',
+  CONDITION = 'CONDITION',
+  TRANSACTION_START = 'TRANSACTION_START',
+  TRANSACTION_END = 'TRANSACTION_END',
+  ASSERTION = 'ASSERTION',
+  EXTRACTION = 'EXTRACTION',
+  CUSTOM = 'CUSTOM'
+}
+
+enum StepStatus {
+  ACTIVE = 'ACTIVE',
+  INACTIVE = 'INACTIVE',
+  DEBUG = 'DEBUG',
+  DEPRECATED = 'DEPRECATED'
+}
 
 const props = defineProps<{
   scenarioConfigId: number
@@ -66,18 +51,51 @@ const dialogTitle = computed(() => {
   return currentStep.value?.id ? '编辑步骤' : '添加步骤'
 })
 
+// 判断是否为临时ID（负数）
+const isTempId = (id: number): boolean => {
+  return id < 0
+}
+
 // 获取步骤列表
 const fetchSteps = async () => {
-  if (!props.scenarioConfigId) return
+  if (!props.scenarioConfigId || isTempId(props.scenarioConfigId)) {
+    steps.value = []
+    return
+  }
   
   loading.value = true
   try {
+    console.log('Fetching steps for scenario config ID:', props.scenarioConfigId)
     const response = await scenarioApi.getStepsByScenarioConfigId(props.scenarioConfigId)
-    steps.value = Array.isArray(response.data) ? response.data : []
+    console.log('API response:', response)
+    
+    // 修复：确保正确处理API响应数据
+    let stepData: ScenarioStep[] = []
+    if (response && response.data) {
+      // 检查是否是分页响应
+      if (typeof response.data === 'object' && response.data !== null && 'content' in response.data) {
+        // 分页响应
+        const pageResponse = response.data as any
+        if (Array.isArray(pageResponse.content)) {
+          stepData = pageResponse.content
+        }
+      } else if (Array.isArray(response.data)) {
+        // 普通数组响应
+        stepData = response.data
+      } else {
+        // 其他情况，可能是单个对象或其他格式
+        stepData = []
+      }
+    }
+    
+    steps.value = stepData
     // 按步骤顺序排序
     steps.value.sort((a, b) => (a.stepOrder || 0) - (b.stepOrder || 0))
+    
+    console.log('Steps loaded:', steps.value)
   } catch (error) {
-    ElMessage.error('获取步骤列表失败')
+    console.error('获取步骤列表失败:', error)
+    ElMessage.error('获取步骤列表失败: ' + (error instanceof Error ? error.message : '未知错误'))
     steps.value = []
   } finally {
     loading.value = false
@@ -126,7 +144,7 @@ const handleCreateStep = () => {
   currentStep.value = {
     scenarioConfigId: props.scenarioConfigId,
     name: '',
-    stepOrder: steps.value.length + 1,
+    stepOrder: steps.value.length > 0 ? Math.max(...steps.value.map(s => s.stepOrder || 0)) + 1 : 1,
     type: StepType.HTTP_REQUEST,
     status: StepStatus.ACTIVE,
     httpMethod: 'GET',
@@ -158,33 +176,41 @@ const handleSaveSuccess = () => {
 
 // 处理上移步骤
 const handleMoveUp = async (step: ScenarioStep) => {
-  if (!step.id) return
+  if (!step.id || isTempId(step.id)) return
   
   try {
     await scenarioApi.moveStepUp(step.id)
     ElMessage.success('步骤上移成功')
     fetchSteps()
   } catch (error) {
-    ElMessage.error('步骤上移失败')
+    ElMessage.error('步骤上移失败: ' + (error instanceof Error ? error.message : '未知错误'))
   }
 }
 
 // 处理下移步骤
 const handleMoveDown = async (step: ScenarioStep) => {
-  if (!step.id) return
+  if (!step.id || isTempId(step.id)) return
   
   try {
     await scenarioApi.moveStepDown(step.id)
     ElMessage.success('步骤下移成功')
     fetchSteps()
   } catch (error) {
-    ElMessage.error('步骤下移失败')
+    ElMessage.error('步骤下移失败: ' + (error instanceof Error ? error.message : '未知错误'))
   }
 }
 
 // 处理删除步骤
 const handleDeleteStep = (step: ScenarioStep) => {
-  if (!step.id) return
+  if (!step.id || isTempId(step.id)) {
+    // 如果是临时步骤，直接从列表中移除
+    const index = steps.value.findIndex(s => s.id === step.id)
+    if (index !== -1) {
+      steps.value.splice(index, 1)
+      ElMessage.success('步骤删除成功')
+    }
+    return
+  }
   
   ElMessageBox.confirm(`确定要删除步骤 "${step.name}" 吗？`, '提示', {
     confirmButtonText: '确定',
@@ -196,41 +222,28 @@ const handleDeleteStep = (step: ScenarioStep) => {
       ElMessage.success('步骤删除成功')
       fetchSteps()
     } catch (error) {
-      ElMessage.error('步骤删除失败')
+      ElMessage.error('步骤删除失败: ' + (error instanceof Error ? error.message : '未知错误'))
     }
+  }).catch(() => {
+    // 用户取消删除
   })
 }
 
 // 监听场景配置ID变化
-watch(() => props.scenarioConfigId, () => {
-  fetchSteps()
-})
+watch(() => props.scenarioConfigId, (newVal, oldVal) => {
+  console.log('Scenario config ID changed:', newVal, oldVal)
+  if (newVal && (newVal > 0 || isTempId(newVal))) {
+    fetchSteps()
+  }
+}, { immediate: true })
 
 // 组件挂载时获取数据
-onMounted(() => {
-  fetchSteps()
-})
+// onMounted(() => {
+//   fetchSteps()
+// })
 
 // 暴露方法给父组件
 defineExpose({
   fetchSteps
 })
 </script>
-
-<style scoped>
-.scenario-step-list {
-  padding: 20px;
-}
-
-.step-list-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.step-list-header h3 {
-  font-size: 18px;
-  color: #333;
-}
-</style>

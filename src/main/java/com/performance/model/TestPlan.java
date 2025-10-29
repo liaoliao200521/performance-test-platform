@@ -1,9 +1,9 @@
 package com.performance.model;
 
 import javax.persistence.*;
+import javax.validation.constraints.NotBlank;
 import java.time.LocalDateTime;
 import java.util.List;
-import com.performance.model.NotificationMethod;
 
 /**
  * 测试计划模型类
@@ -16,6 +16,7 @@ public class TestPlan {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     
+    @NotBlank(message = "测试计划名称不能为空")
     @Column(nullable = false)
     private String name;
     
@@ -24,14 +25,11 @@ public class TestPlan {
     
     // 新增属性
     @ManyToOne
-    @JoinColumn(name = "project_id")
+    @JoinColumn(name = "project_id", nullable = false)
     private Project project; // 所属项目
     
     @Column(length = 2000)
     private String testPurpose; // 测试目的
-    
-    @Column
-    private LocalDateTime testTime; // 测试时间
     
     @Column
     private Integer machineCount; // 机器数量
@@ -46,13 +44,18 @@ public class TestPlan {
     private String serviceIds; // 涉及的服务ID（JSON格式）
     
     @ManyToOne
-    @JoinColumn(name = "scenario_id")
+    @JoinColumn(name = "scenario_id", nullable = false)
     private TestScenario scenario; // 测试场景
     
     // 新增与ScenarioConfig的关联关系
     @ManyToOne
-    @JoinColumn(name = "scenario_config_id")
+    @JoinColumn(name = "scenario_config_id", nullable = false)
     private ScenarioConfig scenarioConfig; // 关联的场景配置
+    
+    // 新增与LoadTestRequirement的关联关系
+    @ManyToOne
+    @JoinColumn(name = "requirement_id")
+    private LoadTestRequirement requirement; // 关联的测试需求
     
     @Column
     private String department; // 部门
@@ -65,6 +68,13 @@ public class TestPlan {
     
     @Column(name = "monitor_url", columnDefinition = "TEXT") // 新增监控URL字段
     private String monitorUrl; // 监控URL
+    
+    // 新增计划开始时间和结束时间字段
+    @Column(name = "planned_start_time", nullable = true)
+    private LocalDateTime plannedStartTime;
+    
+    @Column(name = "planned_end_time", nullable = true)
+    private LocalDateTime plannedEndTime;
     
     @Enumerated(EnumType.STRING)
     private NotificationMethod notificationMethod = NotificationMethod.NONE; // 发通知方式
@@ -182,14 +192,6 @@ public class TestPlan {
         this.testPurpose = testPurpose;
     }
     
-    public LocalDateTime getTestTime() {
-        return testTime;
-    }
-    
-    public void setTestTime(LocalDateTime testTime) {
-        this.testTime = testTime;
-    }
-    
     public Integer getMachineCount() {
         return machineCount;
     }
@@ -239,6 +241,15 @@ public class TestPlan {
         this.scenarioConfig = scenarioConfig;
     }
     
+    // 新增LoadTestRequirement的getter和setter
+    public LoadTestRequirement getRequirement() {
+        return requirement;
+    }
+    
+    public void setRequirement(LoadTestRequirement requirement) {
+        this.requirement = requirement;
+    }
+    
     public String getDepartment() {
         return department;
     }
@@ -263,13 +274,21 @@ public class TestPlan {
         this.notificationContent = notificationContent;
     }
     
-    // 新增monitorUrl的getter和setter方法
-    public String getMonitorUrl() {
-        return monitorUrl;
+    // 新增计划开始时间和结束时间的getter和setter方法
+    public LocalDateTime getPlannedStartTime() {
+        return plannedStartTime;
     }
     
-    public void setMonitorUrl(String monitorUrl) {
-        this.monitorUrl = monitorUrl;
+    public void setPlannedStartTime(LocalDateTime plannedStartTime) {
+        this.plannedStartTime = plannedStartTime;
+    }
+    
+    public LocalDateTime getPlannedEndTime() {
+        return plannedEndTime;
+    }
+    
+    public void setPlannedEndTime(LocalDateTime plannedEndTime) {
+        this.plannedEndTime = plannedEndTime;
     }
     
     public NotificationMethod getNotificationMethod() {
@@ -280,7 +299,14 @@ public class TestPlan {
         this.notificationMethod = notificationMethod;
     }
     
-    // 新增LoadTestTask的getter和setter
+    public String getMonitorUrl() {
+        return monitorUrl;
+    }
+    
+    public void setMonitorUrl(String monitorUrl) {
+        this.monitorUrl = monitorUrl;
+    }
+    
     public List<LoadTestTask> getLoadTestTasks() {
         return loadTestTasks;
     }
@@ -289,7 +315,6 @@ public class TestPlan {
         this.loadTestTasks = loadTestTasks;
     }
     
-    // 新增风险评估的getter和setter
     public List<RiskAssessment> getRiskAssessments() {
         return riskAssessments;
     }
@@ -298,7 +323,6 @@ public class TestPlan {
         this.riskAssessments = riskAssessments;
     }
     
-    // 新增回滚方案的getter和setter
     public RollbackPlan getRollbackPlan() {
         return rollbackPlan;
     }
@@ -327,6 +351,10 @@ public class TestPlan {
     
     public Long getScenarioConfigId() {
         return scenarioConfig != null ? scenarioConfig.getId() : null;
+    }
+    
+    public Long getRequirementId() {
+        return requirement != null ? requirement.getId() : null;
     }
     
     public enum TestStatus {

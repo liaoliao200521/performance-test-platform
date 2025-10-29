@@ -3,15 +3,16 @@ export interface LoadTestTask {
   name: string
   taskCode?: string
   description?: string
-  requirementId: number
+  requirementId?: number
   projectId?: number
   scenarioConfigId?: number
+  testPlanId?: number
   executor: string
   assignee?: string
-  plannedStartTime: string
-  plannedEndTime: string
-  actualStartTime?: string
-  actualEndTime?: string
+  plannedStartTime: string | null
+  plannedEndTime: string | null
+  actualStartTime?: string | null
+  actualEndTime?: string | null
   status: TaskStatus
   type: TaskType
   priority: number
@@ -37,6 +38,21 @@ export interface LoadTestTask {
   reportPath?: string
   createdAt?: string
   updatedAt?: string
+  // 新增字段
+  concurrentMode?: 'VU' | 'QPS'
+  rampUpStrategy?: 'fixed' | 'step'
+  initialValue?: number
+  stepInterval?: number
+  stepIncrement?: number
+  maxValue?: number
+  startTimeType?: 'immediate' | 'scheduled'
+  pressureSources?: string[]
+  maxBandwidth?: number
+  timeout?: number
+  dataLoopMode?: 'sequential' | 'random'
+  monitorMetrics?: string[]
+  notificationMethods?: string[]
+  notificationReceivers?: string
 }
 
 export enum TaskStatus {

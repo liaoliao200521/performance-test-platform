@@ -1,5 +1,6 @@
 package com.performance.service;
 
+import com.fasterxml.jackson.annotation.JsonSetter;
 import com.performance.model.ScenarioStep;
 import com.performance.model.ScenarioConfig;
 import com.performance.repository.ScenarioStepRepository;
@@ -37,31 +38,46 @@ public class ScenarioStepService {
     public ScenarioStep createScenarioStep(ScenarioStep step) {
         logger.info("Creating scenario step: {}", step.getName());
         
-        // 验证场景配置存在
-        if (step.getScenarioConfig() == null || step.getScenarioConfig().getId() == null) {
-            throw new IllegalArgumentException("场景配置不能为空");
-        }
-        
-        Optional<ScenarioConfig> configOpt = scenarioConfigRepository.findById(step.getScenarioConfig().getId());
-        if (!configOpt.isPresent()) {
-            throw new IllegalArgumentException("场景配置不存在");
+        // 如果提供了场景配置ID，则验证场景配置存在
+        if (step.getScenarioConfig() != null && step.getScenarioConfig().getId() != null && step.getScenarioConfig().getId() > 0) {
+            Long scenarioConfigId = step.getScenarioConfig().getId();
+            
+            // 检查场景配置是否存在
+            Optional<ScenarioConfig> configOpt = scenarioConfigRepository.findById(scenarioConfigId);
+            if (!configOpt.isPresent()) {
+                throw new IllegalArgumentException("场景配置不存在，ID: " + scenarioConfigId);
+            }
+            step.setScenarioConfig(configOpt.get());
+        } else {
+            // 如果没有提供有效的场景配置ID，设置为null
+            step.setScenarioConfig(null);
         }
         
         // 设置步骤顺序
         if (step.getStepOrder() == null) {
-            Integer maxOrder = scenarioStepRepository.findMaxStepOrderByScenarioConfigId(step.getScenarioConfig().getId());
-            step.setStepOrder(maxOrder == null ? 1 : maxOrder + 1);
+            // 如果有场景配置ID，基于该配置的步骤数设置顺序
+            if (step.getScenarioConfig() != null && step.getScenarioConfig().getId() != null) {
+                Integer maxOrder = scenarioStepRepository.findMaxStepOrderByScenarioConfigId(step.getScenarioConfig().getId());
+                step.setStepOrder(maxOrder == null ? 1 : maxOrder + 1);
+            } else {
+                // 如果没有场景配置ID，设置默认顺序为1
+                step.setStepOrder(1);
+            }
         }
         
-        // 验证步骤顺序和名称唯一性
-        if (scenarioStepRepository.existsByScenarioConfigIdAndStepOrder(
-                step.getScenarioConfig().getId(), step.getStepOrder())) {
-            throw new IllegalArgumentException("步骤顺序已存在: " + step.getStepOrder());
-        }
-        
-        if (scenarioStepRepository.existsByScenarioConfigIdAndName(
-                step.getScenarioConfig().getId(), step.getName())) {
-            throw new IllegalArgumentException("步骤名称已存在: " + step.getName());
+        // 如果有场景配置ID，验证步骤顺序和名称唯一性
+        if (step.getScenarioConfig() != null && step.getScenarioConfig().getId() != null) {
+            Long scenarioConfigId = step.getScenarioConfig().getId();
+            
+            if (scenarioStepRepository.existsByScenarioConfigIdAndStepOrder(
+                    scenarioConfigId, step.getStepOrder())) {
+                throw new IllegalArgumentException("步骤顺序已存在: " + step.getStepOrder());
+            }
+            
+            if (scenarioStepRepository.existsByScenarioConfigIdAndName(
+                    scenarioConfigId, step.getName())) {
+                throw new IllegalArgumentException("步骤名称已存在: " + step.getName());
+            }
         }
         
         // 设置默认值并验证
@@ -383,9 +399,10 @@ public class ScenarioStepService {
         if (step.getStepOrder() == null || step.getStepOrder() <= 0) {
             throw new IllegalArgumentException("步骤顺序必须大于0");
         }
-        // HTTP请求类型的特殊验证
-        if (step.getType() == ScenarioStep.StepType.HTTP_REQUEST || 
-            step.getType() == ScenarioStep.StepType.API_CALL) {
+        // HTTP请求类型的特殊验证（只有在场景配置存在时才验证URL）
+        if ((step.getType() == ScenarioStep.StepType.HTTP_REQUEST || 
+            step.getType() == ScenarioStep.StepType.API_CALL) &&
+            step.getScenarioConfig() != null) {
             if (step.getRequestUrl() == null || step.getRequestUrl().trim().isEmpty()) {
                 throw new IllegalArgumentException("HTTP请求步骤必须设置请求URL");
             }

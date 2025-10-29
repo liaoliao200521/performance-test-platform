@@ -68,6 +68,21 @@
               </el-form-item>
             </el-col>
             <el-col :span="12">
+              <el-form-item label="压测需求" prop="requirementId">
+                <el-select v-model="testPlanForm.requirementId" placeholder="请选择压测需求" style="width: 100%;">
+                  <el-option 
+                    v-for="requirement in filteredRequirements" 
+                    :key="requirement.id" 
+                    :label="requirement.name" 
+                    :value="requirement.id" 
+                  />
+                </el-select>
+              </el-form-item>
+            </el-col>
+          </el-row>
+          
+          <el-row :gutter="20">
+            <el-col :span="12">
               <el-form-item label="执行人" prop="executor">
                 <el-input v-model="testPlanForm.executor" placeholder="请输入执行人" />
               </el-form-item>
@@ -125,14 +140,30 @@
             </el-col>
           </el-row>
           
-          <el-form-item label="测试时间" prop="testTime">
-            <el-date-picker
-              v-model="testPlanForm.testTime"
-              type="datetime"
-              placeholder="请选择测试时间"
-              style="width: 100%;"
-            />
-          </el-form-item>
+          <!-- 删除测试时间表单项 -->
+          <!-- 添加计划开始时间和结束时间表单项 -->
+          <el-row :gutter="20">
+            <el-col :span="12">
+              <el-form-item label="计划开始时间" prop="plannedStartTime">
+                <el-date-picker
+                  v-model="testPlanForm.plannedStartTime"
+                  type="datetime"
+                  placeholder="请选择计划开始时间"
+                  style="width: 100%;"
+                />
+              </el-form-item>
+            </el-col>
+            <el-col :span="12">
+              <el-form-item label="计划结束时间" prop="plannedEndTime">
+                <el-date-picker
+                  v-model="testPlanForm.plannedEndTime"
+                  type="datetime"
+                  placeholder="请选择计划结束时间"
+                  style="width: 100%;"
+                />
+              </el-form-item>
+            </el-col>
+          </el-row>
           
           <el-form-item label="参与人员" prop="participants">
             <el-input
@@ -204,27 +235,32 @@
             </div>
           </el-card>
           
-          <el-card class="rollback-card" style="margin-top: 20px;">
+          <!-- 回滚方案 -->
+          <el-card class="rollback-card">
             <div slot="header" class="clearfix">
               <span>回滚方案</span>
             </div>
-            <el-row :gutter="20">
-              <el-col :span="12">
-                <el-form-item label="方案名称" prop="rollbackPlan.planName">
-                  <el-input v-model="(testPlanForm.rollbackPlan as RollbackPlan).planName" placeholder="请输入方案名称" />
-                </el-form-item>
-              </el-col>
-              <el-col :span="12">
-                <el-form-item label="负责人" prop="rollbackPlan.responsiblePerson">
-                  <el-input v-model="(testPlanForm.rollbackPlan as RollbackPlan).responsiblePerson" placeholder="请输入负责人" />
-                </el-form-item>
-              </el-col>
-            </el-row>
+            <el-form-item label="方案名称" prop="rollbackPlan.planName">
+              <el-input v-model="testPlanForm.rollbackPlan.planName" placeholder="请输入方案名称" />
+            </el-form-item>
+            <el-form-item label="责任人" prop="rollbackPlan.responsiblePerson">
+              <el-input v-model="testPlanForm.rollbackPlan.responsiblePerson" placeholder="请输入责任人" />
+            </el-form-item>
             <el-form-item label="触发条件" prop="rollbackPlan.triggerConditions">
-              <el-input v-model="(testPlanForm.rollbackPlan as RollbackPlan).triggerConditions" type="textarea" :rows="2" placeholder="请输入触发条件" />
+              <el-input
+                v-model="testPlanForm.rollbackPlan.triggerConditions"
+                type="textarea"
+                :rows="3"
+                placeholder="请输入触发条件"
+              />
             </el-form-item>
             <el-form-item label="回滚步骤" prop="rollbackPlan.rollbackSteps">
-              <el-input v-model="(testPlanForm.rollbackPlan as RollbackPlan).rollbackSteps" type="textarea" :rows="3" placeholder="请输入回滚步骤" />
+              <el-input
+                v-model="testPlanForm.rollbackPlan.rollbackSteps"
+                type="textarea"
+                :rows="4"
+                placeholder="请输入回滚步骤"
+              />
             </el-form-item>
           </el-card>
         </el-tab-pane>
@@ -234,40 +270,76 @@
           <el-card class="approval-card">
             <div slot="header" class="clearfix">
               <span>审批流程</span>
-              <el-button style="float: right; padding: 3px 0" type="text" @click="addApprovalStep">添加审批节点</el-button>
+              <el-button style="float: right; padding: 3px 0" type="text" @click="addApprovalProcess">添加审批流程</el-button>
             </div>
-            <div v-for="(step, index) in testPlanForm.approvalProcesses && testPlanForm.approvalProcesses.length > 0 ? testPlanForm.approvalProcesses[0].approvalSteps || [] : []" :key="index" class="approval-step">
+            <div v-for="(process, pIndex) in testPlanForm.approvalProcesses" :key="pIndex" class="approval-process">
               <el-row :gutter="20">
-                <el-col :span="6">
-                  <el-form-item :label="`节点${index+1}名称`" :prop="`approvalProcesses.0.approvalSteps.${index}.stepName`" :rules="{ required: true, message: '请输入节点名称', trigger: 'blur' }">
-                    <el-input v-model="step.stepName" placeholder="请输入节点名称" />
+                <el-col :span="8">
+                  <el-form-item label="流程名称" :prop="`approvalProcesses.${pIndex}.processName`" :rules="{ required: true, message: '请输入流程名称', trigger: 'blur' }">
+                    <el-input v-model="process.processName" placeholder="请输入流程名称" />
                   </el-form-item>
                 </el-col>
-                <el-col :span="6">
-                  <el-form-item label="审批人" :prop="`approvalProcesses.0.approvalSteps.${index}.approver`" :rules="{ required: true, message: '请输入审批人', trigger: 'blur' }">
-                    <el-input v-model="step.approver" placeholder="请输入审批人" />
+                <el-col :span="8">
+                  <el-form-item label="审批类型" :prop="`approvalProcesses.${pIndex}.approvalType`" :rules="{ required: true, message: '请选择审批类型', trigger: 'change' }">
+                    <el-select v-model="process.approvalType" placeholder="请选择审批类型" style="width: 100%;">
+                      <el-option label="技术审批" value="TECHNICAL" />
+                      <el-option label="业务审批" value="BUSINESS" />
+                      <el-option label="管理审批" value="MANAGEMENT" />
+                      <el-option label="压测计划审批" value="TEST_PLAN" />
+                    </el-select>
                   </el-form-item>
                 </el-col>
-                <el-col :span="6">
-                  <el-form-item label="审批角色" :prop="`approvalProcesses.0.approvalSteps.${index}.approverRole`">
-                    <el-input v-model="step.approverRole" placeholder="请输入审批角色" />
-                  </el-form-item>
-                </el-col>
-                <el-col :span="6">
-                  <el-form-item>
-                    <el-button type="danger" @click="removeApprovalStep(index)">删除</el-button>
+                <el-col :span="8">
+                  <el-form-item label="申请人" :prop="`approvalProcesses.${pIndex}.applicant`" :rules="{ required: true, message: '请输入申请人', trigger: 'blur' }">
+                    <el-input v-model="process.applicant" placeholder="请输入申请人" />
                   </el-form-item>
                 </el-col>
               </el-row>
+              
+              <!-- 审批步骤 -->
+              <div class="approval-steps">
+                <div class="steps-header">
+                  <span>审批步骤</span>
+                  <el-button type="text" @click="addApprovalStep(pIndex)">添加步骤</el-button>
+                </div>
+                <div v-for="(step, sIndex) in process.approvalSteps" :key="sIndex" class="approval-step">
+                  <el-row :gutter="20">
+                    <el-col :span="6">
+                      <el-form-item label="审批人" :prop="`approvalProcesses.${pIndex}.approvalSteps.${sIndex}.approver`" :rules="{ required: true, message: '请输入审批人', trigger: 'blur' }">
+                        <el-input v-model="step.approver" placeholder="请输入审批人" />
+                      </el-form-item>
+                    </el-col>
+                    <el-col :span="6">
+                      <el-form-item label="审批顺序" :prop="`approvalProcesses.${pIndex}.approvalSteps.${sIndex}.stepOrder`" :rules="{ required: true, message: '请输入审批顺序', trigger: 'blur' }">
+                        <el-input-number v-model="step.stepOrder" :min="1" controls-position="right" style="width: 100%;" />
+                      </el-form-item>
+                    </el-col>
+                    <el-col :span="6">
+                      <el-form-item label="审批条件" :prop="`approvalProcesses.${pIndex}.approvalSteps.${sIndex}.condition`">
+                        <el-input v-model="step.condition" placeholder="请输入审批条件" />
+                      </el-form-item>
+                    </el-col>
+                    <el-col :span="6">
+                      <el-form-item>
+                        <el-button type="danger" @click="removeApprovalStep(pIndex, sIndex)">删除步骤</el-button>
+                      </el-form-item>
+                    </el-col>
+                  </el-row>
+                </div>
+              </div>
+              
+              <el-form-item>
+                <el-button type="danger" @click="removeApprovalProcess(pIndex)">删除流程</el-button>
+              </el-form-item>
             </div>
           </el-card>
         </el-tab-pane>
       </el-tabs>
       
-      <el-form-item>
-        <el-button type="primary" @click="handleSubmit" :loading="submitLoading">保存</el-button>
+      <div class="form-actions">
         <el-button @click="handleCancel">取消</el-button>
-      </el-form-item>
+        <el-button type="primary" @click="handleSubmit" :loading="submitLoading">提交</el-button>
+      </div>
     </el-form>
   </div>
 </template>
@@ -281,6 +353,7 @@ import { TestPlan, TestStatus, NotificationMethod, RiskAssessment, RollbackPlan,
 import * as testApi from '@/api/test'
 import * as projectApi from '@/api/project'
 import * as scenarioApi from '@/api/scenario'
+import * as requirementApi from '@/api/requirement'
 
 const route = useRoute()
 const router = useRouter()
@@ -303,6 +376,7 @@ const submitLoading = ref(false)
 const projects = ref<{id: number, name: string}[]>([])
 const testScenarios = ref<{id: number, name: string}[]>([])
 const scenarioConfigs = ref<{id: number, name: string, scenarioId?: number}[]>([])
+const requirements = ref<{id: number, name: string, projectId?: number}[]>([])
 
 // 过滤后的测试场景（根据选择的项目过滤）
 const filteredTestScenarios = computed(() => {
@@ -316,74 +390,83 @@ const filteredTestScenarios = computed(() => {
 // 过滤后的场景配置（根据选择的测试场景过滤）
 const filteredScenarioConfigs = computed(() => {
   if (!testPlanForm.scenarioId) {
-    // 如果没有选择测试场景，但是选择了项目，则根据项目过滤场景配置
-    if (testPlanForm.projectId) {
-      // 这里假设场景配置与项目关联，需要根据实际情况调整过滤逻辑
-      return scenarioConfigs.value
-    }
     return scenarioConfigs.value
   }
   return scenarioConfigs.value.filter(config => config.scenarioId === testPlanForm.scenarioId)
 })
 
+// 过滤后的压测需求（根据选择的项目过滤）
+const filteredRequirements = computed(() => {
+  if (!testPlanForm.projectId) {
+    return requirements.value
+  }
+  return requirements.value.filter(req => req.projectId === testPlanForm.projectId)
+})
+
 // 表单数据
 const testPlanForm = reactive<TestPlan>({
+  id: undefined,
   name: '',
-  monitorUrl: '',
-  testPurpose: '',
-  executor: '',
   description: '',
-  machineCount: 1,
+  projectId: undefined,
+  testPurpose: '',
+  // 删除testTime字段
+  // 添加计划开始时间和结束时间字段
+  plannedStartTime: '',
+  plannedEndTime: '',
+  machineCount: undefined,
   machineModel: '',
+  executor: '',
+  serviceIds: '',
+  scenarioId: undefined,
+  scenarioConfigId: undefined,
+  requirementId: undefined, // 新增压测需求ID字段
   department: '',
   participants: '',
   notificationContent: '',
   notificationMethod: NotificationMethod.NONE,
   status: TestStatus.CREATED,
+  monitorUrl: '',
   riskAssessments: [],
   rollbackPlan: {
+    id: undefined,
     planName: '',
     responsiblePerson: '',
     triggerConditions: '',
     rollbackSteps: ''
   },
-  approvalProcesses: [{
-    processName: '压测计划审批',
-    approvalType: ApprovalType.TEST_PLAN,
-    applicant: '',
-    approvalSteps: []
-  }]
+  approvalProcesses: []
 })
 
 // 表单验证规则
 const formRules = reactive<FormRules>({
-  name: [{ required: true, message: '请输入计划名称', trigger: 'blur' }],
-  monitorUrl: [{ required: true, message: '请输入监控URL', trigger: 'blur' }]
+  name: [
+    { required: true, message: '请输入计划名称', trigger: 'blur' }
+  ],
+  projectId: [
+    { required: true, message: '请选择所属项目', trigger: 'change' }
+  ],
+  scenarioId: [
+    { required: true, message: '请选择测试场景', trigger: 'change' }
+  ],
+  scenarioConfigId: [
+    { required: true, message: '请选择场景配置', trigger: 'change' }
+  ],
+  requirementId: [
+    { required: true, message: '请选择压测需求', trigger: 'change' }
+  ],
+  executor: [
+    { required: true, message: '请输入执行人', trigger: 'blur' }
+  ]
 })
-
-// 处理项目变化
-const handleProjectChange = (projectId: number) => {
-  // 当项目变化时，清空已选择的测试场景和场景配置
-  testPlanForm.scenarioId = undefined
-  testPlanForm.scenarioConfigId = undefined
-  // 使用projectId参数来执行过滤逻辑
-  console.log('Project changed to:', projectId)
-}
-
-// 处理测试场景变化
-const handleScenarioChange = (scenarioId: number) => {
-  // 当测试场景变化时，清空已选择的场景配置
-  testPlanForm.scenarioConfigId = undefined
-  // 使用scenarioId参数来执行过滤逻辑
-  console.log('Scenario changed to:', scenarioId)
-}
 
 // 获取项目列表
 const fetchProjects = async () => {
   try {
     const response = await projectApi.getAllProjects()
-    projects.value = response.data.map((project: any) => ({
-      id: project.id,
+    // 修复类型不匹配问题
+    projects.value = response.data.map(project => ({
+      id: project.id || 0,
       name: project.name
     }))
   } catch (error) {
@@ -395,8 +478,9 @@ const fetchProjects = async () => {
 const fetchTestScenarios = async () => {
   try {
     const response = await scenarioApi.getAllTestScenarios()
-    testScenarios.value = response.data.map((scenario: any) => ({
-      id: scenario.id,
+    // 修复类型不匹配问题
+    testScenarios.value = response.data.map(scenario => ({
+      id: scenario.id || 0,
       name: scenario.name
     }))
   } catch (error) {
@@ -407,15 +491,35 @@ const fetchTestScenarios = async () => {
 // 获取场景配置列表
 const fetchScenarioConfigs = async () => {
   try {
-    const response = await scenarioApi.getScenarioConfigs()
-    scenarioConfigs.value = response.data.content.map((config: any) => ({
-      id: config.id,
-      name: config.name,
-      scenarioId: config.scenarioId
-    }))
+    const response = await scenarioApi.getScenarioConfigs(0, 1000) // 获取所有配置
+    scenarioConfigs.value = response.data.content
   } catch (error) {
     ElMessage.error('获取场景配置列表失败')
   }
+}
+
+// 获取压测需求列表
+const fetchRequirements = async () => {
+  try {
+    const response = await requirementApi.getAllRequirements(0, 1000) // 获取所有需求
+    requirements.value = response.data.content || []
+  } catch (error) {
+    ElMessage.error('获取压测需求列表失败')
+  }
+}
+
+// 项目选择变化时的处理
+const handleProjectChange = (projectId: number) => {
+  // 清空场景和配置选择
+  testPlanForm.scenarioId = undefined
+  testPlanForm.scenarioConfigId = undefined
+  testPlanForm.requirementId = undefined
+}
+
+// 测试场景选择变化时的处理
+const handleScenarioChange = (scenarioId: number) => {
+  // 清空场景配置选择
+  testPlanForm.scenarioConfigId = undefined
 }
 
 // 添加风险评估
@@ -425,8 +529,8 @@ const addRiskAssessment = () => {
   }
   testPlanForm.riskAssessments.push({
     riskName: '',
-    riskLevel: RiskLevel.MEDIUM
-  } as RiskAssessment)
+    riskLevel: RiskLevel.LOW
+  })
 }
 
 // 删除风险评估
@@ -436,48 +540,47 @@ const removeRiskAssessment = (index: number) => {
   }
 }
 
-// 添加审批节点
-const addApprovalStep = () => {
-  // 确保approvalProcesses存在且为数组
+// 添加审批流程
+const addApprovalProcess = () => {
   if (!testPlanForm.approvalProcesses) {
     testPlanForm.approvalProcesses = []
   }
-  
-  // 确保至少有一个审批流程对象
-  if (testPlanForm.approvalProcesses.length === 0) {
-    testPlanForm.approvalProcesses.push({
-      processName: '压测计划审批',
-      approvalType: ApprovalType.TEST_PLAN,
-      applicant: '',
-      approvalSteps: []
-    } as ApprovalProcess)
-  }
-  
-  // 确保approvalSteps存在且为数组
-  const approvalProcess = testPlanForm.approvalProcesses[0];
-  if (!approvalProcess.approvalSteps) {
-    approvalProcess.approvalSteps = []
-  }
-  
-  approvalProcess.approvalSteps.push({
-    stepName: '',
-    approver: '',
-    stepOrder: (approvalProcess.approvalSteps.length + 1)
-  } as ApprovalStep)
+  testPlanForm.approvalProcesses.push({
+    processName: '',
+    approvalType: ApprovalType.TEST_PLAN,
+    applicant: '',
+    approvalSteps: []
+  })
 }
 
-// 删除审批节点
-const removeApprovalStep = (index: number) => {
-  // 确保数据结构存在
-  if (testPlanForm.approvalProcesses && testPlanForm.approvalProcesses.length > 0) {
-    const approvalProcess = testPlanForm.approvalProcesses[0];
-    if (approvalProcess.approvalSteps && Array.isArray(approvalProcess.approvalSteps)) {
-      approvalProcess.approvalSteps.splice(index, 1)
-      // 重新排序
-      approvalProcess.approvalSteps.forEach((step, i) => {
-        step.stepOrder = i + 1
-      })
-    }
+// 删除审批流程
+const removeApprovalProcess = (index: number) => {
+  if (testPlanForm.approvalProcesses) {
+    testPlanForm.approvalProcesses.splice(index, 1)
+  }
+}
+
+// 添加审批步骤
+const addApprovalStep = (processIndex: number) => {
+  if (!testPlanForm.approvalProcesses) return
+  const process = testPlanForm.approvalProcesses[processIndex]
+  if (!process.approvalSteps) {
+    process.approvalSteps = []
+  }
+  process.approvalSteps.push({
+    stepName: '',
+    approver: '',
+    stepOrder: process.approvalSteps.length + 1,
+    condition: ''
+  })
+}
+
+// 删除审批步骤
+const removeApprovalStep = (processIndex: number, stepIndex: number) => {
+  if (!testPlanForm.approvalProcesses) return
+  const process = testPlanForm.approvalProcesses[processIndex]
+  if (process.approvalSteps) {
+    process.approvalSteps.splice(stepIndex, 1)
   }
 }
 
@@ -487,29 +590,6 @@ const fetchTestPlanDetail = async (id: number) => {
   try {
     const response = await testApi.getTestPlanById(id)
     Object.assign(testPlanForm, response.data)
-    
-    // 确保必要的嵌套对象存在
-    if (!testPlanForm.riskAssessments) {
-      testPlanForm.riskAssessments = []
-    }
-    
-    if (!testPlanForm.rollbackPlan) {
-      testPlanForm.rollbackPlan = {
-        planName: '',
-        responsiblePerson: '',
-        triggerConditions: '',
-        rollbackSteps: ''
-      } as RollbackPlan
-    }
-    
-    if (!testPlanForm.approvalProcesses || testPlanForm.approvalProcesses.length === 0) {
-      testPlanForm.approvalProcesses = [{
-        processName: '压测计划审批',
-        approvalType: ApprovalType.TEST_PLAN,
-        applicant: '',
-        approvalSteps: []
-      } as ApprovalProcess]
-    }
   } catch (error) {
     ElMessage.error('获取测试计划详情失败')
   } finally {
@@ -553,6 +633,7 @@ onMounted(() => {
   fetchProjects()
   fetchTestScenarios()
   fetchScenarioConfigs()
+  fetchRequirements()
   
   // 检查是否为编辑模式
   if (route.params.id) {
@@ -589,5 +670,17 @@ onMounted(() => {
 
 .risk-card, .rollback-card, .approval-card {
   margin-bottom: 20px;
+}
+
+.steps-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.form-actions {
+  text-align: center;
+  margin-top: 20px;
 }
 </style>

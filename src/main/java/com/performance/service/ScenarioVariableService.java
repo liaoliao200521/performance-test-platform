@@ -38,20 +38,25 @@ public class ScenarioVariableService {
     public ScenarioVariable createScenarioVariable(ScenarioVariable variable) {
         logger.info("Creating scenario variable: {}", variable.getName());
         
-        // 验证场景配置存在
-        if (variable.getScenarioConfig() == null || variable.getScenarioConfig().getId() == null) {
-            throw new IllegalArgumentException("场景配置不能为空");
+        // 验证场景配置存在（但允许场景配置为null）
+        if (variable.getScenarioConfig() != null && variable.getScenarioConfig().getId() != null && variable.getScenarioConfig().getId() > 0) {
+            // 如果提供了有效的场景配置ID，需要查找完整的场景配置对象
+            Optional<ScenarioConfig> configOpt = scenarioConfigRepository.findById(variable.getScenarioConfig().getId());
+            if (!configOpt.isPresent()) {
+                throw new IllegalArgumentException("场景配置不存在");
+            }
+            variable.setScenarioConfig(configOpt.get());
+        } else {
+            // 如果没有提供有效的场景配置ID，设置为null
+            variable.setScenarioConfig(null);
         }
         
-        Optional<ScenarioConfig> configOpt = scenarioConfigRepository.findById(variable.getScenarioConfig().getId());
-        if (!configOpt.isPresent()) {
-            throw new IllegalArgumentException("场景配置不存在");
-        }
-        
-        // 验证变量名称唯一性
-        if (scenarioVariableRepository.existsByScenarioConfigIdAndName(
-                variable.getScenarioConfig().getId(), variable.getName())) {
-            throw new IllegalArgumentException("变量名称已存在: " + variable.getName());
+        // 验证变量名称唯一性（仅在场景配置存在时验证）
+        if (variable.getScenarioConfig() != null && variable.getScenarioConfig().getId() != null) {
+            if (scenarioVariableRepository.existsByScenarioConfigIdAndName(
+                    variable.getScenarioConfig().getId(), variable.getName())) {
+                throw new IllegalArgumentException("变量名称已存在: " + variable.getName());
+            }
         }
         
         // 设置默认值并验证

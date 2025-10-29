@@ -1,8 +1,14 @@
 package com.performance.service.impl;
 
+import com.performance.model.Project;
+import com.performance.model.ScenarioConfig;
 import com.performance.model.TestPlan;
 import com.performance.model.TestResult;
+import com.performance.model.TestScenario;
+import com.performance.repository.ProjectRepository;
+import com.performance.repository.ScenarioConfigRepository;
 import com.performance.repository.TestPlanRepository;
+import com.performance.repository.TestScenarioRepository;
 import com.performance.service.TestService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -19,10 +25,34 @@ public class TestServiceImpl implements TestService {
     @Autowired
     private TestPlanRepository testPlanRepository;
     
+    @Autowired
+    private ProjectRepository projectRepository;
+    
+    @Autowired
+    private TestScenarioRepository testScenarioRepository;
+    
+    @Autowired
+    private ScenarioConfigRepository scenarioConfigRepository;
+    
     private final Map<Long, List<TestResult>> testResults = new ConcurrentHashMap<>();
     
     @Override
     public TestPlan createTestPlan(TestPlan testPlan) {
+        // 设置关联的项目
+        if (testPlan.getProject() != null && testPlan.getProject().getId() != null) {
+            projectRepository.findById(testPlan.getProject().getId()).ifPresent(testPlan::setProject);
+        }
+        
+        // 设置关联的测试场景
+        if (testPlan.getScenario() != null && testPlan.getScenario().getId() != null) {
+            testScenarioRepository.findById(testPlan.getScenario().getId()).ifPresent(testPlan::setScenario);
+        }
+        
+        // 设置关联的场景配置
+        if (testPlan.getScenarioConfig() != null && testPlan.getScenarioConfig().getId() != null) {
+            scenarioConfigRepository.findById(testPlan.getScenarioConfig().getId()).ifPresent(testPlan::setScenarioConfig);
+        }
+        
         return testPlanRepository.save(testPlan);
     }
     

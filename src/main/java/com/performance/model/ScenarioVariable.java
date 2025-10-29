@@ -6,6 +6,7 @@ import java.time.LocalDateTime;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**
  * 场景变量模型类
@@ -20,11 +21,13 @@ public class ScenarioVariable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     
-    @NotNull(message = "关联场景配置不能为空")
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "scenario_config_id", nullable = false)
-    @JsonIgnore
+    @JoinColumn(name = "scenario_config_id", nullable = true)
     private ScenarioConfig scenarioConfig;
+    
+    // 添加scenarioConfigId字段，用于存储场景配置ID
+    @Column(name = "scenario_config_id", insertable = false, updatable = false)
+    private Long scenarioConfigId;
     
     @NotBlank(message = "变量名称不能为空")
     @Column(nullable = false, length = 100)
@@ -293,10 +296,30 @@ public class ScenarioVariable {
         this.id = id;
     }
     
+    @JsonProperty("scenarioConfigId")
+    public Long getScenarioConfigId() {
+        if (scenarioConfigId != null) {
+            return scenarioConfigId;
+        }
+        return scenarioConfig != null ? scenarioConfig.getId() : null;
+    }
+    
+    @JsonProperty("scenarioConfigId")
+    public void setScenarioConfigId(Long scenarioConfigId) {
+        this.scenarioConfigId = scenarioConfigId;
+        if (scenarioConfigId != null && scenarioConfigId > 0) {
+            ScenarioConfig config = new ScenarioConfig();
+            config.setId(scenarioConfigId);
+            this.scenarioConfig = config;
+        } else {
+            this.scenarioConfig = null;
+        }
+    }
+
     public ScenarioConfig getScenarioConfig() {
         return scenarioConfig;
     }
-    
+
     public void setScenarioConfig(ScenarioConfig scenarioConfig) {
         this.scenarioConfig = scenarioConfig;
     }

@@ -11,11 +11,8 @@ import java.util.Objects;
  */
 @Entity
 @Table(name = "performance_trends", indexes = {
-    @Index(name = "idx_trend_name", columnList = "trend_name"),
-    @Index(name = "idx_trend_status", columnList = "trend_status"),
-    @Index(name = "idx_metric_name", columnList = "metric_name"),
-    @Index(name = "idx_analysis_period", columnList = "analysis_start_time,analysis_end_time"),
-    @Index(name = "idx_created_at", columnList = "created_at")
+    @Index(name = "idx_trend_created_at", columnList = "created_at"),
+    @Index(name = "idx_trend_metric", columnList = "metric_name")
 })
 public class PerformanceTrend {
     

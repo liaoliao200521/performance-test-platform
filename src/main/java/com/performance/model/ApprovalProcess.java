@@ -77,7 +77,7 @@ public class ApprovalProcess {
     /**
      * 完成时间
      */
-    @Column(name = "completion_time")
+    @Column(name = "completion_time", nullable = true)
     private LocalDateTime completionTime;
     
     /**
@@ -96,7 +96,7 @@ public class ApprovalProcess {
     /**
      * 更新时间
      */
-    @Column(name = "updated_at")
+    @Column(name = "updated_at", nullable = true)
     private LocalDateTime updatedAt;
     
     /**

@@ -4,15 +4,20 @@ import com.performance.engine.ExecutionEngine;
 import com.performance.engine.ExecutionException;
 import com.performance.engine.config.ExecutionConfig;
 import com.performance.engine.factory.ExecutionEngineFactory;
+import com.performance.engine.jmx.JmxScriptGenerator;
 import com.performance.engine.result.ExecutionResult;
 import com.performance.model.LoadTestEngine;
 import com.performance.model.LoadTestTask;
 import com.performance.model.ScenarioConfig;
+import com.performance.model.ScenarioStep;
+import com.performance.model.TaskExecution;
 import com.performance.service.LoadTestTaskService;
 import com.performance.service.ScenarioConfigService;
+import com.performance.service.ScenarioStepService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.ApplicationContext;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
@@ -31,13 +36,19 @@ public class ExecutionEngineManager {
     private static final Logger logger = LoggerFactory.getLogger(ExecutionEngineManager.class);
     
     @Autowired
+    private ApplicationContext applicationContext;
+    
+    @Autowired
     private ExecutionEngineFactory engineFactory;
     
     @Autowired
-    private LoadTestTaskService taskService;
+    private ScenarioConfigService scenarioConfigService;
     
     @Autowired
-    private ScenarioConfigService scenarioConfigService;
+    private ScenarioStepService scenarioStepService;
+    
+    @Autowired
+    private JmxScriptGenerator jmxScriptGenerator;
     
     // 分布式执行管理器
     @Autowired(required = false)
@@ -47,6 +58,14 @@ public class ExecutionEngineManager {
     private final Map<String, ExecutionContext> executionContexts = new ConcurrentHashMap<>();
     
     /**
+     * 获取任务服务实例
+     * 通过ApplicationContext获取，避免循环依赖
+     */
+    private LoadTestTaskService getTaskService() {
+        return applicationContext.getBean(LoadTestTaskService.class);
+    }
+    
+    /**
      * 启动任务执行
      */
     public String startTaskExecution(Long taskId, String executor) throws ExecutionException {
@@ -54,7 +73,7 @@ public class ExecutionEngineManager {
         
         try {
             // 获取任务信息
-            Optional<LoadTestTask> taskOpt = taskService.findById(taskId);
+            Optional<LoadTestTask> taskOpt = getTaskService().findById(taskId);
             if (!taskOpt.isPresent()) {
                 throw new ExecutionException("TASK_NOT_FOUND", 
                         "Task not found: " + taskId);
@@ -71,6 +90,13 @@ public class ExecutionEngineManager {
             
             // 构建执行配置
             ExecutionConfig config = buildExecutionConfig(task);
+            
+            // 验证执行配置
+            if (!config.isValid()) {
+                logger.error("Invalid execution configuration: {}", config);
+                throw new ExecutionException("INVALID_EXECUTION_CONFIG", 
+                        "Invalid execution configuration: " + config);
+            }
             
             // 检查是否启用分布式执行
             if (config.isEnableDistributedExecution() && distributedExecutionManager != null) {
@@ -104,7 +130,7 @@ public class ExecutionEngineManager {
             
             // 更新任务状态为失败
             try {
-                taskService.failTask(taskId, e.getMessage());
+                getTaskService().failTask(taskId, e.getMessage());
             } catch (Exception updateError) {
                 logger.error("Failed to update task status to failed", updateError);
             }
@@ -130,13 +156,33 @@ public class ExecutionEngineManager {
             task.setLoadTestEngine(engineType);
         }
         
+        // 检查引擎是否可用，如果不可用则尝试选择其他可用引擎
+        if (!engineFactory.isEngineAvailable(engineType)) {
+            logger.warn("Engine {} is not available, trying to select alternative engine", engineType);
+            Set<LoadTestEngine> availableEngines = engineFactory.getAvailableEngines();
+            if (!availableEngines.isEmpty()) {
+                // 选择第一个可用的引擎
+                engineType = availableEngines.iterator().next();
+                logger.info("Selected alternative engine: {}", engineType);
+                task.setLoadTestEngine(engineType);
+            } else {
+                throw new ExecutionException("NO_AVAILABLE_ENGINES", 
+                        "No available execution engines found");
+            }
+        }
+        
         ExecutionEngine engine = engineFactory.getEngine(engineType);
         
         // 准备执行环境
         engine.prepare(config);
         
-        // 更新任务状态
-        task = taskService.startTask(taskId, executor);
+        // 更新任务状态为RUNNING（在这里更新状态，而不是在startTask方法中）
+        task.setStatus(LoadTestTask.TaskStatus.RUNNING);
+        task.setExecutor(executor);
+        if (task.getActualStartTime() == null) {
+            task.setActualStartTime(LocalDateTime.now());
+        }
+        task = getTaskService().updateTask(taskId, task); // 保存更新后的任务状态
         
         // 启动执行
         String executionId = engine.startExecution(config);
@@ -182,7 +228,7 @@ public class ExecutionEngineManager {
             }
             
             // 更新任务状态
-            taskService.completeTask(context.getTaskId(), null);
+            getTaskService().completeTask(context.getTaskId(), null);
             
             // 清理执行上下文
             executionContexts.remove(executionId);
@@ -194,7 +240,7 @@ public class ExecutionEngineManager {
             
             // 标记任务为失败
             try {
-                taskService.failTask(context.getTaskId(), e.getMessage());
+                getTaskService().failTask(context.getTaskId(), e.getMessage());
             } catch (Exception updateError) {
                 logger.error("Failed to update task status", updateError);
             }
@@ -218,7 +264,7 @@ public class ExecutionEngineManager {
         
         try {
             context.getEngine().pauseExecution(executionId);
-            taskService.pauseTask(context.getTaskId());
+            getTaskService().pauseTask(context.getTaskId());
             
             logger.info("Task execution paused successfully: {}", executionId);
             
@@ -243,7 +289,7 @@ public class ExecutionEngineManager {
         
         try {
             context.getEngine().resumeExecution(executionId);
-            taskService.resumeTask(context.getTaskId());
+            getTaskService().resumeTask(context.getTaskId());
             
             logger.info("Task execution resumed successfully: {}", executionId);
             
@@ -417,9 +463,9 @@ public class ExecutionEngineManager {
         ExecutionConfig config = new ExecutionConfig();
         
         // 基础配置
-        config.setTaskId(task.getId().toString());
-        config.setTaskName(task.getName());
-        config.setEngineType(task.getLoadTestEngine());
+        config.setTaskId(task.getId() != null ? task.getId().toString() : "unknown");
+        config.setTaskName(task.getName() != null ? task.getName() : "Unknown Task");
+        config.setEngineType(task.getLoadTestEngine() != null ? task.getLoadTestEngine() : LoadTestEngine.JMETER);
         
         // 负载配置
         config.setConcurrentUsers(task.getConcurrentUsers() != null ? task.getConcurrentUsers() : 1);
@@ -434,13 +480,127 @@ public class ExecutionEngineManager {
             config.setMaxResponseTime(task.getMaxResponseTime().doubleValue());
         }
         
-        // 脚本配置
-        config.setTestScriptContent(task.getTestScripts());
+        // 脚本配置 - 优先使用任务中的脚本，如果没有则尝试生成
+        String testScripts = task.getTestScripts();
+        if (testScripts == null || testScripts.trim().isEmpty()) {
+            // 尝试根据场景配置生成JMX脚本
+            testScripts = generateJmxScriptFromScenario(task);
+        }
+        
+        // 如果仍然没有脚本内容，则使用默认脚本
+        if (testScripts == null || testScripts.trim().isEmpty()) {
+            testScripts = generateDefaultJmxScript(task);
+        }
+        
+        config.setTestScriptContent(testScripts);
         
         // 环境配置
         config.setTargetEnvironment(task.getTestEnvironment());
         
+        logger.debug("Built execution config: {}", config);
+        
         return config;
+    }
+    
+    /**
+     * 根据场景配置生成JMX脚本
+     */
+    private String generateJmxScriptFromScenario(LoadTestTask task) {
+        try {
+            // 检查是否有场景配置
+            if (task.getScenarioConfig() == null && task.getScenarioConfigId() == null) {
+                logger.debug("No scenario config found for task: {}", task.getId());
+                return null;
+            }
+            
+            // 获取场景配置
+            ScenarioConfig scenarioConfig;
+            if (task.getScenarioConfig() != null) {
+                scenarioConfig = task.getScenarioConfig();
+            } else {
+                Optional<ScenarioConfig> configOpt = scenarioConfigService.getScenarioConfigById(task.getScenarioConfigId());
+                if (!configOpt.isPresent()) {
+                    logger.warn("Scenario config not found: {}", task.getScenarioConfigId());
+                    return null;
+                }
+                scenarioConfig = configOpt.get();
+            }
+            
+            // 获取场景步骤
+            List<ScenarioStep> steps = scenarioStepService.getStepsByScenarioConfigId(scenarioConfig.getId());
+            if (steps.isEmpty()) {
+                logger.warn("No steps found for scenario config: {}", scenarioConfig.getId());
+                return null;
+            }
+            
+            // 生成JMX脚本
+            String jmxScript = jmxScriptGenerator.generateJmxScript(scenarioConfig, steps);
+            logger.info("Generated JMX script from scenario config: {}", scenarioConfig.getId());
+            return jmxScript;
+            
+        } catch (Exception e) {
+            logger.error("Failed to generate JMX script from scenario config", e);
+            return null;
+        }
+    }
+    
+    /**
+     * 生成默认的JMX脚本内容
+     */
+    private String generateDefaultJmxScript(LoadTestTask task) {
+        StringBuilder script = new StringBuilder();
+        script.append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
+        script.append("<jmeterTestPlan version=\"1.2\" properties=\"5.0\" jmeter=\"5.6.3\">\n");
+        script.append("  <hashTree>\n");
+        script.append("    <TestPlan guiclass=\"TestPlanGui\" testclass=\"TestPlan\" testname=\"默认测试计划\" enabled=\"true\">\n");
+        script.append("      <stringProp name=\"TestPlan.comments\"></stringProp>\n");
+        script.append("      <boolProp name=\"TestPlan.functional_mode\">false</boolProp>\n");
+        script.append("      <boolProp name=\"TestPlan.serialize_threadgroups\">false</boolProp>\n");
+        script.append("      <elementProp name=\"TestPlan.user_defined_variables\" elementType=\"Arguments\" guiclass=\"ArgumentsPanel\" testclass=\"Arguments\" testname=\"用户定义的变量\" enabled=\"true\">\n");
+        script.append("        <collectionProp name=\"Arguments.arguments\"/>\n");
+        script.append("      </elementProp>\n");
+        script.append("      <stringProp name=\"TestPlan.user_define_classpath\"></stringProp>\n");
+        script.append("    </TestPlan>\n");
+        script.append("    <hashTree>\n");
+        script.append("      <ThreadGroup guiclass=\"ThreadGroupGui\" testclass=\"ThreadGroup\" testname=\"默认线程组\" enabled=\"true\">\n");
+        script.append("        <stringProp name=\"ThreadGroup.on_sample_error\">continue</stringProp>\n");
+        script.append("        <elementProp name=\"ThreadGroup.main_controller\" elementType=\"LoopController\" guiclass=\"LoopControlPanel\" testclass=\"LoopController\" testname=\"循环控制器\" enabled=\"true\">\n");
+        script.append("          <boolProp name=\"LoopController.continue_forever\">false</boolProp>\n");
+        script.append("          <stringProp name=\"LoopController.loops\">1</stringProp>\n");
+        script.append("        </elementProp>\n");
+        script.append("        <stringProp name=\"ThreadGroup.num_threads\">${__P(threads,1)}</stringProp>\n");
+        script.append("        <stringProp name=\"ThreadGroup.ramp_time\">${__P(rampup,1)}</stringProp>\n");
+        script.append("        <boolProp name=\"ThreadGroup.scheduler\">false</boolProp>\n");
+        script.append("        <stringProp name=\"ThreadGroup.duration\"></stringProp>\n");
+        script.append("        <stringProp name=\"ThreadGroup.delay\"></stringProp>\n");
+        script.append("        <boolProp name=\"ThreadGroup.same_user_on_next_iteration\">true</boolProp>\n");
+        script.append("      </ThreadGroup>\n");
+        script.append("      <hashTree>\n");
+        script.append("        <HTTPSamplerProxy guiclass=\"HttpTestSampleGui\" testclass=\"HTTPSamplerProxy\" testname=\"默认HTTP请求\" enabled=\"true\">\n");
+        script.append("          <elementProp name=\"HTTPsampler.Arguments\" elementType=\"Arguments\" guiclass=\"HTTPArgumentsPanel\" testclass=\"Arguments\" testname=\"用户定义的变量\" enabled=\"true\">\n");
+        script.append("            <collectionProp name=\"Arguments.arguments\"/>\n");
+        script.append("          </elementProp>\n");
+        script.append("          <stringProp name=\"HTTPSampler.domain\">example.com</stringProp>\n");
+        script.append("          <stringProp name=\"HTTPSampler.port\"></stringProp>\n");
+        script.append("          <stringProp name=\"HTTPSampler.protocol\">https</stringProp>\n");
+        script.append("          <stringProp name=\"HTTPSampler.contentEncoding\"></stringProp>\n");
+        script.append("          <stringProp name=\"HTTPSampler.path\">/</stringProp>\n");
+        script.append("          <stringProp name=\"HTTPSampler.method\">GET</stringProp>\n");
+        script.append("          <boolProp name=\"HTTPSampler.follow_redirects\">true</boolProp>\n");
+        script.append("          <boolProp name=\"HTTPSampler.auto_redirects\">false</boolProp>\n");
+        script.append("          <boolProp name=\"HTTPSampler.use_keepalive\">true</boolProp>\n");
+        script.append("          <boolProp name=\"HTTPSampler.DO_MULTIPART_POST\">false</boolProp>\n");
+        script.append("          <stringProp name=\"HTTPSampler.embedded_url_re\"></stringProp>\n");
+        script.append("          <stringProp name=\"HTTPSampler.connect_timeout\"></stringProp>\n");
+        script.append("          <stringProp name=\"HTTPSampler.response_timeout\"></stringProp>\n");
+        script.append("        </HTTPSamplerProxy>\n");
+        script.append("        <hashTree/>\n");
+        script.append("      </hashTree>\n");
+        script.append("    </hashTree>\n");
+        script.append("  </hashTree>\n");
+        script.append("</jmeterTestPlan>\n");
+        
+        return script.toString();
     }
     
     private LoadTestEngine selectOptimalEngine(ExecutionConfig config) {
@@ -536,6 +696,9 @@ public class ExecutionEngineManager {
             // 获取执行结果
             ExecutionResult result = context.getEngine().getExecutionResult(executionId);
             
+            // 创建任务执行记录
+            createTaskExecutionRecord(context, result, com.performance.model.TaskExecution.ExecutionStatus.COMPLETED);
+            
             // 更新任务状态
             Map<String, Object> resultData = new HashMap<>();
             resultData.put("totalRequests", result.getTotalRequests());
@@ -543,7 +706,7 @@ public class ExecutionEngineManager {
             resultData.put("averageResponseTime", result.getAverageResponseTime());
             resultData.put("throughput", result.getThroughput());
             
-            taskService.completeTask(context.getTaskId(), resultData);
+            getTaskService().completeTask(context.getTaskId(), resultData);
             
         } catch (Exception e) {
             logger.error("Error handling execution completion: {}", executionId, e);
@@ -555,9 +718,63 @@ public class ExecutionEngineManager {
         logger.error("Execution failed: {}", executionId);
         
         try {
-            taskService.failTask(context.getTaskId(), "Execution failed");
+            // 创建任务执行记录
+            createTaskExecutionRecord(context, null, com.performance.model.TaskExecution.ExecutionStatus.FAILED);
+            
+            getTaskService().failTask(context.getTaskId(), "Execution failed");
         } catch (Exception e) {
             logger.error("Error updating task status to failed", e);
+        }
+    }
+    
+    /**
+     * 创建任务执行记录
+     */
+    private void createTaskExecutionRecord(ExecutionContext context, ExecutionResult result, com.performance.model.TaskExecution.ExecutionStatus status) {
+        try {
+            // 获取任务服务和执行记录仓库
+            LoadTestTaskService taskService = getTaskService();
+            Optional<LoadTestTask> taskOpt = taskService.findById(context.getTaskId());
+            
+            if (!taskOpt.isPresent()) {
+                logger.warn("Task not found when creating execution record: {}", context.getTaskId());
+                return;
+            }
+            
+            LoadTestTask task = taskOpt.get();
+            
+            // 创建执行记录
+            com.performance.model.TaskExecution execution = new com.performance.model.TaskExecution();
+            execution.setTask(task);
+            execution.setExecutionId(context.getExecutionId());
+            execution.setStatus(status);
+            execution.setStartTime(context.getStartTime());
+            execution.setEndTime(LocalDateTime.now());
+            execution.setExecutor(context.getExecutor());
+            
+            // 计算执行持续时间
+            if (context.getStartTime() != null) {
+                execution.setDurationSeconds(java.time.Duration.between(context.getStartTime(), LocalDateTime.now()).getSeconds());
+            }
+            
+            // 设置执行结果
+            if (result != null) {
+                execution.setTotalRequests(result.getTotalRequests());
+                execution.setSuccessfulRequests(result.getSuccessfulRequests());
+                execution.setFailedRequests(result.getFailedRequests());
+                execution.setAverageResponseTime(result.getAverageResponseTime());
+                execution.setMinResponseTime(result.getMinResponseTime());
+                execution.setMaxResponseTime(result.getMaxResponseTime());
+                execution.setThroughput(result.getThroughput());
+                execution.setErrorRate(result.getErrorRate());
+            }
+            
+            // 保存执行记录
+            com.performance.model.TaskExecution savedExecution = taskService.createTaskExecution(execution);
+            logger.info("Created task execution record: {}", savedExecution.getId());
+            
+        } catch (Exception e) {
+            logger.error("Failed to create task execution record", e);
         }
     }
     

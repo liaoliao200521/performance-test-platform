@@ -11,17 +11,27 @@ import java.util.Objects;
  */
 @Entity
 @Table(name = "performance_comparisons", indexes = {
-    @Index(name = "idx_comparison_name", columnList = "comparison_name"),
-    @Index(name = "idx_comparison_status", columnList = "comparison_status"),
     @Index(name = "idx_baseline_execution", columnList = "baseline_execution_id"),
     @Index(name = "idx_target_execution", columnList = "target_execution_id"),
-    @Index(name = "idx_created_at", columnList = "created_at")
+    @Index(name = "idx_comparison_created_at", columnList = "created_at")
 })
 public class PerformanceComparison {
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+     @Column(name = "test_time")
+    private LocalDateTime testTime;
+
+    // getter/setter 必须存在（避免属性无法映射）
+    public LocalDateTime getTestTime() {
+        return testTime;
+    }
+
+    public void setTestTime(LocalDateTime testTime) {
+        this.testTime = testTime;
+    }
     
     /**
      * 比较分析名称

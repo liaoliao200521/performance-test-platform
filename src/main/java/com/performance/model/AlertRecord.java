@@ -11,11 +11,9 @@ import java.util.Objects;
  */
 @Entity
 @Table(name = "alert_records", indexes = {
-    @Index(name = "idx_execution_id", columnList = "execution_id"),
-    @Index(name = "idx_alert_level", columnList = "alert_level"),
-    @Index(name = "idx_alert_status", columnList = "alert_status"),
-    @Index(name = "idx_created_at", columnList = "created_at"),
-    @Index(name = "idx_rule_id", columnList = "rule_id")
+    @Index(name = "idx_alert_execution_id", columnList = "execution_id"),
+    @Index(name = "idx_alert_rule_id", columnList = "alert_rule_id"),
+    @Index(name = "idx_alert_created_at", columnList = "created_at")
 })
 public class AlertRecord {
     
@@ -33,7 +31,7 @@ public class AlertRecord {
     /**
      * 监控规则ID
      */
-    @Column(name = "rule_id")
+    @Column(name = "alert_rule_id")
     private Long ruleId;
     
     /**
@@ -110,19 +108,19 @@ public class AlertRecord {
     /**
      * 最后告警时间
      */
-    @Column(name = "last_alert_time")
+    @Column(name = "last_alert_time", nullable = true)
     private LocalDateTime lastAlertTime;
     
     /**
      * 恢复时间
      */
-    @Column(name = "recovered_time")
+    @Column(name = "recovered_time", nullable = true)
     private LocalDateTime recoveredTime;
     
     /**
      * 确认时间
      */
-    @Column(name = "acknowledged_time")
+    @Column(name = "acknowledged_time", nullable = true)
     private LocalDateTime acknowledgedTime;
     
     /**
@@ -148,7 +146,7 @@ public class AlertRecord {
     /**
      * 更新时间
      */
-    @Column(name = "updated_at")
+    @Column(name = "updated_at", nullable = true)
     private LocalDateTime updatedAt;
     
     /**

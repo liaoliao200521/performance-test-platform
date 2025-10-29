@@ -1,12 +1,13 @@
 package com.performance.controller;
 
-import com.performance.dto.TestPlanDTO;
-import com.performance.model.TestPlan;
-import com.performance.model.TestResult;
+import com.performance.model.*;
 import com.performance.service.TestService;
+import com.performance.dto.TestPlanDTO;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
 import io.swagger.annotations.ApiParam;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,6 +23,8 @@ import java.util.stream.Collectors;
 @RequestMapping("/api/tests")
 @Api(tags = "性能测试管理")
 public class TestController {
+    
+    private static final Logger logger = LoggerFactory.getLogger(TestController.class);
     
     @Autowired
     private TestService testService;
@@ -61,8 +64,8 @@ public class TestController {
     public ResponseEntity<TestPlanDTO> updateTestPlan(
             @ApiParam("测试计划ID") @PathVariable Long id,
             @RequestBody TestPlanDTO testPlanDTO) {
-        testPlanDTO.setId(id);
         TestPlan testPlan = convertToEntity(testPlanDTO);
+        testPlan.setId(id);
         TestPlan updated = testService.updateTestPlan(testPlan);
         TestPlanDTO resultDTO = new TestPlanDTO(updated);
         return ResponseEntity.ok(resultDTO);
@@ -70,45 +73,40 @@ public class TestController {
     
     @DeleteMapping("/plans/{id}")
     @ApiOperation("删除测试计划")
-    public ResponseEntity<Void> deleteTestPlan(
-            @ApiParam("测试计划ID") @PathVariable Long id) {
+    public ResponseEntity<Void> deleteTestPlan(@ApiParam("测试计划ID") @PathVariable Long id) {
         testService.deleteTestPlan(id);
         return ResponseEntity.ok().build();
     }
     
     @PostMapping("/plans/{id}/start")
-    @ApiOperation("启动测试计划")
-    public ResponseEntity<Map<String, Object>> startTest(
-            @ApiParam("测试计划ID") @PathVariable Long id) {
+    @ApiOperation("启动测试")
+    public ResponseEntity<Map<String, Object>> startTest(@ApiParam("测试计划ID") @PathVariable Long id) {
         Map<String, Object> result = testService.startTest(id);
         return ResponseEntity.ok(result);
     }
     
     @PostMapping("/plans/{id}/stop")
-    @ApiOperation("停止测试计划")
-    public ResponseEntity<Map<String, Object>> stopTest(
-            @ApiParam("测试计划ID") @PathVariable Long id) {
+    @ApiOperation("停止测试")
+    public ResponseEntity<Map<String, Object>> stopTest(@ApiParam("测试计划ID") @PathVariable Long id) {
         Map<String, Object> result = testService.stopTest(id);
         return ResponseEntity.ok(result);
     }
     
     @GetMapping("/plans/{id}/results")
     @ApiOperation("获取测试结果")
-    public ResponseEntity<List<TestResult>> getTestResults(
-            @ApiParam("测试计划ID") @PathVariable Long id) {
+    public ResponseEntity<List<TestResult>> getTestResults(@ApiParam("测试计划ID") @PathVariable Long id) {
         List<TestResult> results = testService.getTestResults(id);
         return ResponseEntity.ok(results);
     }
     
     @GetMapping("/plans/{id}/summary")
     @ApiOperation("获取测试摘要")
-    public ResponseEntity<Map<String, Object>> getTestSummary(
-            @ApiParam("测试计划ID") @PathVariable Long id) {
+    public ResponseEntity<Map<String, Object>> getTestSummary(@ApiParam("测试计划ID") @PathVariable Long id) {
         Map<String, Object> summary = testService.getTestSummary(id);
         return ResponseEntity.ok(summary);
     }
     
-    @GetMapping("/status")
+    @GetMapping("/system/status")
     @ApiOperation("获取系统状态")
     public ResponseEntity<Map<String, Object>> getSystemStatus() {
         Map<String, Object> status = testService.getSystemStatus();
@@ -145,7 +143,9 @@ public class TestController {
         entity.setDescription(dto.getDescription());
         entity.setMonitorUrl(dto.getMonitorUrl());
         entity.setTestPurpose(dto.getTestPurpose());
-        entity.setTestTime(dto.getTestTime());
+        // 新增计划开始时间和结束时间字段处理
+        entity.setPlannedStartTime(dto.getPlannedStartTime());
+        entity.setPlannedEndTime(dto.getPlannedEndTime());
         entity.setMachineCount(dto.getMachineCount());
         entity.setMachineModel(dto.getMachineModel());
         entity.setExecutor(dto.getExecutor());
@@ -155,9 +155,35 @@ public class TestController {
         entity.setNotificationContent(dto.getNotificationContent());
         entity.setNotificationMethod(dto.getNotificationMethod());
         entity.setStatus(dto.getStatus());
-        entity.setCreatedAt(dto.getCreatedAt());
-        entity.setUpdatedAt(dto.getUpdatedAt());
-        // 注意：关联对象（Project, TestScenario, ScenarioConfig）需要在服务层处理
+        
+        // 处理关联对象
+        if (dto.getProjectId() != null) {
+            Project project = new Project();
+            project.setId(dto.getProjectId());
+            entity.setProject(project);
+        }
+        
+        if (dto.getScenarioId() != null) {
+            TestScenario scenario = new TestScenario();
+            scenario.setId(dto.getScenarioId());
+            entity.setScenario(scenario);
+        }
+        
+        if (dto.getScenarioConfigId() != null) {
+            ScenarioConfig scenarioConfig = new ScenarioConfig();
+            scenarioConfig.setId(dto.getScenarioConfigId());
+            entity.setScenarioConfig(scenarioConfig);
+        }
+        
+        if (dto.getRequirementId() != null) {
+            LoadTestRequirement requirement = new LoadTestRequirement();
+            requirement.setId(dto.getRequirementId());
+            entity.setRequirement(requirement);
+        }
+        
+        // 注意：RiskAssessment实体的处理应该在服务层完成，因为需要复杂的业务逻辑
+        // 这里只是简单地设置关联关系
+        
         return entity;
     }
 }

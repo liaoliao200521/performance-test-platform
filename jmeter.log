@@ -1,0 +1,20 @@
+2025-10-29 09:35:28,829 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2025-10-29 09:35:28,860 INFO o.a.j.JMeter: Loading user properties from: /Users/hugo/Downloads/apache-jmeter-5.6.3_2/bin/user.properties
+2025-10-29 09:35:28,861 INFO o.a.j.JMeter: Loading system properties from: /Users/hugo/Downloads/apache-jmeter-5.6.3_2/bin/system.properties
+2025-10-29 09:35:28,869 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2025-10-29 09:35:28,869 INFO o.a.j.JMeter: Version 5.6.3
+2025-10-29 09:35:28,869 INFO o.a.j.JMeter: java.version=17.0.12
+2025-10-29 09:35:28,870 INFO o.a.j.JMeter: java.vm.name=Java HotSpot(TM) 64-Bit Server VM
+2025-10-29 09:35:28,870 INFO o.a.j.JMeter: os.name=Mac OS X
+2025-10-29 09:35:28,870 INFO o.a.j.JMeter: os.arch=x86_64
+2025-10-29 09:35:28,870 INFO o.a.j.JMeter: os.version=13.7.7
+2025-10-29 09:35:28,870 INFO o.a.j.JMeter: file.encoding=UTF-8
+2025-10-29 09:35:28,870 INFO o.a.j.JMeter: java.awt.headless=null
+2025-10-29 09:35:28,870 INFO o.a.j.JMeter: Max memory     =1073741824
+2025-10-29 09:35:28,871 INFO o.a.j.JMeter: Available Processors =4
+2025-10-29 09:35:28,882 INFO o.a.j.JMeter: Default Locale=English (EN)
+2025-10-29 09:35:28,882 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2025-10-29 09:35:28,882 INFO o.a.j.JMeter: JMeterHome=/Users/hugo/Downloads/apache-jmeter-5.6.3_2
+2025-10-29 09:35:28,882 INFO o.a.j.JMeter: user.dir  =/Users/hugo/Downloads/code_liaoliao/performance-test-platform
+2025-10-29 09:35:28,883 INFO o.a.j.JMeter: PWD       =/Users/hugo/Downloads/code_liaoliao/performance-test-platform
+2025-10-29 09:35:28,884 INFO o.a.j.JMeter: IP: 127.0.0.1 Name: linjingdeMacBook-Pro-2.local FullName: localhost

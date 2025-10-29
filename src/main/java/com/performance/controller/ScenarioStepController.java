@@ -81,6 +81,7 @@ public class ScenarioStepController {
         try {
             logger.debug("Fetching steps by scenario config ID: {}", scenarioConfigId);
             
+            // 修复：确保正确处理响应数据
             if (activeOnly) {
                 List<ScenarioStep> steps = scenarioStepService.getActiveStepsByScenarioConfigId(scenarioConfigId);
                 return ResponseEntity.ok(steps);
@@ -96,7 +97,7 @@ public class ScenarioStepController {
             }
         } catch (Exception e) {
             logger.error("Get steps by scenario config error", e);
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("获取步骤列表时发生错误");
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("获取步骤列表时发生错误: " + e.getMessage());
         }
     }
     

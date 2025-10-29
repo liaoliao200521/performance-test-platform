@@ -4,13 +4,17 @@ export interface TestPlan {
   description?: string
   projectId?: number
   testPurpose?: string
-  testTime?: string
+  // 添加计划开始时间和结束时间字段
+  plannedStartTime?: string
+  plannedEndTime?: string
   machineCount?: number
   machineModel?: string
   executor?: string
   serviceIds?: string
   scenarioId?: number
   scenarioConfigId?: number
+  // 添加压测需求ID字段
+  requirementId?: number
   department?: string
   participants?: string
   notificationContent?: string
@@ -22,8 +26,8 @@ export interface TestPlan {
   monitorUrl?: string
   // 风险评估相关字段
   riskAssessments?: RiskAssessment[]
-  // 回滚方案相关字段
-  rollbackPlan?: RollbackPlan
+  // 回滚方案相关字段（改为非可选）
+  rollbackPlan: RollbackPlan
   // 审批流程相关字段
   approvalProcesses?: ApprovalProcess[]
 }
@@ -102,6 +106,8 @@ export interface ApprovalStep {
   status?: StepStatus
   approvalProcessId?: number
   approvalTime?: string
+  // 添加审批条件字段
+  condition?: string
   createdAt?: string
   updatedAt?: string
 }

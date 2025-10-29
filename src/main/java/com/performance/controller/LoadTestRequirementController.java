@@ -24,6 +24,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+// 添加验证相关的导入
+import javax.validation.Validator;
+import javax.validation.ConstraintViolation;
+import javax.validation.ConstraintViolationException;
+import org.springframework.beans.factory.annotation.Autowired;
+
 /**
  * 压测需求管理Controller
  */
@@ -38,12 +44,16 @@ public class LoadTestRequirementController {
     @Autowired
     private LoadTestRequirementService requirementService;
     
+    // 注入Validator
+    @Autowired
+    private Validator validator;
+    
     @ApiOperation("创建压测需求")
     @PostMapping
     public ResponseEntity<LoadTestRequirement> createRequirement(
-            @Valid @RequestBody LoadTestRequirement requirement) {
+            @RequestBody com.performance.dto.LoadTestRequirementDTO requirementDTO) {
         try {
-            LoadTestRequirement created = requirementService.createRequirement(requirement);
+            LoadTestRequirement created = requirementService.createRequirementFromDTO(requirementDTO);
             return ResponseEntity.status(HttpStatus.CREATED).body(created);
         } catch (IllegalArgumentException e) {
             logger.error("创建压测需求失败: {}", e.getMessage());

@@ -1,27 +1,37 @@
 package com.performance.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import javax.persistence.*;
 import javax.validation.constraints.*;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
 /**
- * 测试执行结果实体类
- * 用于存储和管理性能测试的执行结果数据
+ * 测试执行结果模型类
+ * 用于记录和分析性能测试的执行结果
  */
 @Entity
 @Table(name = "test_execution_results", indexes = {
-    @Index(name = "idx_execution_id", columnList = "execution_id"),
-    @Index(name = "idx_test_scenario", columnList = "test_scenario"),
-    @Index(name = "idx_execution_status", columnList = "execution_status"),
-    @Index(name = "idx_start_time", columnList = "start_time"),
-    @Index(name = "idx_end_time", columnList = "end_time")
+    @Index(name = "idx_result_execution_id", columnList = "execution_id"),
+    @Index(name = "idx_result_status", columnList = "execution_status"),
+    @Index(name = "idx_result_start_time", columnList = "start_time")
 })
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
 public class TestExecutionResult {
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    
+    /**
+     * 关联的场景配置
+     */
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "scenario_config_id")
+    @JsonIgnore
+    private ScenarioConfig scenarioConfig;
     
     /**
      * 执行ID - 唯一标识一次测试执行
@@ -356,6 +366,14 @@ public class TestExecutionResult {
     
     public void setId(Long id) {
         this.id = id;
+    }
+    
+    public ScenarioConfig getScenarioConfig() {
+        return scenarioConfig;
+    }
+    
+    public void setScenarioConfig(ScenarioConfig scenarioConfig) {
+        this.scenarioConfig = scenarioConfig;
     }
     
     public String getExecutionId() {

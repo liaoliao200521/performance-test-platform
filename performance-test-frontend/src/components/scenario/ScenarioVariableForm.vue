@@ -401,30 +401,42 @@ const updateStrategies = [
   { value: UpdateStrategy.CONDITION_BASED, label: '基于条件' }
 ]
 
+// 判断是否为临时ID（负数）
+const isTempId = (id: number): boolean => {
+  return id < 0
+}
+
 // 提交表单
 const handleSubmit = async () => {
   if (!formRef.value) return
-  
-  // 确保场景配置ID被正确设置
-  variableForm.scenarioConfigId = props.scenarioConfigId
-  
-  // 同时设置场景配置对象以满足后端验证要求
-  ;(variableForm as any).scenarioConfig = { id: props.scenarioConfigId }
   
   await formRef.value.validate(async (valid) => {
     if (valid) {
       submitLoading.value = true
       try {
-        if (variableForm.id) {
+        // 确保场景配置ID被正确设置
+        variableForm.scenarioConfigId = props.scenarioConfigId
+        
+        // 判断场景配置ID是否为临时ID
+        if (isTempId(props.scenarioConfigId)) {
+          // 如果是临时ID，不立即保存到数据库，而是通过事件传递给父组件处理
+          ElMessage.info('场景配置尚未保存，变量将暂存于内存中')
+          emit('save-success')
+          return
+        }
+        
+        if (variableForm.id && variableForm.id > 0) {
+          // 更新现有变量
           await scenarioApi.updateScenarioVariable(variableForm.id, variableForm)
           ElMessage.success('变量更新成功')
         } else {
+          // 创建新变量
           await scenarioApi.createScenarioVariable(variableForm)
           ElMessage.success('变量创建成功')
         }
         emit('save-success')
       } catch (error) {
-        ElMessage.error(variableForm.id ? '变量更新失败' : '变量创建失败')
+        ElMessage.error(variableForm.id && variableForm.id > 0 ? '变量更新失败' : '变量创建失败')
       } finally {
         submitLoading.value = false
       }
@@ -463,8 +475,6 @@ onMounted(() => {
     Object.assign(variableForm, props.variable)
   }
   variableForm.scenarioConfigId = props.scenarioConfigId
-  // 同时设置场景配置对象以满足后端验证要求
-  ;(variableForm as any).scenarioConfig = { id: props.scenarioConfigId }
 })
 </script>
 

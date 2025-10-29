@@ -218,6 +218,22 @@ public class ScenarioConfigService {
         // 更新字段
         updateConfigFields(existingConfig, updatedConfig);
         
+        // 如果提供了projectId但没有设置project对象，则根据projectId查找并设置project对象
+        if (updatedConfig.getProjectId() != null && existingConfig.getProject() == null) {
+            Optional<Project> projectOpt = projectRepository.findById(updatedConfig.getProjectId());
+            if (projectOpt.isPresent()) {
+                existingConfig.setProject(projectOpt.get());
+            }
+        }
+        
+        // 如果提供了scenarioId但没有设置scenario对象，则根据scenarioId查找并设置scenario对象
+        if (updatedConfig.getScenarioId() != null && existingConfig.getScenario() == null) {
+            Optional<TestScenario> scenarioOpt = testScenarioRepository.findById(updatedConfig.getScenarioId());
+            if (scenarioOpt.isPresent()) {
+                existingConfig.setScenario(scenarioOpt.get());
+            }
+        }
+        
         // 验证更新后的配置
         validateScenarioConfig(existingConfig);
         
@@ -449,6 +465,15 @@ public class ScenarioConfigService {
         return deletedCount;
     }
     
+    /**
+     * 根据测试场景ID获取场景配置
+     */
+    @Transactional(readOnly = true)
+    public List<ScenarioConfig> getScenarioConfigsByScenarioId(Long scenarioId) {
+        logger.debug("Fetching scenario configs by scenario ID: {}", scenarioId);
+        return scenarioConfigRepository.findByScenarioId(scenarioId);
+    }
+    
     // 私有辅助方法
     
     private String generateConfigCode() {
@@ -643,6 +668,13 @@ public class ScenarioConfigService {
         }
         if (updatedConfig.getAdvancedSettings() != null) {
             existingConfig.setAdvancedSettings(updatedConfig.getAdvancedSettings());
+        }
+        // 添加测试脚本相关字段的更新
+        if (updatedConfig.getTestScriptId() != null) {
+            existingConfig.setTestScriptId(updatedConfig.getTestScriptId());
+        }
+        if (updatedConfig.getTestScriptType() != null) {
+            existingConfig.setTestScriptType(updatedConfig.getTestScriptType());
         }
     }
     

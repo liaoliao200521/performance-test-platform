@@ -13,20 +13,21 @@ public class TestPlanDTO {
     private Long id;
     private String name;
     private String description;
-    // 删除targetUrl字段
-    private String monitorUrl; // 新增监控URL字段
     private Long projectId;
     private String testPurpose;
-    private LocalDateTime testTime;
     private Integer machineCount;
     private String machineModel;
     private String executor;
     private String serviceIds;
     private Long scenarioId;
     private Long scenarioConfigId;
+    private Long requirementId;
     private String department;
     private String participants;
     private String notificationContent;
+    private String monitorUrl;
+    private LocalDateTime plannedStartTime;
+    private LocalDateTime plannedEndTime;
     private NotificationMethod notificationMethod;
     private TestPlan.TestStatus status;
     private LocalDateTime createdAt;
@@ -39,20 +40,29 @@ public class TestPlanDTO {
         this.id = testPlan.getId();
         this.name = testPlan.getName();
         this.description = testPlan.getDescription();
-        // 删除targetUrl字段
-        this.monitorUrl = testPlan.getMonitorUrl(); // 新增监控URL字段
-        this.projectId = testPlan.getProjectId();
+        if (testPlan.getProject() != null) {
+            this.projectId = testPlan.getProject().getId();
+        }
         this.testPurpose = testPlan.getTestPurpose();
-        this.testTime = testPlan.getTestTime();
         this.machineCount = testPlan.getMachineCount();
         this.machineModel = testPlan.getMachineModel();
         this.executor = testPlan.getExecutor();
         this.serviceIds = testPlan.getServiceIds();
-        this.scenarioId = testPlan.getScenarioId();
-        this.scenarioConfigId = testPlan.getScenarioConfigId();
+        if (testPlan.getScenario() != null) {
+            this.scenarioId = testPlan.getScenario().getId();
+        }
+        if (testPlan.getScenarioConfig() != null) {
+            this.scenarioConfigId = testPlan.getScenarioConfig().getId();
+        }
+        if (testPlan.getRequirement() != null) {
+            this.requirementId = testPlan.getRequirement().getId();
+        }
         this.department = testPlan.getDepartment();
         this.participants = testPlan.getParticipants();
         this.notificationContent = testPlan.getNotificationContent();
+        this.monitorUrl = testPlan.getMonitorUrl();
+        this.plannedStartTime = testPlan.getPlannedStartTime();
+        this.plannedEndTime = testPlan.getPlannedEndTime();
         this.notificationMethod = testPlan.getNotificationMethod();
         this.status = testPlan.getStatus();
         this.createdAt = testPlan.getCreatedAt();
@@ -84,17 +94,6 @@ public class TestPlanDTO {
         this.description = description;
     }
     
-    // 删除targetUrl的getter和setter方法
-    
-    // 新增monitorUrl的getter和setter方法
-    public String getMonitorUrl() {
-        return monitorUrl;
-    }
-    
-    public void setMonitorUrl(String monitorUrl) {
-        this.monitorUrl = monitorUrl;
-    }
-    
     public Long getProjectId() {
         return projectId;
     }
@@ -109,14 +108,6 @@ public class TestPlanDTO {
     
     public void setTestPurpose(String testPurpose) {
         this.testPurpose = testPurpose;
-    }
-    
-    public LocalDateTime getTestTime() {
-        return testTime;
-    }
-    
-    public void setTestTime(LocalDateTime testTime) {
-        this.testTime = testTime;
     }
     
     public Integer getMachineCount() {
@@ -167,6 +158,14 @@ public class TestPlanDTO {
         this.scenarioConfigId = scenarioConfigId;
     }
     
+    public Long getRequirementId() {
+        return requirementId;
+    }
+    
+    public void setRequirementId(Long requirementId) {
+        this.requirementId = requirementId;
+    }
+    
     public String getDepartment() {
         return department;
     }
@@ -189,6 +188,30 @@ public class TestPlanDTO {
     
     public void setNotificationContent(String notificationContent) {
         this.notificationContent = notificationContent;
+    }
+    
+    public String getMonitorUrl() {
+        return monitorUrl;
+    }
+    
+    public void setMonitorUrl(String monitorUrl) {
+        this.monitorUrl = monitorUrl;
+    }
+    
+    public LocalDateTime getPlannedStartTime() {
+        return plannedStartTime;
+    }
+    
+    public void setPlannedStartTime(LocalDateTime plannedStartTime) {
+        this.plannedStartTime = plannedStartTime;
+    }
+    
+    public LocalDateTime getPlannedEndTime() {
+        return plannedEndTime;
+    }
+    
+    public void setPlannedEndTime(LocalDateTime plannedEndTime) {
+        this.plannedEndTime = plannedEndTime;
     }
     
     public NotificationMethod getNotificationMethod() {

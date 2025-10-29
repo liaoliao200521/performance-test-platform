@@ -21,17 +21,20 @@ public interface ScenarioVariableRepository extends JpaRepository<ScenarioVariab
     /**
      * 根据场景配置ID查找所有变量
      */
-    List<ScenarioVariable> findByScenarioConfigId(Long scenarioConfigId);
+    @Query("SELECT v FROM ScenarioVariable v WHERE v.scenarioConfig.id = :scenarioConfigId")
+    List<ScenarioVariable> findByScenarioConfigId(@Param("scenarioConfigId") Long scenarioConfigId);
     
     /**
      * 根据场景配置ID分页查询变量
      */
-    Page<ScenarioVariable> findByScenarioConfigId(Long scenarioConfigId, Pageable pageable);
+    @Query("SELECT v FROM ScenarioVariable v WHERE v.scenarioConfig.id = :scenarioConfigId")
+    Page<ScenarioVariable> findByScenarioConfigId(@Param("scenarioConfigId") Long scenarioConfigId, Pageable pageable);
     
     /**
      * 根据场景配置ID和变量名称查找变量
      */
-    Optional<ScenarioVariable> findByScenarioConfigIdAndName(Long scenarioConfigId, String name);
+    @Query("SELECT v FROM ScenarioVariable v WHERE v.scenarioConfig.id = :scenarioConfigId AND v.name = :name")
+    Optional<ScenarioVariable> findByScenarioConfigIdAndName(@Param("scenarioConfigId") Long scenarioConfigId, @Param("name") String name);
     
     /**
      * 根据变量名称查找变量
@@ -76,28 +79,33 @@ public interface ScenarioVariableRepository extends JpaRepository<ScenarioVariab
     /**
      * 根据场景配置ID查找必需的变量
      */
-    List<ScenarioVariable> findByScenarioConfigIdAndIsRequiredTrue(Long scenarioConfigId);
+    @Query("SELECT v FROM ScenarioVariable v WHERE v.scenarioConfig.id = :scenarioConfigId AND v.isRequired = true")
+    List<ScenarioVariable> findByScenarioConfigIdAndIsRequiredTrue(@Param("scenarioConfigId") Long scenarioConfigId);
     
     /**
      * 根据场景配置ID查找加密的变量
      */
-    List<ScenarioVariable> findByScenarioConfigIdAndIsEncryptedTrue(Long scenarioConfigId);
+    @Query("SELECT v FROM ScenarioVariable v WHERE v.scenarioConfig.id = :scenarioConfigId AND v.isEncrypted = true")
+    List<ScenarioVariable> findByScenarioConfigIdAndIsEncryptedTrue(@Param("scenarioConfigId") Long scenarioConfigId);
     
     /**
      * 根据场景配置ID和变量类型查找变量
      */
-    List<ScenarioVariable> findByScenarioConfigIdAndType(Long scenarioConfigId, ScenarioVariable.VariableType type);
+    @Query("SELECT v FROM ScenarioVariable v WHERE v.scenarioConfig.id = :scenarioConfigId AND v.type = :type")
+    List<ScenarioVariable> findByScenarioConfigIdAndType(@Param("scenarioConfigId") Long scenarioConfigId, @Param("type") ScenarioVariable.VariableType type);
     
     /**
      * 根据场景配置ID和作用域查找变量
      */
-    List<ScenarioVariable> findByScenarioConfigIdAndScope(Long scenarioConfigId, ScenarioVariable.VariableScope scope);
+    @Query("SELECT v FROM ScenarioVariable v WHERE v.scenarioConfig.id = :scenarioConfigId AND v.scope = :scope")
+    List<ScenarioVariable> findByScenarioConfigIdAndScope(@Param("scenarioConfigId") Long scenarioConfigId, @Param("scope") ScenarioVariable.VariableScope scope);
     
     /**
      * 根据场景配置ID和数据源类型查找变量
      */
+    @Query("SELECT v FROM ScenarioVariable v WHERE v.scenarioConfig.id = :scenarioConfigId AND v.dataSourceType = :dataSourceType")
     List<ScenarioVariable> findByScenarioConfigIdAndDataSourceType(
-            Long scenarioConfigId, ScenarioVariable.DataSourceType dataSourceType);
+            @Param("scenarioConfigId") Long scenarioConfigId, @Param("dataSourceType") ScenarioVariable.DataSourceType dataSourceType);
     
     /**
      * 根据数据文件路径查找变量
@@ -208,7 +216,8 @@ public interface ScenarioVariableRepository extends JpaRepository<ScenarioVariab
     /**
      * 统计指定场景配置的变量数量
      */
-    long countByScenarioConfigId(Long scenarioConfigId);
+    @Query("SELECT COUNT(v) FROM ScenarioVariable v WHERE v.scenarioConfig.id = :scenarioConfigId")
+    long countByScenarioConfigId(@Param("scenarioConfigId") Long scenarioConfigId);
     
     /**
      * 统计指定类型的变量数量
@@ -243,17 +252,20 @@ public interface ScenarioVariableRepository extends JpaRepository<ScenarioVariab
     /**
      * 统计指定场景配置的必需变量数量
      */
-    long countByScenarioConfigIdAndIsRequiredTrue(Long scenarioConfigId);
+    @Query("SELECT COUNT(v) FROM ScenarioVariable v WHERE v.scenarioConfig.id = :scenarioConfigId AND v.isRequired = true")
+    long countByScenarioConfigIdAndIsRequiredTrue(@Param("scenarioConfigId") Long scenarioConfigId);
     
     /**
      * 检查变量名称是否存在
      */
-    boolean existsByScenarioConfigIdAndName(Long scenarioConfigId, String name);
+    @Query("SELECT COUNT(v) > 0 FROM ScenarioVariable v WHERE v.scenarioConfig.id = :scenarioConfigId AND v.name = :name")
+    boolean existsByScenarioConfigIdAndName(@Param("scenarioConfigId") Long scenarioConfigId, @Param("name") String name);
     
     /**
      * 删除指定场景配置的所有变量
      */
-    void deleteByScenarioConfigId(Long scenarioConfigId);
+    @Query("DELETE FROM ScenarioVariable v WHERE v.scenarioConfig.id = :scenarioConfigId")
+    void deleteByScenarioConfigId(@Param("scenarioConfigId") Long scenarioConfigId);
     
     /**
      * 删除指定数据文件路径的所有变量

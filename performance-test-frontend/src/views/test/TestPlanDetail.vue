@@ -1,10 +1,9 @@
 <template>
-  <div class="test-plan-detail" v-loading="loading">
-    <div class="header">
+  <div class="test-plan-detail">
+    <div class="detail-header">
       <h2>测试计划详情</h2>
-      <div>
+      <div class="header-actions">
         <el-button @click="handleEdit">编辑</el-button>
-        <el-button type="primary" @click="handleStart" :disabled="testPlan.status === 'RUNNING'">启动测试</el-button>
         <el-button @click="handleCancel">返回</el-button>
       </div>
     </div>
@@ -12,9 +11,6 @@
     <el-tabs v-model="activeTab">
       <el-tab-pane label="基本信息" name="basic">
         <el-card class="info-card">
-          <div slot="header" class="clearfix">
-            <span>基本信息</span>
-          </div>
           <el-row :gutter="20">
             <el-col :span="8">
               <div class="info-item">
@@ -35,7 +31,7 @@
             <el-col :span="8">
               <div class="info-item">
                 <span class="label">创建时间:</span>
-                <span class="value">{{ testPlan.createdAt }}</span>
+                <span class="value">{{ formatDateTime(testPlan.createdAt) }}</span>
               </div>
             </el-col>
           </el-row>
@@ -77,7 +73,7 @@
             <el-col :span="8">
               <div class="info-item">
                 <span class="label">测试时间:</span>
-                <span class="value">{{ testPlan.testTime }}</span>
+                <span class="value">{{ formatDateTime(testPlan.testTime) }}</span>
               </div>
             </el-col>
           </el-row>
@@ -228,9 +224,8 @@
             </div>
             
             <el-table :data="testPlan.approvalProcesses[0].approvalSteps" style="width: 100%; margin-top: 20px;">
-              <el-table-column prop="stepName" label="节点名称" width="150"></el-table-column>
-              <el-table-column prop="approver" label="审批人" width="150"></el-table-column>
-              <el-table-column prop="approverRole" label="审批角色" width="150"></el-table-column>
+              <el-table-column prop="stepName" label="步骤名称" width="150"></el-table-column>
+              <el-table-column prop="approver" label="审批人" width="120"></el-table-column>
               <el-table-column prop="status" label="状态" width="100">
                 <template #default="scope">
                   <el-tag :type="getStepStatusTagType(scope.row.status)">
@@ -238,7 +233,12 @@
                   </el-tag>
                 </template>
               </el-table-column>
-              <el-table-column prop="stepOrder" label="顺序" width="80"></el-table-column>
+              <el-table-column prop="approvalTime" label="审批时间" width="180">
+                <template #default="scope">
+                  {{ formatDateTime(scope.row.approvalTime) }}
+                </template>
+              </el-table-column>
+              <el-table-column prop="comments" label="审批意见"></el-table-column>
             </el-table>
           </div>
           <div v-else>
@@ -254,10 +254,11 @@
 import { ref, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import { TestPlan, TestStatus, NotificationMethod, RiskLevel, ApprovalType, ProcessStatus, StepStatus } from '@/types/test'
+import { TestPlan } from '@/types/test'
 import * as testApi from '@/api/test'
 import * as projectApi from '@/api/project'
 import * as scenarioApi from '@/api/scenario'
+import { formatDateTime } from '@/utils/dateUtils'
 
 const route = useRoute()
 const router = useRouter()
@@ -267,17 +268,30 @@ const activeTab = ref('basic')
 const testPlan = ref<TestPlan>({
   id: 0,
   name: '',
-  monitorUrl: '',
-  status: TestStatus.CREATED
+  status: 'CREATED'
 })
 
-// 关联信息
+// 映射数据
 const projectMap = ref<Record<number, string>>({})
 const scenarioMap = ref<Record<number, string>>({})
 const scenarioConfigMap = ref<Record<number, string>>({})
 
 const loading = ref(false)
 const testPlanId = ref<number>(0)
+
+// 状态标签类型
+const getStatusTagType = (status: string | undefined) => {
+  switch (status) {
+    case 'CREATED': return 'info'
+    case 'APPROVING': return 'warning'
+    case 'APPROVED': return 'primary'
+    case 'REJECTED': return 'danger'
+    case 'EXECUTING': return 'warning'
+    case 'COMPLETED': return 'success'
+    case 'CANCELLED': return 'info'
+    default: return 'info'
+  }
+}
 
 // 获取测试计划详情
 const fetchTestPlanDetail = async (id: number) => {
@@ -321,102 +335,13 @@ const fetchTestScenarios = async () => {
 // 获取场景配置列表
 const fetchScenarioConfigs = async () => {
   try {
-    const response = await scenarioApi.getScenarioConfigs()
+    const response = await scenarioApi.getScenarioConfigs(0, 1000) // 获取所有配置
     scenarioConfigMap.value = response.data.content.reduce((map: Record<number, string>, config: any) => {
       map[config.id] = config.name
       return map
     }, {})
   } catch (error) {
     ElMessage.error('获取场景配置列表失败')
-  }
-}
-
-// 获取状态标签类型
-const getStatusTagType = (status: TestStatus | undefined) => {
-  switch (status) {
-    case TestStatus.CREATED:
-      return 'info'
-    case TestStatus.RUNNING:
-      return 'primary'
-    case TestStatus.COMPLETED:
-      return 'success'
-    case TestStatus.FAILED:
-      return 'danger'
-    case TestStatus.STOPPED:
-      return 'warning'
-    default:
-      return 'info'
-  }
-}
-
-// 获取风险等级标签类型
-const getRiskLevelTagType = (level: RiskLevel | undefined) => {
-  switch (level) {
-    case RiskLevel.LOW:
-      return 'success'
-    case RiskLevel.MEDIUM:
-      return 'warning'
-    case RiskLevel.HIGH:
-      return 'danger'
-    case RiskLevel.CRITICAL:
-      return 'danger'
-    default:
-      return 'info'
-  }
-}
-
-// 获取风险等级名称
-const getRiskLevelName = (level: RiskLevel | undefined) => {
-  if (!level) return '未指定'
-  const levels: Record<RiskLevel, string> = {
-    [RiskLevel.LOW]: '低',
-    [RiskLevel.MEDIUM]: '中',
-    [RiskLevel.HIGH]: '高',
-    [RiskLevel.CRITICAL]: '严重'
-  }
-  return levels[level] || level
-}
-
-// 获取审批类型名称
-const getApprovalTypeName = (type: ApprovalType | undefined) => {
-  if (!type) return '未指定'
-  const types: Record<ApprovalType, string> = {
-    [ApprovalType.TEST_PLAN]: '测试计划',
-    [ApprovalType.RISK_ASSESSMENT]: '风险评估',
-    [ApprovalType.ROLLBACK_PLAN]: '回滚方案'
-  }
-  return types[type] || type
-}
-
-// 获取审批流程状态标签类型
-const getProcessStatusTagType = (status: ProcessStatus | undefined) => {
-  switch (status) {
-    case ProcessStatus.PENDING:
-      return 'info'
-    case ProcessStatus.APPROVING:
-      return 'warning'
-    case ProcessStatus.APPROVED:
-      return 'success'
-    case ProcessStatus.REJECTED:
-      return 'danger'
-    case ProcessStatus.CANCELLED:
-      return 'info'
-    default:
-      return 'info'
-  }
-}
-
-// 获取审批节点状态标签类型
-const getStepStatusTagType = (status: StepStatus | undefined) => {
-  switch (status) {
-    case StepStatus.PENDING:
-      return 'info'
-    case StepStatus.APPROVED:
-      return 'success'
-    case StepStatus.REJECTED:
-      return 'danger'
-    default:
-      return 'info'
   }
 }
 
@@ -433,37 +358,79 @@ const getScenarioName = (scenarioId: number | undefined) => {
 }
 
 // 获取场景配置名称
-const getScenarioConfigName = (scenarioConfigId: number | undefined) => {
-  if (!scenarioConfigId) return '未指定'
-  return scenarioConfigMap.value[scenarioConfigId] || `配置${scenarioConfigId}`
+const getScenarioConfigName = (configId: number | undefined) => {
+  if (!configId) return '未指定'
+  return scenarioConfigMap.value[configId] || `配置${configId}`
 }
 
-// 获取通知方式名称
-const getNotificationMethodName = (method: NotificationMethod | undefined) => {
-  if (!method) return '未指定'
-  const methods: Record<NotificationMethod, string> = {
-    [NotificationMethod.NONE]: '无',
-    [NotificationMethod.EMAIL]: '邮件',
-    [NotificationMethod.SMS]: '短信',
-    [NotificationMethod.WECHAT]: '微信'
+// 风险等级标签类型
+const getRiskLevelTagType = (riskLevel: string | undefined) => {
+  switch (riskLevel) {
+    case 'LOW': return 'success'
+    case 'MEDIUM': return 'warning'
+    case 'HIGH': return 'danger'
+    case 'CRITICAL': return 'danger'
+    default: return 'info'
   }
-  return methods[method] || method
+}
+
+// 风险等级名称
+const getRiskLevelName = (riskLevel: string | undefined) => {
+  switch (riskLevel) {
+    case 'LOW': return '低'
+    case 'MEDIUM': return '中'
+    case 'HIGH': return '高'
+    case 'CRITICAL': return '严重'
+    default: return '未指定'
+  }
+}
+
+// 通知方式名称
+const getNotificationMethodName = (method: string | undefined) => {
+  switch (method) {
+    case 'EMAIL': return '邮件'
+    case 'SMS': return '短信'
+    case 'DINGTALK': return '钉钉'
+    case 'WECHAT': return '微信'
+    default: return '未指定'
+  }
+}
+
+// 审批类型名称
+const getApprovalTypeName = (type: string | undefined) => {
+  switch (type) {
+    case 'TECHNICAL': return '技术审批'
+    case 'BUSINESS': return '业务审批'
+    case 'MANAGEMENT': return '管理审批'
+    default: return '未指定'
+  }
+}
+
+// 流程状态标签类型
+const getProcessStatusTagType = (status: string | undefined) => {
+  switch (status) {
+    case 'PENDING': return 'info'
+    case 'APPROVING': return 'warning'
+    case 'APPROVED': return 'success'
+    case 'REJECTED': return 'danger'
+    default: return 'info'
+  }
+}
+
+// 步骤状态标签类型
+const getStepStatusTagType = (status: string | undefined) => {
+  switch (status) {
+    case 'PENDING': return 'info'
+    case 'APPROVING': return 'warning'
+    case 'APPROVED': return 'success'
+    case 'REJECTED': return 'danger'
+    default: return 'info'
+  }
 }
 
 // 编辑测试计划
 const handleEdit = () => {
   router.push(`/test-plans/edit/${testPlanId.value}`)
-}
-
-// 启动测试
-const handleStart = async () => {
-  try {
-    await testApi.startTest(testPlanId.value)
-    ElMessage.success('测试启动成功')
-    await fetchTestPlanDetail(testPlanId.value)
-  } catch (error) {
-    ElMessage.error('启动测试失败')
-  }
 }
 
 // 返回列表
@@ -473,9 +440,10 @@ const handleCancel = () => {
 
 // 组件挂载时获取数据
 onMounted(() => {
-  if (route.params.id) {
-    testPlanId.value = Number(route.params.id)
-    fetchTestPlanDetail(testPlanId.value)
+  const id = Number(route.params.id)
+  if (id) {
+    testPlanId.value = id
+    fetchTestPlanDetail(id)
     fetchProjects()
     fetchTestScenarios()
     fetchScenarioConfigs()
@@ -488,14 +456,14 @@ onMounted(() => {
   padding: 20px;
 }
 
-.header {
+.detail-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 20px;
 }
 
-.header h2 {
+.detail-header h2 {
   font-size: 24px;
   color: #333;
 }
@@ -511,11 +479,12 @@ onMounted(() => {
 
 .label {
   font-weight: bold;
-  width: 120px;
-  flex-shrink: 0;
+  width: 100px;
+  color: #666;
 }
 
 .value {
   flex: 1;
+  color: #333;
 }
 </style>

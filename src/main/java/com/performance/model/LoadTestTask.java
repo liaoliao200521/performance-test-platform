@@ -22,25 +22,39 @@ public class LoadTestTask {
     @Column(nullable = false, length = 200)
     private String name;
     
-    @NotBlank(message = "任务编号不能为空") 
-    @Column(nullable = false, unique = true, length = 50)
+    @Column(unique = true, length = 50)
     private String taskCode;
     
     @Column(length = 2000)
     private String description;
     
-    @NotNull(message = "关联需求不能为空")
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "requirement_id", nullable = false)
+    @JoinColumn(name = "requirement_id", nullable = true)
     private LoadTestRequirement requirement;
     
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "project_id")
+    // 添加requirementId字段，用于存储需求ID
+    @Column(name = "requirement_id", insertable = false, updatable = false, nullable = true)
+    private Long requirementId;
+    
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "project_id", nullable = true)
     private Project project;
     
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "scenario_config_id")
+    // 添加projectId字段，用于存储项目ID
+    @Column(name = "project_id", insertable = false, updatable = false, nullable = true)
+    private Long projectId;
+    
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "scenario_config_id", nullable = true)
     private ScenarioConfig scenarioConfig;
+    
+    // 添加scenarioConfigId字段，用于存储场景配置ID
+    @Column(name = "scenario_config_id", insertable = false, updatable = false, nullable = true)
+    private Long scenarioConfigId;
+    
+    // 添加testPlanId字段，用于存储测试计划ID
+    @Column(name = "test_plan_id", insertable = false, updatable = false, nullable = true)
+    private Long testPlanId;
     
     @NotBlank(message = "任务执行人不能为空")
     @Column(nullable = false, length = 100)
@@ -49,18 +63,16 @@ public class LoadTestTask {
     @Column(length = 100)
     private String assignee;
     
-    @NotNull(message = "计划开始时间不能为空")
-    @Column(name = "planned_start_time", nullable = false)
+    @Column(name = "planned_start_time", nullable = true)
     private LocalDateTime plannedStartTime;
     
-    @NotNull(message = "计划结束时间不能为空")
-    @Column(name = "planned_end_time", nullable = false)
+    @Column(name = "planned_end_time", nullable = true)
     private LocalDateTime plannedEndTime;
     
-    @Column(name = "actual_start_time")
+    @Column(name = "actual_start_time", nullable = true)
     private LocalDateTime actualStartTime;
     
-    @Column(name = "actual_end_time")
+    @Column(name = "actual_end_time", nullable = true)
     private LocalDateTime actualEndTime;
     
     @NotNull(message = "任务状态不能为空")
@@ -137,13 +149,56 @@ public class LoadTestTask {
     @Column(name = "error_rate", columnDefinition = "DECIMAL(5,2)")
     private Double errorRate; // 错误率
     
+    // 新增字段
+    @Column(name = "concurrent_mode", length = 10)
+    private String concurrentMode; // 并发模式：VU(虚拟用户数)或QPS
+    
+    @Column(name = "ramp_up_strategy", length = 10)
+    private String rampUpStrategy; // 加压策略：fixed(固定值)或step(阶梯加压)
+    
+    @Column(name = "initial_value")
+    private Integer initialValue; // 初始值
+    
+    @Column(name = "step_interval")
+    private Integer stepInterval; // 每间隔(分钟)
+    
+    @Column(name = "step_increment")
+    private Integer stepIncrement; // 每次增加
+    
+    @Column(name = "max_value")
+    private Integer maxValue; // 上限值
+    
+    @Column(name = "start_time_type", length = 20)
+    private String startTimeType; // 启动时间类型：immediate(立即执行)或scheduled(定时执行)
+    
+    @Column(name = "pressure_sources", columnDefinition = "TEXT")
+    private String pressureSources; // 压测源（JSON格式存储）
+    
+    @Column(name = "max_bandwidth")
+    private Integer maxBandwidth; // 最大带宽(Mbps)
+    
+    @Column(name = "timeout")
+    private Integer timeout; // 超时时间(秒)
+    
+    @Column(name = "data_loop_mode", length = 20)
+    private String dataLoopMode; // 数据循环方式：sequential(顺序)或random(随机)
+    
+    @Column(name = "monitor_metrics", columnDefinition = "TEXT")
+    private String monitorMetrics; // 监控指标（JSON格式存储）
+    
+    @Column(name = "notification_methods", columnDefinition = "TEXT")
+    private String notificationMethods; // 通知方式（JSON格式存储）
+    
+    @Column(name = "notification_receivers", columnDefinition = "TEXT")
+    private String notificationReceivers; // 通知接收人
+    
     @Column(columnDefinition = "TEXT")
     private String reportPath; // 测试报告路径
     
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
     
-    @Column(name = "updated_at")
+    @Column(name = "updated_at", nullable = true)
     private LocalDateTime updatedAt;
     
     @OneToMany(mappedBy = "task", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
@@ -151,7 +206,7 @@ public class LoadTestTask {
     
     // 与TestPlan的关联关系
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "test_plan_id")
+    @JoinColumn(name = "test_plan_id", nullable = true)
     private TestPlan testPlan;
     
     @PrePersist
@@ -488,6 +543,119 @@ public class LoadTestTask {
         this.errorRate = errorRate;
     }
     
+    // 新增字段的getter和setter方法
+    public String getConcurrentMode() {
+        return concurrentMode;
+    }
+    
+    public void setConcurrentMode(String concurrentMode) {
+        this.concurrentMode = concurrentMode;
+    }
+    
+    public String getRampUpStrategy() {
+        return rampUpStrategy;
+    }
+    
+    public void setRampUpStrategy(String rampUpStrategy) {
+        this.rampUpStrategy = rampUpStrategy;
+    }
+    
+    public Integer getInitialValue() {
+        return initialValue;
+    }
+    
+    public void setInitialValue(Integer initialValue) {
+        this.initialValue = initialValue;
+    }
+    
+    public Integer getStepInterval() {
+        return stepInterval;
+    }
+    
+    public void setStepInterval(Integer stepInterval) {
+        this.stepInterval = stepInterval;
+    }
+    
+    public Integer getStepIncrement() {
+        return stepIncrement;
+    }
+    
+    public void setStepIncrement(Integer stepIncrement) {
+        this.stepIncrement = stepIncrement;
+    }
+    
+    public Integer getMaxValue() {
+        return maxValue;
+    }
+    
+    public void setMaxValue(Integer maxValue) {
+        this.maxValue = maxValue;
+    }
+    
+    public String getStartTimeType() {
+        return startTimeType;
+    }
+    
+    public void setStartTimeType(String startTimeType) {
+        this.startTimeType = startTimeType;
+    }
+    
+    public String getPressureSources() {
+        return pressureSources;
+    }
+    
+    public void setPressureSources(String pressureSources) {
+        this.pressureSources = pressureSources;
+    }
+    
+    public Integer getMaxBandwidth() {
+        return maxBandwidth;
+    }
+    
+    public void setMaxBandwidth(Integer maxBandwidth) {
+        this.maxBandwidth = maxBandwidth;
+    }
+    
+    public Integer getTimeout() {
+        return timeout;
+    }
+    
+    public void setTimeout(Integer timeout) {
+        this.timeout = timeout;
+    }
+    
+    public String getDataLoopMode() {
+        return dataLoopMode;
+    }
+    
+    public void setDataLoopMode(String dataLoopMode) {
+        this.dataLoopMode = dataLoopMode;
+    }
+    
+    public String getMonitorMetrics() {
+        return monitorMetrics;
+    }
+    
+    public void setMonitorMetrics(String monitorMetrics) {
+        this.monitorMetrics = monitorMetrics;
+    }
+    
+    public String getNotificationMethods() {
+        return notificationMethods;
+    }
+    
+    public void setNotificationMethods(String notificationMethods) {
+        this.notificationMethods = notificationMethods;
+    }
+    
+    public String getNotificationReceivers() {
+        return notificationReceivers;
+    }
+    
+    public void setNotificationReceivers(String notificationReceivers) {
+        this.notificationReceivers = notificationReceivers;
+    }
+    
     public String getReportPath() {
         return reportPath;
     }
@@ -520,6 +688,24 @@ public class LoadTestTask {
         this.executions = executions;
     }
     
+    // projectId的getter和setter
+    public Long getProjectId() {
+        return projectId;
+    }
+    
+    public void setProjectId(Long projectId) {
+        this.projectId = projectId;
+    }
+    
+    // scenarioConfigId的getter和setter
+    public Long getScenarioConfigId() {
+        return scenarioConfigId;
+    }
+    
+    public void setScenarioConfigId(Long scenarioConfigId) {
+        this.scenarioConfigId = scenarioConfigId;
+    }
+    
     // TestPlan的getter和setter
     public TestPlan getTestPlan() {
         return testPlan;
@@ -528,4 +714,22 @@ public class LoadTestTask {
     public void setTestPlan(TestPlan testPlan) {
         this.testPlan = testPlan;
     }
-}    
+    
+    // testPlanId的getter和setter
+    public Long getTestPlanId() {
+        return testPlanId;
+    }
+    
+    public void setTestPlanId(Long testPlanId) {
+        this.testPlanId = testPlanId;
+    }
+    
+    // requirementId的getter和setter
+    public Long getRequirementId() {
+        return requirementId;
+    }
+    
+    public void setRequirementId(Long requirementId) {
+        this.requirementId = requirementId;
+    }
+}

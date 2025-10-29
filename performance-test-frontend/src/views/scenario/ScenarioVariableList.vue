@@ -1,60 +1,3 @@
-<template>
-  <div class="scenario-variable-list">
-    <div class="variable-list-header">
-      <h3>场景变量列表</h3>
-      <el-button type="primary" @click="handleCreateVariable">添加变量</el-button>
-    </div>
-    
-    <el-table :data="variables" style="width: 100%" v-loading="loading" row-key="id">
-      <el-table-column prop="name" label="变量名称" />
-      <el-table-column prop="type" label="变量类型" width="120">
-        <template #default="scope">
-          {{ formatVariableType(scope.row.type) }}
-        </template>
-      </el-table-column>
-      <el-table-column prop="dataType" label="数据类型" width="100">
-        <template #default="scope">
-          {{ formatDataType(scope.row.dataType) }}
-        </template>
-      </el-table-column>
-      <el-table-column prop="scope" label="作用域" width="100">
-        <template #default="scope">
-          {{ formatVariableScope(scope.row.scope) }}
-        </template>
-      </el-table-column>
-      <el-table-column prop="defaultValue" label="默认值" />
-      <el-table-column prop="isRequired" label="必填" width="80">
-        <template #default="scope">
-          <el-tag :type="scope.row.isRequired ? 'success' : 'info'">{{ scope.row.isRequired ? '是' : '否' }}</el-tag>
-        </template>
-      </el-table-column>
-      <el-table-column prop="isEncrypted" label="加密" width="80">
-        <template #default="scope">
-          <el-tag :type="scope.row.isEncrypted ? 'danger' : 'info'">{{ scope.row.isEncrypted ? '是' : '否' }}</el-tag>
-        </template>
-      </el-table-column>
-      <el-table-column label="操作" width="200">
-        <template #default="scope">
-          <el-button size="small" @click="handleEditVariable(scope.row)">编辑</el-button>
-          <el-button size="small" @click="handleGenerateValue(scope.row)">生成值</el-button>
-          <el-button size="small" type="danger" @click="handleDeleteVariable(scope.row)">删除</el-button>
-        </template>
-      </el-table-column>
-    </el-table>
-    
-    <!-- 变量表单对话框 -->
-    <el-dialog v-model="dialogVisible" :title="dialogTitle" width="60%" destroy-on-close>
-      <ScenarioVariableForm 
-        ref="variableFormRef"
-        :variable="currentVariable"
-        :scenario-config-id="scenarioConfigId"
-        @save-success="handleSaveSuccess"
-        @cancel="dialogVisible = false"
-      />
-    </el-dialog>
-  </div>
-</template>
-
 <script setup lang="ts">
 import { ref, onMounted, computed, watch } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
@@ -78,14 +21,32 @@ const dialogTitle = computed(() => {
   return currentVariable.value?.id ? '编辑变量' : '添加变量'
 })
 
+// 判断是否为临时ID（负数）
+const isTempId = (id: number): boolean => {
+  return id < 0
+}
+
 // 获取变量列表
 const fetchVariables = async () => {
-  if (!props.scenarioConfigId) return
+  if (!props.scenarioConfigId || isTempId(props.scenarioConfigId)) {
+    variables.value = []
+    return
+  }
   
   loading.value = true
   try {
-    const response = await scenarioApi.getVariablesByScenarioConfigId(props.scenarioConfigId)
-    variables.value = Array.isArray(response.data) ? response.data : []
+    // 修复：传递分页参数并正确处理响应数据
+    const response = await scenarioApi.getVariablesByScenarioConfigId(props.scenarioConfigId, false, false, -1, 0)
+    // 处理分页响应或数组响应
+    if (response.data && typeof response.data === 'object' && 'content' in response.data) {
+      // 分页响应格式
+      variables.value = (response.data as any).content
+    } else if (Array.isArray(response.data)) {
+      // 数组响应格式
+      variables.value = response.data
+    } else {
+      variables.value = []
+    }
   } catch (error) {
     ElMessage.error('获取变量列表失败')
     variables.value = []
@@ -173,7 +134,7 @@ const handleEditVariable = (variable: ScenarioVariable) => {
 
 // 处理生成随机值
 const handleGenerateValue = async (variable: ScenarioVariable) => {
-  if (!variable.id) return
+  if (!variable.id || isTempId(variable.id)) return
   
   try {
     await scenarioApi.generateRandomValue(variable.id)
@@ -191,7 +152,15 @@ const handleSaveSuccess = () => {
 
 // 处理删除变量
 const handleDeleteVariable = (variable: ScenarioVariable) => {
-  if (!variable.id) return
+  if (!variable.id || isTempId(variable.id)) {
+    // 如果是临时变量，直接从列表中移除
+    const index = variables.value.findIndex(v => v.id === variable.id)
+    if (index !== -1) {
+      variables.value.splice(index, 1)
+      ElMessage.success('变量删除成功')
+    }
+    return
+  }
   
   ElMessageBox.confirm(`确定要删除变量 "${variable.name}" 吗？`, '提示', {
     confirmButtonText: '确定',
@@ -223,21 +192,3 @@ defineExpose({
   fetchVariables
 })
 </script>
-
-<style scoped>
-.scenario-variable-list {
-  padding: 20px;
-}
-
-.variable-list-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.variable-list-header h3 {
-  font-size: 18px;
-  color: #333;
-}
-</style>

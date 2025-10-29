@@ -172,8 +172,17 @@ public class ScenarioConfig {
     @Column(columnDefinition = "TEXT")
     private String customParams; // 自定义参数（JSON格式）
     
-    @Column(columnDefinition = "TEXT")
+    @Column(name = "advanced_settings", columnDefinition = "TEXT")
     private String advancedSettings; // 高级设置（JSON格式）
+    
+    // 添加测试脚本ID字段
+    @Column(name = "test_script_id")
+    private Long testScriptId; // 关联的测试脚本ID
+    
+    // 添加测试脚本类型字段
+    @Enumerated(EnumType.STRING)
+    @Column(name = "test_script_type", length = 20)
+    private TestScriptType testScriptType = TestScriptType.NONE; // 测试脚本类型
     
     // 执行统计
     @Column(name = "execution_count", columnDefinition = "INT DEFAULT 0")
@@ -268,6 +277,23 @@ public class ScenarioConfig {
         }
     }
     
+    // 测试脚本类型枚举
+    public enum TestScriptType {
+        NONE("无脚本"),
+        UPLOAD("上传脚本"),
+        CONFIG("配置步骤");
+        
+        private final String description;
+        
+        TestScriptType(String description) {
+            this.description = description;
+        }
+        
+        public String getDescription() {
+            return description;
+        }
+    }
+    
     // 添加@JsonProperty注解，确保在JSON序列化时包含projectId和scenarioId字段
     @JsonProperty("projectId")
     public Long getProjectId() {
@@ -283,6 +309,26 @@ public class ScenarioConfig {
             return scenarioId;
         }
         return scenario != null ? scenario.getId() : null;
+    }
+    
+    // 添加测试脚本ID的getter和setter
+    @JsonProperty("testScriptId")
+    public Long getTestScriptId() {
+        return testScriptId;
+    }
+    
+    public void setTestScriptId(Long testScriptId) {
+        this.testScriptId = testScriptId;
+    }
+    
+    // 添加测试脚本类型的getter和setter
+    @JsonProperty("testScriptType")
+    public TestScriptType getTestScriptType() {
+        return testScriptType;
+    }
+    
+    public void setTestScriptType(TestScriptType testScriptType) {
+        this.testScriptType = testScriptType;
     }
     
     // Getters and Setters

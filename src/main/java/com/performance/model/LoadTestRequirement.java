@@ -5,6 +5,11 @@ import javax.validation.constraints.*;
 import java.time.LocalDateTime;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+// 定义验证组接口
+interface OnCreate {}
+
 /**
  * 压测需求模型类
  * 用于管理压测需求的创建、审核、执行等全生命周期
@@ -21,17 +26,22 @@ public class LoadTestRequirement {
     @Column(nullable = false, length = 200)
     private String name;
     
+    @NotNull(message = "所属项目不能为空")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "project_id", nullable = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    private Project project;
+    
+    // 添加projectId字段，用于存储项目ID
+    @Column(name = "project_id", insertable = false, updatable = false)
+    private Long projectId;
+    
     @NotBlank(message = "需求编号不能为空")
     @Column(nullable = false, unique = true, length = 50)
     private String requirementCode;
     
     @Column(length = 2000)
     private String description;
-    
-    @NotNull(message = "所属项目不能为空")
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "project_id", nullable = false)
-    private Project project;
     
     @NotBlank(message = "需求提出人不能为空")
     @Column(nullable = false, length = 100)
@@ -90,13 +100,13 @@ public class LoadTestRequirement {
     @Column(length = 100)
     private String reviewer;
     
-    @Column(name = "reviewed_at")
+    @Column(name = "reviewed_at", nullable = true)
     private LocalDateTime reviewedAt;
     
     @Column(columnDefinition = "TEXT")
     private String reviewComments;
     
-    @Column(name = "approved_at")
+    @Column(name = "approved_at", nullable = true)
     private LocalDateTime approvedAt;
     
     @Column(length = 100)
@@ -108,7 +118,7 @@ public class LoadTestRequirement {
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
     
-    @Column(name = "updated_at")
+    @Column(name = "updated_at", nullable = true)
     private LocalDateTime updatedAt;
     
     @OneToMany(mappedBy = "requirement", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
@@ -389,6 +399,14 @@ public class LoadTestRequirement {
     
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
+    }
+    
+    public Long getProjectId() {
+        return projectId;
+    }
+    
+    public void setProjectId(Long projectId) {
+        this.projectId = projectId;
     }
     
     public List<LoadTestTask> getTasks() {

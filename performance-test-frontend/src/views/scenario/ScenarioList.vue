@@ -2,7 +2,10 @@
   <div class="scenario-list">
     <div class="scenario-list-header">
       <h2>场景配置列表</h2>
-      <el-button type="primary" @click="handleCreate">创建配置</el-button>
+      <!-- 修改了创建配置按钮，直接跳转到向导页面 -->
+      <el-button type="primary" @click="handleCreateScenario">
+        创建配置
+      </el-button>
     </div>
     
     <div class="scenario-list-filters">
@@ -27,6 +30,12 @@
         <el-table-column prop="creator" label="创建人" />
         <el-table-column prop="concurrentUsers" label="并发用户数" />
         <el-table-column prop="durationMinutes" label="持续时间(分钟)" />
+        <!-- 新增创建时间列 -->
+        <el-table-column label="创建时间" width="180">
+          <template #default="scope">
+            {{ formatDateTime(scope.row.createdAt) }}
+          </template>
+        </el-table-column>
         <!-- 新增关联测试场景列 -->
         <el-table-column label="关联测试场景">
           <template #default="scope">
@@ -39,8 +48,9 @@
             {{ getProjectName(scope.row.projectId) }}
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="250">
+        <el-table-column label="操作" width="300">
           <template #default="scope">
+            <el-button size="small" @click="handleView(scope.row)">查看</el-button>
             <el-button size="small" @click="handleEdit(scope.row)">编辑</el-button>
             <el-button size="small" type="primary" @click="handleCopy(scope.row)">复制</el-button>
             <el-button size="small" type="success" @click="handleValidate(scope.row)">验证</el-button>
@@ -70,9 +80,9 @@ import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import ScenarioFilter from '@/components/scenario/ScenarioFilter.vue'
 import { ScenarioConfig } from '@/types/scenario'
-import { Project } from '@/types/project'
 import * as scenarioApi from '@/api/scenario'
 import * as projectApi from '@/api/project'
+import { formatDateTime } from '@/utils/dateUtils'
 
 const router = useRouter()
 
@@ -188,14 +198,19 @@ const getPriorityType = (priority: number) => {
   return 'success'
 }
 
-// 处理创建配置
-const handleCreate = () => {
-  router.push('/scenarios/create')
+// 处理创建配置按钮点击
+const handleCreateScenario = () => {
+  router.push('/scenarios/wizard')
+}
+
+// 处理查看配置
+const handleView = (scenario: ScenarioConfig) => {
+  router.push(`/scenarios/detail/${scenario.id}`)
 }
 
 // 处理编辑配置
 const handleEdit = (scenario: ScenarioConfig) => {
-  router.push(`/scenarios/edit/${scenario.id}`)
+  router.push(`/scenarios/wizard/${scenario.id}`)
 }
 
 // 处理复制配置

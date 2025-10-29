@@ -11,10 +11,9 @@ import java.util.Objects;
  */
 @Entity
 @Table(name = "performance_metrics", indexes = {
-    @Index(name = "idx_execution_id", columnList = "execution_id"),
+    @Index(name = "idx_metric_execution_id", columnList = "execution_id"),
     @Index(name = "idx_metric_type", columnList = "metric_type"),
-    @Index(name = "idx_timestamp", columnList = "timestamp"),
-    @Index(name = "idx_execution_metric", columnList = "execution_id,metric_type")
+    @Index(name = "idx_metric_timestamp", columnList = "timestamp")
 })
 public class PerformanceMetric {
     

@@ -40,7 +40,26 @@ export const getTasksByStatus = (status: string) => {
 
 // 开始执行任务
 export const startTask = (id: number, executor: string) => {
-  return axios.post<LoadTestTask>(`${API_BASE_URL}/${id}/start?executor=${executor}`)
+  // 使用encodeURIComponent正确处理特殊字符
+  const encodedExecutor = encodeURIComponent(executor)
+  return axios.post<LoadTestTask>(`${API_BASE_URL}/${id}/start?executor=${encodedExecutor}`)
+}
+
+// 暂停任务
+export const pauseTask = (id: number) => {
+  return axios.post<LoadTestTask>(`${API_BASE_URL}/${id}/pause`)
+}
+
+// 恢复任务
+export const resumeTask = (id: number) => {
+  return axios.post<LoadTestTask>(`${API_BASE_URL}/${id}/resume`)
+}
+
+// 停止任务
+export const stopTask = (id: number, reason: string) => {
+  // 使用encodeURIComponent正确处理特殊字符
+  const encodedReason = encodeURIComponent(reason)
+  return axios.post<LoadTestTask>(`${API_BASE_URL}/${id}/stop?reason=${encodedReason}`)
 }
 
 // 完成任务
@@ -50,7 +69,9 @@ export const completeTask = (id: number, result?: any) => {
 
 // 取消任务
 export const cancelTask = (id: number, reason: string) => {
-  return axios.post<LoadTestTask>(`${API_BASE_URL}/${id}/cancel?reason=${reason}`)
+  // 使用encodeURIComponent正确处理特殊字符
+  const encodedReason = encodeURIComponent(reason)
+  return axios.post<LoadTestTask>(`${API_BASE_URL}/${id}/cancel?reason=${encodedReason}`)
 }
 
 // 获取任务统计信息
@@ -65,10 +86,14 @@ export const getTaskExecutionHistory = (id: number) => {
 
 // 重新执行任务
 export const reExecuteTask = (id: number, executor: string) => {
-  return axios.post<LoadTestTask>(`${API_BASE_URL}/${id}/re-execute?executor=${executor}`)
+  // 使用encodeURIComponent正确处理特殊字符
+  const encodedExecutor = encodeURIComponent(executor)
+  return axios.post<LoadTestTask>(`${API_BASE_URL}/${id}/re-execute?executor=${encodedExecutor}`)
 }
 
 // 克隆任务
 export const cloneTask = (id: number, newName: string) => {
-  return axios.post<LoadTestTask>(`${API_BASE_URL}/${id}/clone?newName=${newName}`)
+  // 使用encodeURIComponent正确处理特殊字符
+  const encodedNewName = encodeURIComponent(newName)
+  return axios.post<LoadTestTask>(`${API_BASE_URL}/${id}/clone?newName=${encodedNewName}`)
 }

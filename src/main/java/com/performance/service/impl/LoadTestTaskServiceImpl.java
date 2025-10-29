@@ -7,7 +7,10 @@ import com.performance.model.TaskExecution;
 import com.performance.model.LoadTestEngine;
 import com.performance.repository.LoadTestTaskRepository;
 import com.performance.repository.TaskExecutionRepository;
+import com.performance.repository.ProjectRepository;
+import com.performance.repository.ScenarioConfigRepository;
 import com.performance.service.LoadTestTaskService;
+import com.performance.service.TaskExecutionHelper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,16 +39,38 @@ public class LoadTestTaskServiceImpl implements LoadTestTaskService {
     @Autowired
     private TaskExecutionRepository executionRepository;
     
+    // 添加缺失的字段
+    @Autowired
+    private ProjectRepository projectRepository;
+    
+    @Autowired
+    private ScenarioConfigRepository scenarioConfigRepository;
+    
+    // 使用TaskExecutionHelper替代直接依赖TaskQueueService
+    @Autowired
+    private TaskExecutionHelper taskExecutionHelper;
+
     @Override
     public LoadTestTask createTask(LoadTestTask task) {
         logger.info("Creating load test task: {}", task.getName());
         
+        // 设置默认执行人（如果未提供）
+        if (task.getExecutor() == null || task.getExecutor().trim().isEmpty()) {
+            task.setExecutor("系统用户");
+        }
+        
         // 验证必填字段
         validateTask(task);
         
+        // 为立即执行模式设置默认开始时间（在验证之后）
+        if ("immediate".equals(task.getStartTimeType()) && task.getPlannedStartTime() == null) {
+            task.setPlannedStartTime(LocalDateTime.now());
+        }
+        
         // 生成任务编号（如果未提供）
         if (task.getTaskCode() == null || task.getTaskCode().isEmpty()) {
-            task.setTaskCode(generateTaskCode(task.getRequirement().getId()));
+            Long requirementId = task.getRequirement() != null ? task.getRequirement().getId() : null;
+            task.setTaskCode(generateTaskCode(requirementId));
         }
         
         // 验证任务编号唯一性
@@ -59,6 +84,16 @@ public class LoadTestTaskServiceImpl implements LoadTestTaskService {
         }
         if (task.getProgressPercentage() == null) {
             task.setProgressPercentage(0.0);
+        }
+        
+        // 如果提供了projectId但没有设置project对象，则根据projectId查找并设置project对象
+        if (task.getProjectId() != null && task.getProject() == null) {
+            projectRepository.findById(task.getProjectId()).ifPresent(task::setProject);
+        }
+        
+        // 如果提供了scenarioConfigId但没有设置scenarioConfig对象，则根据scenarioConfigId查找并设置scenarioConfig对象
+        if (task.getScenarioConfigId() != null && task.getScenarioConfig() == null) {
+            scenarioConfigRepository.findById(task.getScenarioConfigId()).ifPresent(task::setScenarioConfig);
         }
         
         // 保存任务
@@ -250,7 +285,7 @@ public class LoadTestTaskServiceImpl implements LoadTestTaskService {
     
     @Override
     public LoadTestTask startTask(Long id, String executor) {
-        logger.info("Starting load test task with ID: {}", id);
+        logger.info("Enqueuing load test task with ID: {}", id);
         
         Optional<LoadTestTask> taskOpt = taskRepository.findById(id);
         if (!taskOpt.isPresent()) {
@@ -261,15 +296,26 @@ public class LoadTestTaskServiceImpl implements LoadTestTaskService {
         
         // 验证任务状态
         if (task.getStatus() != TaskStatus.READY && task.getStatus() != TaskStatus.PAUSED) {
-            throw new IllegalStateException("只有就绪或已暂停状态的任务才能开始执行");
+            // 如果任务是PENDING状态，将其设置为READY状态
+            if (task.getStatus() == TaskStatus.PENDING) {
+                task.setStatus(TaskStatus.READY);
+                task = taskRepository.save(task);
+                logger.info("Task with ID: {} status changed from PENDING to READY", id);
+            } else {
+                throw new IllegalStateException("只有就绪或已暂停状态的任务才能开始执行");
+            }
         }
         
-        // 更新状态为执行中
-        task.setStatus(TaskStatus.RUNNING);
+        // 使用TaskExecutionHelper将任务放入队列
+        taskExecutionHelper.enqueueTask(id, executor);
+        logger.info("Task enqueued for execution: taskId={}, executor={}", id, executor);
+        
+        // 不再在这里更新状态为RUNNING，而是让ExecutionEngineManager在实际开始执行时更新状态
+        // task.setStatus(TaskStatus.RUNNING);
         task.setExecutor(executor);
-        if (task.getActualStartTime() == null) {
-            task.setActualStartTime(LocalDateTime.now());
-        }
+        // if (task.getActualStartTime() == null) {
+        //     task.setActualStartTime(LocalDateTime.now());
+        // }
         
         LoadTestTask updatedTask = taskRepository.save(task);
         logger.info("Started load test task with ID: {}", updatedTask.getId());
@@ -719,6 +765,17 @@ public class LoadTestTaskServiceImpl implements LoadTestTaskService {
     }
     
     @Override
+    public TaskExecution createTaskExecution(TaskExecution execution) {
+        logger.info("Creating task execution record for task: {}", 
+                   execution.getTask() != null ? execution.getTask().getId() : "unknown");
+        
+        TaskExecution savedExecution = executionRepository.save(execution);
+        logger.info("Created task execution record with ID: {}", savedExecution.getId());
+        
+        return savedExecution;
+    }
+    
+    @Override
     public LoadTestTask reExecuteTask(Long id, String executor) {
         logger.info("Re-executing load test task with ID: {}", id);
         
@@ -730,7 +787,7 @@ public class LoadTestTaskServiceImpl implements LoadTestTaskService {
         LoadTestTask task = taskOpt.get();
         
         // 重置任务状态和时间
-        task.setStatus(TaskStatus.PENDING);
+        task.setStatus(TaskStatus.READY); // 直接设置为READY状态，避免需要额外的启动步骤
         task.setActualStartTime(null);
         task.setActualEndTime(null);
         task.setProgressPercentage(0.0);
@@ -810,19 +867,26 @@ public class LoadTestTaskServiceImpl implements LoadTestTaskService {
             throw new IllegalArgumentException("任务名称不能为空");
         }
         
-        if (task.getRequirement() == null) {
-            throw new IllegalArgumentException("关联需求不能为空");
-        }
         
-        if (task.getPlannedStartTime() == null) {
-            throw new IllegalArgumentException("计划开始时间不能为空");
+        // 定时执行模式下，需要验证时间
+        if ("scheduled".equals(task.getStartTimeType())) {
+            if (task.getPlannedStartTime() == null) {
+                throw new IllegalArgumentException("定时执行模式下计划开始时间不能为空");
+            }
+            if (task.getPlannedStartTime() != null && task.getPlannedEndTime() != null 
+                && task.getPlannedStartTime().isAfter(task.getPlannedEndTime())) {
+                throw new IllegalArgumentException("计划开始时间不能晚于计划结束时间");
+            }
         }
         
         if (task.getPlannedEndTime() == null) {
             throw new IllegalArgumentException("计划结束时间不能为空");
         }
         
-        if (task.getPlannedStartTime().isAfter(task.getPlannedEndTime())) {
+        // 验证开始时间不能晚于结束时间（如果开始时间不为空，且不是立即执行模式）
+        if (task.getPlannedStartTime() != null && task.getPlannedEndTime() != null
+            && task.getPlannedStartTime().isAfter(task.getPlannedEndTime()) 
+            && !"immediate".equals(task.getStartTimeType())) {
             throw new IllegalArgumentException("计划开始时间不能晚于计划结束时间");
         }
         
@@ -887,7 +951,8 @@ public class LoadTestTaskServiceImpl implements LoadTestTaskService {
         
         // 基本信息
         clone.setName(newName);
-        clone.setTaskCode(generateTaskCode(original.getRequirement().getId()));
+        Long requirementId = original.getRequirement() != null ? original.getRequirement().getId() : null;
+        clone.setTaskCode(generateTaskCode(requirementId));
         clone.setDescription(original.getDescription());
         clone.setRequirement(original.getRequirement());
         clone.setProject(original.getProject());

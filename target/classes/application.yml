@@ -1,5 +1,5 @@
 server:
-  port: 8080  # 改回8080端口
+  port: 8080
   servlet:
     context-path: /
 
@@ -37,6 +37,15 @@ spring:
   mvc:
     pathmatch:
       matching-strategy: ant_path_matcher
+  
+  # Jackson配置
+  jackson:
+    serialization:
+      fail-on-empty-beans: false
+      write-dates-as-timestamps: false  # 确保日期以字符串格式而不是时间戳格式序列化
+    deserialization:
+      adjust-dates-to-context-time-zone: false  # 不调整日期到上下文时区
+    time-zone: GMT+8  # 设置时区为东八区
 
 # 日志配置
 logging:
@@ -92,6 +101,11 @@ app:
     accessKeySecret: ${OSS_ACCESS_KEY_SECRET:your-access-key-secret}
     bucketName: ${OSS_BUCKET_NAME:your-bucket-name}
     region: ${OSS_REGION:cn-hangzhou}
+
+# JWT配置
+jwt:
+  secret: performance_test_secret_key_2025_performance_test_secret_key_2025
+  expiration: 86400
 
 # Swagger配置
 springfox:

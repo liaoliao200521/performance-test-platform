@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { ScenarioConfig, TestScenario, ScenarioStep, ScenarioVariable } from '@/types/scenario'
+import { ScenarioConfig, TestScenario, ScenarioStep, ScenarioVariable, PageResponse } from '@/types/scenario'
 
 const SCENARIO_CONFIG_API_URL = '/api/scenario-configs'
 const SCENARIO_STEP_API_URL = '/api/scenario-steps'
@@ -30,7 +30,8 @@ export const getScenarioConfigs = (page: number = 0, size: number = 10, sortBy: 
 }
 
 // 根据项目ID获取场景配置
-export const getScenarioConfigsByProject = (projectId: number, page: number = 0, size: number = 10) => {
+export const getScenarioConfigsByProject = (projectId: number, page: number = 0, size: number = 1000) => {
+  // 修改：使用较大的分页大小以获取所有配置，避免分页问题
   return axios.get(`${SCENARIO_CONFIG_API_URL}/project/${projectId}?page=${page}&size=${size}`)
 }
 
@@ -75,7 +76,7 @@ export const searchConfigs = (
 
 // 根据测试场景ID获取场景配置
 export const getScenarioConfigsByScenarioId = (scenarioId: number) => {
-  return axios.get<ScenarioConfig[]>(`${SCENARIO_CONFIG_API_URL}?scenarioId=${scenarioId}`)
+  return axios.get<ScenarioConfig[]>(`${SCENARIO_CONFIG_API_URL}/scenario/${scenarioId}`)
 }
 
 // 更新场景配置
@@ -141,7 +142,8 @@ export const getScenarioStepById = (id: number) => {
 
 // 根据场景配置ID获取所有步骤
 export const getStepsByScenarioConfigId = (scenarioConfigId: number, activeOnly: boolean = false) => {
-  return axios.get<ScenarioStep[]>(`${SCENARIO_STEP_API_URL}/scenario-config/${scenarioConfigId}?activeOnly=${activeOnly}`)
+  // 修复：确保正确处理响应数据结构
+  return axios.get<ScenarioStep[] | PageResponse<ScenarioStep>>(`${SCENARIO_STEP_API_URL}/scenario-config/${scenarioConfigId}?activeOnly=${activeOnly}`)
 }
 
 // 更新场景步骤
@@ -196,8 +198,16 @@ export const getScenarioVariableById = (id: number) => {
 }
 
 // 根据场景配置ID获取所有变量
-export const getVariablesByScenarioConfigId = (scenarioConfigId: number, requiredOnly: boolean = false, encryptedOnly: boolean = false) => {
-  return axios.get<ScenarioVariable[]>(`${SCENARIO_VARIABLE_API_URL}/scenario-config/${scenarioConfigId}?requiredOnly=${requiredOnly}&encryptedOnly=${encryptedOnly}`)
+export const getVariablesByScenarioConfigId = (
+  scenarioConfigId: number, 
+  requiredOnly: boolean = false, 
+  encryptedOnly: boolean = false,
+  page: number = 0,
+  size: number = 10
+) => {
+  return axios.get<ScenarioVariable[] | PageResponse<ScenarioVariable>>(
+    `${SCENARIO_VARIABLE_API_URL}/scenario-config/${scenarioConfigId}?requiredOnly=${requiredOnly}&encryptedOnly=${encryptedOnly}&page=${page}&size=${size}`
+  )
 }
 
 // 根据场景配置ID和变量名称获取变量

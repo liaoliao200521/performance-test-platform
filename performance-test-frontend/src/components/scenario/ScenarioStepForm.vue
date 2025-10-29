@@ -365,9 +365,6 @@ const submitLoading = ref(false)
 // 表单数据
 const stepForm = reactive<ScenarioStep>({
   scenarioConfigId: 0,
-  scenarioConfig: {
-    id: 0
-  },
   name: '',
   stepOrder: 1,
   type: StepType.HTTP_REQUEST,
@@ -433,28 +430,43 @@ const showHttpConfig = computed(() => {
   ].includes(stepForm.type)
 })
 
+// 判断是否为临时ID（负数）
+const isTempId = (id: number): boolean => {
+  return id < 0
+}
+
 // 提交表单
 const handleSubmit = async () => {
   if (!formRef.value) return
-  
-  // 确保场景配置ID被正确设置
-  stepForm.scenarioConfigId = props.scenarioConfigId
-  stepForm.scenarioConfig = { id: props.scenarioConfigId }
+  console.log("stepForm");
   
   await formRef.value.validate(async (valid) => {
     if (valid) {
       submitLoading.value = true
       try {
-        if (stepForm.id) {
+        // 确保场景配置ID被正确设置
+        stepForm.scenarioConfigId = props.scenarioConfigId
+        
+        // 判断场景配置ID是否为临时ID
+        if (isTempId(props.scenarioConfigId)) {
+          // 如果是临时ID，不立即保存到数据库，而是通过事件传递给父组件处理
+          ElMessage.info('场景配置尚未保存，步骤将暂存于内存中')
+          emit('save-success')
+          return
+        }
+        
+        if (stepForm.id && stepForm.id > 0) {
+          // 更新现有步骤
           await scenarioApi.updateScenarioStep(stepForm.id, stepForm)
           ElMessage.success('步骤更新成功')
         } else {
+          // 创建新步骤
           await scenarioApi.createScenarioStep(stepForm)
           ElMessage.success('步骤创建成功')
         }
         emit('save-success')
       } catch (error) {
-        ElMessage.error(stepForm.id ? '步骤更新失败' : '步骤创建失败')
+        ElMessage.error(stepForm.id && stepForm.id > 0 ? '步骤更新失败' : '步骤创建失败')
       } finally {
         submitLoading.value = false
       }
@@ -500,7 +512,6 @@ onMounted(() => {
     Object.assign(stepForm, props.step)
   }
   stepForm.scenarioConfigId = props.scenarioConfigId
-  stepForm.scenarioConfig = { id: props.scenarioConfigId }
 })
 </script>
 

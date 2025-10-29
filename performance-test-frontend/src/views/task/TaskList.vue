@@ -2,7 +2,12 @@
   <div class="task-list">
     <div class="task-list-header">
       <h2>压测任务列表</h2>
-      <el-button type="primary" @click="handleCreate">创建任务</el-button>
+      <div class="header-actions">
+        <!-- 修改了创建任务按钮，直接跳转到向导页面 -->
+        <el-button type="primary" @click="handleCreateTask">
+          创建任务
+        </el-button>
+      </div>
     </div>
     
     <div class="task-list-filters">
@@ -31,11 +36,43 @@
             <el-progress :percentage="scope.row.progressPercentage || 0" :status="getProgressStatus(scope.row.status)" />
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="200">
+        <el-table-column label="操作" width="250">
           <template #default="scope">
+            <el-button size="small" @click="handleView(scope.row)">查看</el-button>
             <el-button size="small" @click="handleEdit(scope.row)">编辑</el-button>
-            <el-button size="small" type="primary" @click="handleStart(scope.row)" :disabled="scope.row.status !== 'PENDING'">开始</el-button>
-            <el-button size="small" type="danger" @click="handleDelete(scope.row)">删除</el-button>
+            <el-button 
+              size="small" 
+              type="primary" 
+              @click="handleStart(scope.row)" 
+              :disabled="!['PENDING', 'READY'].includes(scope.row.status)"
+            >
+              开始
+            </el-button>
+            <el-button 
+              size="small" 
+              type="warning" 
+              @click="handlePause(scope.row)" 
+              :disabled="scope.row.status !== 'RUNNING'"
+            >
+              暂停
+            </el-button>
+            <el-button 
+              size="small" 
+              type="success" 
+              @click="handleResume(scope.row)" 
+              :disabled="scope.row.status !== 'PAUSED'"
+            >
+              恢复
+            </el-button>
+            <el-button 
+              size="small" 
+              type="danger" 
+              @click="handleStop(scope.row)" 
+              :disabled="!['RUNNING', 'READY'].includes(scope.row.status)"
+            >
+              停止
+            </el-button>
+            <el-button size="small" @click="handleDelete(scope.row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -100,8 +137,10 @@ const getStatusType = (status: string) => {
     case 'COMPLETED': return 'success'
     case 'RUNNING': return 'primary'
     case 'PENDING': return 'info'
+    case 'READY': return 'warning'
+    case 'PAUSED': return 'warning'
     case 'FAILED': return 'danger'
-    case 'CANCELLED': return 'warning'
+    case 'CANCELLED': return 'info'
     default: return 'info'
   }
 }
@@ -122,9 +161,14 @@ const getProgressStatus = (status: string) => {
   }
 }
 
-// 处理创建任务
-const handleCreate = () => {
-  router.push('/tasks/create')
+// 处理创建任务按钮点击
+const handleCreateTask = () => {
+  router.push('/tasks/wizard')
+}
+
+// 处理查看任务详情
+const handleView = (task: LoadTestTask) => {
+  router.push(`/tasks/detail/${task.id}`)
 }
 
 // 处理编辑任务
@@ -146,6 +190,59 @@ const handleStart = (task: LoadTestTask) => {
     } catch (error) {
       ElMessage.error('任务开始失败')
     }
+  })
+}
+
+// 处理暂停任务
+const handlePause = (task: LoadTestTask) => {
+  ElMessageBox.confirm(`确定要暂停任务 "${task.name}" 吗？`, '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning'
+  }).then(async () => {
+    try {
+      await taskApi.pauseTask(task.id!)
+      ElMessage.success('任务已暂停')
+      fetchTasks()
+    } catch (error) {
+      ElMessage.error('任务暂停失败')
+    }
+  })
+}
+
+// 处理恢复任务
+const handleResume = (task: LoadTestTask) => {
+  ElMessageBox.confirm(`确定要恢复任务 "${task.name}" 吗？`, '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning'
+  }).then(async () => {
+    try {
+      await taskApi.resumeTask(task.id!)
+      ElMessage.success('任务已恢复')
+      fetchTasks()
+    } catch (error) {
+      ElMessage.error('任务恢复失败')
+    }
+  })
+}
+
+// 处理停止任务
+const handleStop = (task: LoadTestTask) => {
+  ElMessageBox.prompt(`请输入停止任务 "${task.name}" 的原因`, '停止任务', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning'
+  }).then(async ({ value }) => {
+    try {
+      await taskApi.stopTask(task.id!, value)
+      ElMessage.success('任务已停止')
+      fetchTasks()
+    } catch (error) {
+      ElMessage.error('任务停止失败')
+    }
+  }).catch(() => {
+    // 用户取消操作
   })
 }
 
@@ -206,6 +303,11 @@ onMounted(() => {
 .task-list-header h2 {
   font-size: 24px;
   color: #333;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
 }
 
 .task-list-filters {

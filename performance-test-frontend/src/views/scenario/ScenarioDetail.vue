@@ -3,7 +3,10 @@
     <div class="detail-header">
       <h2>场景配置详情</h2>
       <div class="header-actions">
-        <el-button @click="handleEdit">编辑</el-button>
+        <!-- 修改了编辑按钮，直接跳转到向导编辑页面 -->
+        <el-button @click="handleEditScenario">
+          编辑
+        </el-button>
         <el-button type="primary" @click="handleCopy">复制</el-button>
         <el-button type="success" @click="handleValidate">验证</el-button>
         <el-button @click="handleBack">返回</el-button>
@@ -34,8 +37,8 @@
             <el-descriptions-item label="测试场景">{{ getScenarioName(scenarioDetail.scenarioId) }}</el-descriptions-item>
             <el-descriptions-item label="目标环境">{{ scenarioDetail.targetEnvironment }}</el-descriptions-item>
             <el-descriptions-item label="基础URL">{{ scenarioDetail.baseUrl }}</el-descriptions-item>
-            <el-descriptions-item label="创建时间">{{ scenarioDetail.createdAt }}</el-descriptions-item>
-            <el-descriptions-item label="更新时间">{{ scenarioDetail.updatedAt }}</el-descriptions-item>
+            <el-descriptions-item label="创建时间">{{ formatDateTime(scenarioDetail.createdAt) }}</el-descriptions-item>
+            <el-descriptions-item label="更新时间">{{ formatDateTime(scenarioDetail.updatedAt) }}</el-descriptions-item>
             <el-descriptions-item label="描述" :span="2">{{ scenarioDetail.description }}</el-descriptions-item>
           </el-descriptions>
         </el-card>
@@ -100,7 +103,11 @@
               </template>
             </el-table-column>
             <el-table-column prop="creator" label="创建人" />
-            <el-table-column prop="createdAt" label="创建时间" />
+            <el-table-column prop="createdAt" label="创建时间">
+              <template #default="scope">
+                {{ formatDateTime(scope.row.createdAt) }}
+              </template>
+            </el-table-column>
             <el-table-column label="操作" width="150">
               <template #default="scope">
                 <el-button size="small" @click="viewTestPlan(scope.row)">查看</el-button>
@@ -122,8 +129,16 @@
                 <el-tag :type="getTaskStatusType(scope.row.status)">{{ scope.row.status }}</el-tag>
               </template>
             </el-table-column>
-            <el-table-column prop="startTime" label="开始时间" />
-            <el-table-column prop="endTime" label="结束时间" />
+            <el-table-column prop="startTime" label="开始时间">
+              <template #default="scope">
+                {{ formatDateTime(scope.row.startTime) }}
+              </template>
+            </el-table-column>
+            <el-table-column prop="endTime" label="结束时间">
+              <template #default="scope">
+                {{ formatDateTime(scope.row.endTime) }}
+              </template>
+            </el-table-column>
             <el-table-column label="操作" width="150">
               <template #default="scope">
                 <el-button size="small" @click="viewLoadTestTask(scope.row)">查看</el-button>
@@ -145,6 +160,7 @@ import ScenarioVariableList from './ScenarioVariableList.vue'
 import { ScenarioConfig, ScenarioType, ConfigStatus } from '@/types/scenario'
 import * as scenarioApi from '@/api/scenario'
 import * as projectApi from '@/api/project'
+import { formatDateTime } from '@/utils/dateUtils'
 
 const route = useRoute()
 const router = useRouter()
@@ -311,9 +327,9 @@ const fetchProjects = async () => {
   }
 }
 
-// 处理编辑
-const handleEdit = () => {
-  router.push(`/scenarios/edit/${scenarioId.value}`)
+// 处理编辑场景配置按钮点击
+const handleEditScenario = () => {
+  router.push(`/scenarios/wizard/${scenarioId.value}`)
 }
 
 // 处理复制

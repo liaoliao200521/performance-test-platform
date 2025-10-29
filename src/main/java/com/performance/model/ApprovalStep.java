@@ -64,7 +64,7 @@ public class ApprovalStep {
     /**
      * 审批时间
      */
-    @Column(name = "approval_time")
+    @Column(name = "approval_time", nullable = true)
     private LocalDateTime approvalTime;
     
     /**
@@ -83,7 +83,7 @@ public class ApprovalStep {
     /**
      * 更新时间
      */
-    @Column(name = "updated_at")
+    @Column(name = "updated_at", nullable = true)
     private LocalDateTime updatedAt;
     
     /**

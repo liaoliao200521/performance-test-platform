@@ -21,17 +21,20 @@ public interface ScenarioStepRepository extends JpaRepository<ScenarioStep, Long
     /**
      * 根据场景配置ID查找所有步骤
      */
-    List<ScenarioStep> findByScenarioConfigId(Long scenarioConfigId);
+    @Query("SELECT s FROM ScenarioStep s WHERE s.scenarioConfig.id = :scenarioConfigId")
+    List<ScenarioStep> findByScenarioConfigId(@Param("scenarioConfigId") Long scenarioConfigId);
     
     /**
      * 根据场景配置ID查找所有步骤，按步骤顺序排序
      */
-    List<ScenarioStep> findByScenarioConfigIdOrderByStepOrder(Long scenarioConfigId);
+    @Query("SELECT s FROM ScenarioStep s WHERE s.scenarioConfig.id = :scenarioConfigId ORDER BY s.stepOrder")
+    List<ScenarioStep> findByScenarioConfigIdOrderByStepOrder(@Param("scenarioConfigId") Long scenarioConfigId);
     
     /**
      * 根据场景配置ID分页查询步骤
      */
-    Page<ScenarioStep> findByScenarioConfigId(Long scenarioConfigId, Pageable pageable);
+    @Query("SELECT s FROM ScenarioStep s WHERE s.scenarioConfig.id = :scenarioConfigId")
+    Page<ScenarioStep> findByScenarioConfigId(@Param("scenarioConfigId") Long scenarioConfigId, Pageable pageable);
     
     /**
      * 根据步骤名称查找步骤
@@ -71,23 +74,27 @@ public interface ScenarioStepRepository extends JpaRepository<ScenarioStep, Long
     /**
      * 根据场景配置ID和步骤顺序查找步骤
      */
-    Optional<ScenarioStep> findByScenarioConfigIdAndStepOrder(Long scenarioConfigId, Integer stepOrder);
+    @Query("SELECT s FROM ScenarioStep s WHERE s.scenarioConfig.id = :scenarioConfigId AND s.stepOrder = :stepOrder")
+    Optional<ScenarioStep> findByScenarioConfigIdAndStepOrder(@Param("scenarioConfigId") Long scenarioConfigId, @Param("stepOrder") Integer stepOrder);
     
     /**
      * 根据场景配置ID和步骤名称查找步骤
      */
-    Optional<ScenarioStep> findByScenarioConfigIdAndName(Long scenarioConfigId, String name);
+    @Query("SELECT s FROM ScenarioStep s WHERE s.scenarioConfig.id = :scenarioConfigId AND s.name = :name")
+    Optional<ScenarioStep> findByScenarioConfigIdAndName(@Param("scenarioConfigId") Long scenarioConfigId, @Param("name") String name);
     
     /**
      * 查找指定场景配置的激活步骤
      */
+    @Query("SELECT s FROM ScenarioStep s WHERE s.scenarioConfig.id = :scenarioConfigId AND s.status = :status ORDER BY s.stepOrder")
     List<ScenarioStep> findByScenarioConfigIdAndStatusOrderByStepOrder(
-            Long scenarioConfigId, ScenarioStep.StepStatus status);
+            @Param("scenarioConfigId") Long scenarioConfigId, @Param("status") ScenarioStep.StepStatus status);
     
     /**
      * 根据场景配置ID和步骤类型查找步骤
      */
-    List<ScenarioStep> findByScenarioConfigIdAndType(Long scenarioConfigId, ScenarioStep.StepType type);
+    @Query("SELECT s FROM ScenarioStep s WHERE s.scenarioConfig.id = :scenarioConfigId AND s.type = :type")
+    List<ScenarioStep> findByScenarioConfigIdAndType(@Param("scenarioConfigId") Long scenarioConfigId, @Param("type") ScenarioStep.StepType type);
     
     /**
      * 查找指定场景配置的最大步骤顺序
@@ -157,7 +164,8 @@ public interface ScenarioStepRepository extends JpaRepository<ScenarioStep, Long
     /**
      * 统计指定场景配置的步骤数量
      */
-    long countByScenarioConfigId(Long scenarioConfigId);
+    @Query("SELECT COUNT(s) FROM ScenarioStep s WHERE s.scenarioConfig.id = :scenarioConfigId")
+    long countByScenarioConfigId(@Param("scenarioConfigId") Long scenarioConfigId);
     
     /**
      * 统计指定状态的步骤数量
@@ -172,22 +180,26 @@ public interface ScenarioStepRepository extends JpaRepository<ScenarioStep, Long
     /**
      * 统计指定场景配置的激活步骤数量
      */
-    long countByScenarioConfigIdAndStatus(Long scenarioConfigId, ScenarioStep.StepStatus status);
+    @Query("SELECT COUNT(s) FROM ScenarioStep s WHERE s.scenarioConfig.id = :scenarioConfigId AND s.status = :status")
+    long countByScenarioConfigIdAndStatus(@Param("scenarioConfigId") Long scenarioConfigId, @Param("status") ScenarioStep.StepStatus status);
     
     /**
      * 检查步骤顺序是否存在
      */
-    boolean existsByScenarioConfigIdAndStepOrder(Long scenarioConfigId, Integer stepOrder);
+    @Query("SELECT COUNT(s) > 0 FROM ScenarioStep s WHERE s.scenarioConfig.id = :scenarioConfigId AND s.stepOrder = :stepOrder")
+    boolean existsByScenarioConfigIdAndStepOrder(@Param("scenarioConfigId") Long scenarioConfigId, @Param("stepOrder") Integer stepOrder);
     
     /**
      * 检查步骤名称是否存在
      */
-    boolean existsByScenarioConfigIdAndName(Long scenarioConfigId, String name);
+    @Query("SELECT COUNT(s) > 0 FROM ScenarioStep s WHERE s.scenarioConfig.id = :scenarioConfigId AND s.name = :name")
+    boolean existsByScenarioConfigIdAndName(@Param("scenarioConfigId") Long scenarioConfigId, @Param("name") String name);
     
     /**
      * 删除指定场景配置的所有步骤
      */
-    void deleteByScenarioConfigId(Long scenarioConfigId);
+    @Query("DELETE FROM ScenarioStep s WHERE s.scenarioConfig.id = :scenarioConfigId")
+    void deleteByScenarioConfigId(@Param("scenarioConfigId") Long scenarioConfigId);
     
     /**
      * 删除指定步骤顺序之后的所有步骤
@@ -235,18 +247,21 @@ public interface ScenarioStepRepository extends JpaRepository<ScenarioStep, Long
     /**
      * 查找大于指定步骤顺序的所有步骤
      */
+    @Query("SELECT s FROM ScenarioStep s WHERE s.scenarioConfig.id = :scenarioConfigId AND s.stepOrder > :stepOrder ORDER BY s.stepOrder")
     List<ScenarioStep> findByScenarioConfigIdAndStepOrderGreaterThanOrderByStepOrder(
-            Long scenarioConfigId, Integer stepOrder);
+            @Param("scenarioConfigId") Long scenarioConfigId, @Param("stepOrder") Integer stepOrder);
     
     /**
      * 查找小于指定步骤顺序的所有步骤
      */
+    @Query("SELECT s FROM ScenarioStep s WHERE s.scenarioConfig.id = :scenarioConfigId AND s.stepOrder < :stepOrder ORDER BY s.stepOrder")
     List<ScenarioStep> findByScenarioConfigIdAndStepOrderLessThanOrderByStepOrder(
-            Long scenarioConfigId, Integer stepOrder);
+            @Param("scenarioConfigId") Long scenarioConfigId, @Param("stepOrder") Integer stepOrder);
     
     /**
      * 查找步骤顺序范围内的所有步骤
      */
+    @Query("SELECT s FROM ScenarioStep s WHERE s.scenarioConfig.id = :scenarioConfigId AND s.stepOrder BETWEEN :startOrder AND :endOrder ORDER BY s.stepOrder")
     List<ScenarioStep> findByScenarioConfigIdAndStepOrderBetweenOrderByStepOrder(
-            Long scenarioConfigId, Integer startOrder, Integer endOrder);
+            @Param("scenarioConfigId") Long scenarioConfigId, @Param("startOrder") Integer startOrder, @Param("endOrder") Integer endOrder);
 }

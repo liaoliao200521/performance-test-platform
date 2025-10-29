@@ -1,8 +1,8 @@
 <template>
-  <div class="test-scenario-detail" v-loading="loading">
-    <div class="header">
+  <div class="test-scenario-detail">
+    <div class="detail-header">
       <h2>测试场景详情</h2>
-      <div>
+      <div class="header-actions">
         <el-button @click="handleEdit">编辑</el-button>
         <el-button @click="handleCancel">返回</el-button>
       </div>
@@ -11,104 +11,86 @@
     <el-tabs v-model="activeTab">
       <el-tab-pane label="基本信息" name="basic">
         <el-card class="info-card">
-          <template #header>
-            <div class="card-header">
-              <span>基本信息</span>
-            </div>
-          </template>
-          <el-row :gutter="20">
-            <el-col :span="8">
-              <div class="info-item">
-                <span class="label">场景名称:</span>
-                <span class="value">{{ testScenario.name }}</span>
-              </div>
-            </el-col>
-            <el-col :span="8">
-              <div class="info-item">
-                <span class="label">所属项目:</span>
-                <span class="value">{{ getProjectName(testScenario.projectId) }}</span>
-              </div>
-            </el-col>
-            <el-col :span="8">
-              <div class="info-item">
-                <span class="label">场景分类:</span>
-                <span class="value">{{ testScenario.category }}</span>
-              </div>
-            </el-col>
-          </el-row>
-          
-          <el-row :gutter="20">
-            <el-col :span="8">
-              <div class="info-item">
-                <span class="label">风险等级:</span>
-                <span class="value">
-                  <el-tag :type="getRiskLevelType(testScenario.riskLevel)">
-                    {{ getRiskLevelName(testScenario.riskLevel) }}
-                  </el-tag>
-                </span>
-              </div>
-            </el-col>
-            <el-col :span="8">
-              <div class="info-item">
-                <span class="label">优先级:</span>
-                <span class="value">
-                  <el-rate v-model="testScenario.priority" :max="5" disabled />
-                </span>
-              </div>
-            </el-col>
-            <el-col :span="8">
-              <div class="info-item">
-                <span class="label">状态:</span>
-                <span class="value">
-                  <el-tag :type="testScenario.enabled ? 'success' : 'info'">
-                    {{ testScenario.enabled ? '启用' : '禁用' }}
-                  </el-tag>
-                </span>
-              </div>
-            </el-col>
-          </el-row>
-          
-          <el-row :gutter="20">
-            <el-col :span="8">
-              <div class="info-item">
-                <span class="label">创建人:</span>
-                <span class="value">{{ testScenario.creator }}</span>
-              </div>
-            </el-col>
-            <el-col :span="8">
-              <div class="info-item">
-                <span class="label">创建时间:</span>
-                <span class="value">{{ formatDate(testScenario.createdAt) }}</span>
-              </div>
-            </el-col>
-            <el-col :span="8">
-              <div class="info-item">
-                <span class="label">更新时间:</span>
-                <span class="value">{{ formatDate(testScenario.updatedAt) }}</span>
-              </div>
-            </el-col>
-          </el-row>
-        </el-card>
-        
-        <el-card class="description-card">
-          <template #header>
-            <div class="card-header">
-              <span>场景描述</span>
-            </div>
-          </template>
-          <div class="info-item">
-            <span class="value">{{ testScenario.description }}</span>
+          <div class="info-content">
+            <el-row :gutter="20">
+              <el-col :span="8">
+                <div class="info-item">
+                  <span class="label">场景名称:</span>
+                  <span class="value">{{ testScenario.name }}</span>
+                </div>
+              </el-col>
+              <el-col :span="8">
+                <div class="info-item">
+                  <span class="label">优先级:</span>
+                  <span class="value">
+                    <el-rate v-model="testScenario.priority" disabled />
+                  </span>
+                </div>
+              </el-col>
+              <el-col :span="8">
+                <div class="info-item">
+                  <span class="label">状态:</span>
+                  <span class="value">
+                    <el-tag :type="testScenario.enabled ? 'success' : 'info'">
+                      {{ testScenario.enabled ? '启用' : '禁用' }}
+                    </el-tag>
+                  </span>
+                </div>
+              </el-col>
+            </el-row>
+            
+            <el-row :gutter="20">
+              <el-col :span="8">
+                <div class="info-item">
+                  <span class="label">分类:</span>
+                  <span class="value">{{ testScenario.category }}</span>
+                </div>
+              </el-col>
+              <el-col :span="8">
+                <div class="info-item">
+                  <span class="label">风险等级:</span>
+                  <span class="value">
+                    <el-tag :type="getRiskLevelType(testScenario.riskLevel)">
+                      {{ getRiskLevelName(testScenario.riskLevel) }}
+                    </el-tag>
+                  </span>
+                </div>
+              </el-col>
+              <el-col :span="8">
+                <div class="info-item">
+                  <span class="label">创建人:</span>
+                  <span class="value">{{ testScenario.creator }}</span>
+                </div>
+              </el-col>
+            </el-row>
+            
+            <el-row :gutter="20">
+              <el-col :span="8">
+                <div class="info-item">
+                  <span class="label">归属项目:</span>
+                  <span class="value">{{ getProjectName(testScenario.projectId) }}</span>
+                </div>
+              </el-col>
+              <el-col :span="8">
+                <div class="info-item">
+                  <span class="label">创建时间:</span>
+                  <span class="value">{{ formatDateTime(testScenario.createdAt) }}</span>
+                </div>
+              </el-col>
+              <el-col :span="8">
+                <div class="info-item">
+                  <span class="label">更新时间:</span>
+                  <span class="value">{{ formatDateTime(testScenario.updatedAt) }}</span>
+                </div>
+              </el-col>
+            </el-row>
           </div>
         </el-card>
-      </el-tab-pane>
-      
-      <el-tab-pane label="业务信息" name="business">
-        <el-card class="business-card">
-          <template #header>
-            <div class="card-header">
-              <span>业务信息</span>
-            </div>
-          </template>
+        
+        <el-card class="description-card" style="margin-top: 20px;">
+          <div slot="header" class="clearfix">
+            <span>场景描述</span>
+          </div>
           <div class="info-item">
             <span class="label">业务流程:</span>
             <span class="value">{{ testScenario.businessFlow }}</span>
@@ -128,18 +110,15 @@
         </el-card>
       </el-tab-pane>
       
-      <!-- 关联信息标签页 -->
       <el-tab-pane label="关联信息" name="related">
         <el-card class="related-card">
-          <template #header>
-            <div class="card-header">
-              <span>关联的场景配置</span>
-            </div>
-          </template>
+          <div slot="header" class="clearfix">
+            <span>关联的场景配置</span>
+          </div>
           <el-table :data="scenarioConfigs" style="width: 100%">
-            <el-table-column prop="name" label="配置名称" width="200" />
-            <el-table-column prop="configCode" label="配置编号" width="150" />
-            <el-table-column prop="type" label="场景类型" width="120">
+            <el-table-column prop="name" label="配置名称" width="200"></el-table-column>
+            <el-table-column prop="configCode" label="配置编号" width="150"></el-table-column>
+            <el-table-column prop="type" label="类型" width="120">
               <template #default="scope">
                 {{ getScenarioTypeName(scope.row.type) }}
               </template>
@@ -153,11 +132,10 @@
             </el-table-column>
             <el-table-column prop="priority" label="优先级" width="80">
               <template #default="scope">
-                <el-rate v-model="scope.row.priority" :max="5" disabled />
+                <el-rate v-model="scope.row.priority" disabled />
               </template>
             </el-table-column>
-            <el-table-column prop="concurrentUsers" label="并发用户" width="100" />
-            <el-table-column prop="durationMinutes" label="持续时间(分钟)" width="120" />
+            <el-table-column prop="creator" label="创建人" width="120" />
             <el-table-column label="操作" width="150">
               <template #default="scope">
                 <el-button size="small" @click="viewScenarioConfig(scope.row)">查看</el-button>
@@ -167,18 +145,11 @@
         </el-card>
         
         <el-card class="related-card" style="margin-top: 20px;">
-          <template #header>
-            <div class="card-header">
-              <span>关联的测试计划</span>
-            </div>
-          </template>
+          <div slot="header" class="clearfix">
+            <span>关联的测试计划</span>
+          </div>
           <el-table :data="testPlans" style="width: 100%">
-            <el-table-column prop="name" label="计划名称" width="200" />
-            <el-table-column prop="projectName" label="所属项目" width="150">
-              <template #default="scope">
-                {{ getProjectName(scope.row.projectId) }}
-              </template>
-            </el-table-column>
+            <el-table-column prop="name" label="计划名称" width="200"></el-table-column>
             <el-table-column prop="status" label="状态" width="100">
               <template #default="scope">
                 <el-tag :type="getTestPlanStatusType(scope.row.status)">
@@ -187,7 +158,11 @@
               </template>
             </el-table-column>
             <el-table-column prop="executor" label="执行人" width="120" />
-            <el-table-column prop="createdAt" label="创建时间" width="180" />
+            <el-table-column prop="createdAt" label="创建时间" width="180">
+              <template #default="scope">
+                {{ formatDateTime(scope.row.createdAt) }}
+              </template>
+            </el-table-column>
             <el-table-column label="操作" width="150">
               <template #default="scope">
                 <el-button size="small" @click="viewTestPlan(scope.row)">查看</el-button>
@@ -209,6 +184,7 @@ import { TestPlan } from '@/types/test'
 import * as scenarioApi from '@/api/scenario'
 import * as projectApi from '@/api/project'
 import * as testApi from '@/api/test'
+import { formatDateTime } from '@/utils/dateUtils'
 
 const route = useRoute()
 const router = useRouter()
@@ -229,12 +205,6 @@ const testPlans = ref<TestPlan[]>([])
 
 const loading = ref(false)
 const testScenarioId = ref<number>(0)
-
-// 格式化日期
-const formatDate = (dateString: string | undefined) => {
-  if (!dateString) return '未指定'
-  return new Date(dateString).toLocaleString('zh-CN')
-}
 
 // 获取测试场景详情
 const fetchTestScenarioDetail = async (id: number) => {
@@ -358,7 +328,7 @@ const getTestPlanStatusType = (status: string | undefined) => {
 
 // 查看场景配置详情
 const viewScenarioConfig = (config: ScenarioConfig) => {
-  router.push(`/scenarios/edit/${config.id}`)
+  router.push(`/scenarios/wizard/${config.id}`)
 }
 
 // 查看测试计划详情
@@ -378,11 +348,12 @@ const handleCancel = () => {
 
 // 组件挂载时获取数据
 onMounted(() => {
-  if (route.params.id) {
-    testScenarioId.value = Number(route.params.id)
-    fetchTestScenarioDetail(testScenarioId.value)
-    fetchScenarioConfigs(testScenarioId.value)
-    fetchTestPlans(testScenarioId.value)
+  const id = Number(route.params.id)
+  if (id) {
+    testScenarioId.value = id
+    fetchTestScenarioDetail(id)
+    fetchScenarioConfigs(id)
+    fetchTestPlans(id)
     fetchProjects()
   }
 })
@@ -393,24 +364,24 @@ onMounted(() => {
   padding: 20px;
 }
 
-.header {
+.detail-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 20px;
 }
 
-.header h2 {
+.detail-header h2 {
   font-size: 24px;
   color: #333;
 }
 
-.card-header {
-  font-weight: bold;
+.info-card, .description-card, .related-card {
+  margin-bottom: 20px;
 }
 
-.info-card, .description-card, .business-card, .related-card {
-  margin-bottom: 20px;
+.info-content {
+  padding: 20px;
 }
 
 .info-item {
@@ -420,11 +391,12 @@ onMounted(() => {
 
 .label {
   font-weight: bold;
-  width: 120px;
-  flex-shrink: 0;
+  width: 100px;
+  color: #666;
 }
 
 .value {
   flex: 1;
+  color: #333;
 }
 </style>

@@ -1,5 +1,8 @@
 import axios from 'axios'
 import { TestPlan, TestResult, RiskAssessment, RiskResponse, RollbackPlan, ApprovalProcess, ApprovalStep } from '@/types/test'
+import { Project } from '@/types/project'
+import { TestScenario } from '@/types/scenario'
+import { ScenarioConfig } from '@/types/scenario'
 
 const TEST_API_URL = '/api/tests'
 
@@ -22,6 +25,11 @@ export const getTestPlanById = (id: number) => {
 // 根据测试场景ID获取测试计划
 export const getTestPlansByScenarioId = (scenarioId: number) => {
   return axios.get<TestPlan[]>(`${TEST_API_URL}/plans/scenario/${scenarioId}`)
+}
+
+// 根据场景配置ID获取测试计划
+export const getTestPlansByScenarioConfigId = (scenarioConfigId: number) => {
+  return axios.get<TestPlan[]>(`${TEST_API_URL}/plans/scenario-config/${scenarioConfigId}`)
 }
 
 // 更新测试计划
@@ -128,7 +136,7 @@ export const createApprovalProcess = (approvalProcess: ApprovalProcess) => {
   return axios.post<ApprovalProcess>('/api/approval/processes', approvalProcess)
 }
 
-// 获取测试计划的审批流程
+// 获取测试计划的所有审批流程
 export const getApprovalProcessesByTestPlanId = (testPlanId: number) => {
   return axios.get<ApprovalProcess[]>(`/api/approval/processes/test-plan/${testPlanId}`)
 }
@@ -183,17 +191,17 @@ export const approveStep = (id: number, approver: string, approved: boolean, com
 // 项目相关API
 // 获取所有项目
 export const getAllProjects = () => {
-  return axios.get('/api/projects')
+  return axios.get<Project[]>('/api/projects')
 }
 
 // 测试场景相关API
 // 获取所有测试场景
 export const getAllTestScenarios = () => {
-  return axios.get('/api/test-scenarios')
+  return axios.get<TestScenario[]>('/api/test-scenarios')
 }
 
 // 场景配置相关API
 // 获取所有场景配置
 export const getAllScenarioConfigs = () => {
-  return axios.get('/api/scenario-configs')
+  return axios.get<ScenarioConfig[]>('/api/scenario-configs')
 }

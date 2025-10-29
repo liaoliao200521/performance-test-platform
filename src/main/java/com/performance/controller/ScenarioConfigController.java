@@ -1,5 +1,6 @@
 package com.performance.controller;
 
+import com.performance.dto.ScenarioConfigDTO;
 import com.performance.model.ScenarioConfig;
 import com.performance.service.ScenarioConfigService;
 import org.slf4j.Logger;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
 import javax.validation.Valid;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 /**
  * 场景配置控制器
@@ -39,7 +41,9 @@ public class ScenarioConfigController {
         try {
             logger.info("Creating scenario config: {}", scenarioConfig.getName());
             ScenarioConfig createdConfig = scenarioConfigService.createScenarioConfig(scenarioConfig);
-            return ResponseEntity.status(HttpStatus.CREATED).body(createdConfig);
+            // 使用DTO返回，确保关联信息能够正确序列化
+            ScenarioConfigDTO configDTO = new ScenarioConfigDTO(createdConfig);
+            return ResponseEntity.status(HttpStatus.CREATED).body(configDTO);
         } catch (IllegalArgumentException e) {
             logger.error("Create scenario config failed: {}", e.getMessage());
             return ResponseEntity.badRequest().body("创建失败: " + e.getMessage());
@@ -59,7 +63,9 @@ public class ScenarioConfigController {
             Optional<ScenarioConfig> config = scenarioConfigService.getScenarioConfigById(id);
             
             if (config.isPresent()) {
-                return ResponseEntity.ok(config.get());
+                // 使用DTO返回，确保关联信息能够正确序列化
+                ScenarioConfigDTO configDTO = new ScenarioConfigDTO(config.get());
+                return ResponseEntity.ok(configDTO);
             } else {
                 return ResponseEntity.notFound().build();
             }
@@ -79,7 +85,9 @@ public class ScenarioConfigController {
             Optional<ScenarioConfig> config = scenarioConfigService.getScenarioConfigByCode(configCode);
             
             if (config.isPresent()) {
-                return ResponseEntity.ok(config.get());
+                // 使用DTO返回，确保关联信息能够正确序列化
+                ScenarioConfigDTO configDTO = new ScenarioConfigDTO(config.get());
+                return ResponseEntity.ok(configDTO);
             } else {
                 return ResponseEntity.notFound().build();
             }
@@ -106,7 +114,9 @@ public class ScenarioConfigController {
             Pageable pageable = PageRequest.of(page, size, Sort.by(direction, sortBy));
             
             Page<ScenarioConfig> configs = scenarioConfigService.getScenarioConfigs(pageable);
-            return ResponseEntity.ok(configs);
+            // 转换为DTO
+            Page<ScenarioConfigDTO> configDTOs = configs.map(ScenarioConfigDTO::new);
+            return ResponseEntity.ok(configDTOs);
         } catch (Exception e) {
             logger.error("Get scenario configs error", e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("获取配置列表时发生错误");
@@ -127,10 +137,16 @@ public class ScenarioConfigController {
             if (page >= 0 && size > 0) {
                 Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "updatedAt"));
                 Page<ScenarioConfig> configs = scenarioConfigService.getScenarioConfigsByProject(projectId, pageable);
-                return ResponseEntity.ok(configs);
+                // 转换为DTO
+                Page<ScenarioConfigDTO> configDTOs = configs.map(ScenarioConfigDTO::new);
+                return ResponseEntity.ok(configDTOs);
             } else {
                 List<ScenarioConfig> configs = scenarioConfigService.getScenarioConfigsByProject(projectId);
-                return ResponseEntity.ok(configs);
+                // 转换为DTO
+                List<ScenarioConfigDTO> configDTOs = configs.stream()
+                    .map(ScenarioConfigDTO::new)
+                    .collect(java.util.stream.Collectors.toList());
+                return ResponseEntity.ok(configDTOs);
             }
         } catch (Exception e) {
             logger.error("Get scenario configs by project error", e);
@@ -146,7 +162,11 @@ public class ScenarioConfigController {
         try {
             logger.debug("Fetching scenario configs by creator: {}", creator);
             List<ScenarioConfig> configs = scenarioConfigService.getScenarioConfigsByCreator(creator);
-            return ResponseEntity.ok(configs);
+            // 转换为DTO
+            List<ScenarioConfigDTO> configDTOs = configs.stream()
+                .map(ScenarioConfigDTO::new)
+                .collect(java.util.stream.Collectors.toList());
+            return ResponseEntity.ok(configDTOs);
         } catch (Exception e) {
             logger.error("Get scenario configs by creator error", e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("获取配置时发生错误");
@@ -161,7 +181,11 @@ public class ScenarioConfigController {
         try {
             logger.debug("Fetching scenario configs by status: {}", status);
             List<ScenarioConfig> configs = scenarioConfigService.getScenarioConfigsByStatus(status);
-            return ResponseEntity.ok(configs);
+            // 转换为DTO
+            List<ScenarioConfigDTO> configDTOs = configs.stream()
+                .map(ScenarioConfigDTO::new)
+                .collect(java.util.stream.Collectors.toList());
+            return ResponseEntity.ok(configDTOs);
         } catch (Exception e) {
             logger.error("Get scenario configs by status error", e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("获取配置时发生错误");
@@ -176,7 +200,11 @@ public class ScenarioConfigController {
         try {
             logger.debug("Fetching template configs");
             List<ScenarioConfig> configs = scenarioConfigService.getTemplateConfigs();
-            return ResponseEntity.ok(configs);
+            // 转换为DTO
+            List<ScenarioConfigDTO> configDTOs = configs.stream()
+                .map(ScenarioConfigDTO::new)
+                .collect(java.util.stream.Collectors.toList());
+            return ResponseEntity.ok(configDTOs);
         } catch (Exception e) {
             logger.error("Get template configs error", e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("获取模板配置时发生错误");
@@ -199,17 +227,15 @@ public class ScenarioConfigController {
         try {
             logger.debug("Searching scenario configs with multiple conditions");
             
-            if (name != null && !name.trim().isEmpty()) {
-                List<ScenarioConfig> configs = scenarioConfigService.searchConfigsByName(name);
-                return ResponseEntity.ok(configs);
-            }
-            
             Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "updatedAt"));
             Page<ScenarioConfig> configs = scenarioConfigService.searchConfigs(
-                    projectId, creator, status, type, targetEnvironment, pageable);
-            return ResponseEntity.ok(configs);
+                projectId, creator, status, type, targetEnvironment, pageable);
+            
+            // 转换为DTO
+            Page<ScenarioConfigDTO> configDTOs = configs.map(ScenarioConfigDTO::new);
+            return ResponseEntity.ok(configDTOs);
         } catch (Exception e) {
-            logger.error("Search scenario configs error", e);
+            logger.error("Search configs error", e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("搜索配置时发生错误");
         }
     }
@@ -223,7 +249,9 @@ public class ScenarioConfigController {
         try {
             logger.info("Updating scenario config with ID: {}", id);
             ScenarioConfig updatedConfig = scenarioConfigService.updateScenarioConfig(id, scenarioConfig);
-            return ResponseEntity.ok(updatedConfig);
+            // 使用DTO返回，确保关联信息能够正确序列化
+            ScenarioConfigDTO configDTO = new ScenarioConfigDTO(updatedConfig);
+            return ResponseEntity.ok(configDTO);
         } catch (IllegalArgumentException e) {
             logger.error("Update scenario config failed: {}", e.getMessage());
             return ResponseEntity.badRequest().body("更新失败: " + e.getMessage());
@@ -242,7 +270,9 @@ public class ScenarioConfigController {
         try {
             logger.info("Updating scenario config status to {} for ID: {}", status, id);
             ScenarioConfig updatedConfig = scenarioConfigService.updateConfigStatus(id, status);
-            return ResponseEntity.ok(updatedConfig);
+            // 使用DTO返回，确保关联信息能够正确序列化
+            ScenarioConfigDTO configDTO = new ScenarioConfigDTO(updatedConfig);
+            return ResponseEntity.ok(configDTO);
         } catch (IllegalArgumentException | IllegalStateException e) {
             logger.error("Update config status failed: {}", e.getMessage());
             return ResponseEntity.badRequest().body("状态更新失败: " + e.getMessage());
@@ -262,7 +292,9 @@ public class ScenarioConfigController {
         try {
             logger.info("Copying scenario config with ID: {}", id);
             ScenarioConfig copiedConfig = scenarioConfigService.copyConfig(id, newName, newCreator);
-            return ResponseEntity.status(HttpStatus.CREATED).body(copiedConfig);
+            // 使用DTO返回，确保关联信息能够正确序列化
+            ScenarioConfigDTO configDTO = new ScenarioConfigDTO(copiedConfig);
+            return ResponseEntity.status(HttpStatus.CREATED).body(configDTO);
         } catch (IllegalArgumentException e) {
             logger.error("Copy scenario config failed: {}", e.getMessage());
             return ResponseEntity.badRequest().body("复制失败: " + e.getMessage());
@@ -280,7 +312,9 @@ public class ScenarioConfigController {
         try {
             logger.info("Creating template from scenario config with ID: {}", id);
             ScenarioConfig template = scenarioConfigService.createTemplate(id, templateName);
-            return ResponseEntity.status(HttpStatus.CREATED).body(template);
+            // 使用DTO返回，确保关联信息能够正确序列化
+            ScenarioConfigDTO configDTO = new ScenarioConfigDTO(template);
+            return ResponseEntity.status(HttpStatus.CREATED).body(configDTO);
         } catch (IllegalArgumentException e) {
             logger.error("Create template failed: {}", e.getMessage());
             return ResponseEntity.badRequest().body("创建模板失败: " + e.getMessage());
@@ -300,7 +334,9 @@ public class ScenarioConfigController {
         try {
             logger.info("Creating config from template with ID: {}", templateId);
             ScenarioConfig config = scenarioConfigService.createFromTemplate(templateId, configName, creator);
-            return ResponseEntity.status(HttpStatus.CREATED).body(config);
+            // 使用DTO返回，确保关联信息能够正确序列化
+            ScenarioConfigDTO configDTO = new ScenarioConfigDTO(config);
+            return ResponseEntity.status(HttpStatus.CREATED).body(configDTO);
         } catch (IllegalArgumentException e) {
             logger.error("Create from template failed: {}", e.getMessage());
             return ResponseEntity.badRequest().body("从模板创建失败: " + e.getMessage());
@@ -411,6 +447,25 @@ public class ScenarioConfigController {
         } catch (Exception e) {
             logger.error("Cleanup expired configs error", e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("清理过期配置时发生错误");
+        }
+    }
+    
+    /**
+     * 根据测试场景ID获取场景配置
+     */
+    @GetMapping("/scenario/{scenarioId}")
+    public ResponseEntity<?> getScenarioConfigsByScenarioId(@PathVariable Long scenarioId) {
+        try {
+            logger.debug("Fetching scenario configs by scenario ID: {}", scenarioId);
+            List<ScenarioConfig> configs = scenarioConfigService.getScenarioConfigsByScenarioId(scenarioId);
+            // 转换为DTO
+            List<ScenarioConfigDTO> configDTOs = configs.stream()
+                .map(ScenarioConfigDTO::new)
+                .collect(java.util.stream.Collectors.toList());
+            return ResponseEntity.ok(configDTOs);
+        } catch (Exception e) {
+            logger.error("Get scenario configs by scenario ID error", e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("获取场景配置时发生错误");
         }
     }
 }

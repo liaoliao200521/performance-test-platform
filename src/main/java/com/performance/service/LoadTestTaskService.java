@@ -277,6 +277,11 @@ public interface LoadTestTaskService {
     Optional<TaskExecution> getLatestExecution(Long taskId);
     
     /**
+     * 创建任务执行记录
+     */
+    TaskExecution createTaskExecution(TaskExecution execution);
+    
+    /**
      * 重新执行任务
      */
     LoadTestTask reExecuteTask(Long id, String executor);

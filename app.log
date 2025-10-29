@@ -1,0 +1,1067 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -------------< com.performance:performance-test-platform >--------------
+[INFO] Building Performance Test Platform 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:2.7.14:run (default-cli) > test-compile @ performance-test-platform >>>
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ performance-test-platform ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ performance-test-platform ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 208 source files with javac [debug target 17] to target/classes
+[INFO] /Users/hugo/Downloads/code_liaoliao/performance-test-platform/src/main/java/com/performance/config/SecurityConfig.java: 某些输入文件使用或覆盖了已过时的 API。
+[INFO] /Users/hugo/Downloads/code_liaoliao/performance-test-platform/src/main/java/com/performance/config/SecurityConfig.java: 有关详细信息, 请使用 -Xlint:deprecation 重新编译。
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ performance-test-platform ---
+[INFO] skip non existing resourceDirectory /Users/hugo/Downloads/code_liaoliao/performance-test-platform/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ performance-test-platform ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 25 source files with javac [debug target 17] to target/test-classes
+[INFO] /Users/hugo/Downloads/code_liaoliao/performance-test-platform/src/test/java/com/performance/service/impl/AlertServiceImplTest.java: /Users/hugo/Downloads/code_liaoliao/performance-test-platform/src/test/java/com/performance/service/impl/AlertServiceImplTest.java使用了未经检查或不安全的操作。
+[INFO] /Users/hugo/Downloads/code_liaoliao/performance-test-platform/src/test/java/com/performance/service/impl/AlertServiceImplTest.java: 有关详细信息, 请使用 -Xlint:unchecked 重新编译。
+[INFO] 
+[INFO] <<< spring-boot:2.7.14:run (default-cli) < test-compile @ performance-test-platform <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:2.7.14:run (default-cli) @ performance-test-platform ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::               (v2.7.14)
+
+2025-10-21 15:44:15.695  INFO 67135 --- [           main] c.p.PerformanceTestPlatformApplication   : Starting PerformanceTestPlatformApplication using Java 17.0.12 on linjingdeMacBook-Pro-2.local with PID 67135 (/Users/hugo/Downloads/code_liaoliao/performance-test-platform/target/classes started by hugo in /Users/hugo/Downloads/code_liaoliao/performance-test-platform)
+2025-10-21 15:44:15.704 DEBUG 67135 --- [           main] c.p.PerformanceTestPlatformApplication   : Running with Spring Boot v2.7.14, Spring v5.3.29
+2025-10-21 15:44:15.706  INFO 67135 --- [           main] c.p.PerformanceTestPlatformApplication   : No active profile set, falling back to 1 default profile: "default"
+2025-10-21 15:44:17.527  INFO 67135 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2025-10-21 15:44:17.812  INFO 67135 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 275 ms. Found 31 JPA repository interfaces.
+2025-10-21 15:44:18.540  INFO 67135 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2025-10-21 15:44:18.553  INFO 67135 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2025-10-21 15:44:18.554  INFO 67135 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.78]
+2025-10-21 15:44:18.678  INFO 67135 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2025-10-21 15:44:18.678  INFO 67135 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2901 ms
+2025-10-21 15:44:18.811  INFO 67135 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2025-10-21 15:44:19.259  INFO 67135 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn1: url=jdbc:h2:file:/Users/hugo/test user=SA
+2025-10-21 15:44:19.266  INFO 67135 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2025-10-21 15:44:19.281  INFO 67135 --- [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:file:/Users/hugo/test'
+2025-10-21 15:44:19.443  INFO 67135 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2025-10-21 15:44:19.488  INFO 67135 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 5.6.15.Final
+2025-10-21 15:44:19.656  INFO 67135 --- [           main] o.hibernate.annotations.common.Version   : HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2025-10-21 15:44:19.764  INFO 67135 --- [           main] org.hibernate.dialect.Dialect            : HHH000400: Using dialect: com.performance.config.CustomH2Dialect
+2025-10-21 15:44:21.352  INFO 67135 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2025-10-21 15:44:21.361  INFO 67135 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2025-10-21 15:44:21.686 DEBUG 67135 --- [           main] c.p.filter.JwtAuthenticationFilter       : Filter 'jwtAuthenticationFilter' configured for use
+2025-10-21 15:44:21.725  INFO 67135 --- [           main] c.performance.service.TaskQueueService   : Task queue consumer started
+2025-10-21 15:44:21.805  WARN 67135 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2025-10-21 15:44:21.954  INFO 67135 --- [           main] c.p.e.factory.ExecutionEngineFactory     : Initializing ExecutionEngineFactory
+2025-10-21 15:44:21.954 DEBUG 67135 --- [           main] c.p.e.factory.ExecutionEngineFactory     : Discovering execution engines from Spring context
+2025-10-21 15:44:21.964 DEBUG 67135 --- [           main] c.p.e.factory.ExecutionEngineFactory     : Discovered engine: JMeter - Distributed JMeter
+2025-10-21 15:44:21.965  INFO 67135 --- [           main] c.p.e.factory.ExecutionEngineFactory     : Temporarily disabled K6 engine as requested
+2025-10-21 15:44:21.965 DEBUG 67135 --- [           main] c.p.e.factory.ExecutionEngineFactory     : Discovered engine: Gatling - Gatling
+2025-10-21 15:44:21.965 DEBUG 67135 --- [           main] c.p.e.factory.ExecutionEngineFactory     : Discovered engine: JMeter - Apache JMeter
+2025-10-21 15:44:21.965  INFO 67135 --- [           main] c.p.e.factory.ExecutionEngineFactory     : Temporarily disabled K6 engine as requested
+2025-10-21 15:44:21.965 DEBUG 67135 --- [           main] c.p.e.factory.ExecutionEngineFactory     : Checking engine availability
+2025-10-21 15:44:21.965  WARN 67135 --- [           main] c.p.engine.impl.GatlingExecutionEngine   : Gatling executable not found or not executable: /opt/gatling/bin/gatling.sh
+2025-10-21 15:44:21.965  INFO 67135 --- [           main] c.p.e.factory.ExecutionEngineFactory     : Engine Gatling availability: false
+2025-10-21 15:44:21.966  WARN 67135 --- [           main] c.p.e.factory.ExecutionEngineFactory     : Engine Gatling is not available: Gatling
+2025-10-21 15:44:23.775  INFO 67135 --- [           main] c.p.e.factory.ExecutionEngineFactory     : Engine JMeter availability: true
+2025-10-21 15:44:23.775  INFO 67135 --- [           main] c.p.e.factory.ExecutionEngineFactory     : ExecutionEngineFactory initialized with 2 engines
+2025-10-21 15:44:23.777  INFO 67135 --- [           main] c.p.e.m.DistributedExecutionManager      : Initializing DistributedExecutionManager
+2025-10-21 15:44:23.783 ERROR 67135 --- [           main] c.p.e.m.DistributedExecutionManager      : Error initializing distributed engines
+
+java.lang.IllegalStateException: Engine is not available: Gatling
+	at com.performance.engine.factory.ExecutionEngineFactory.getEngine(ExecutionEngineFactory.java:68) ~[classes/:na]
+	at com.performance.engine.manager.DistributedExecutionManager.initializeDistributedEngines(DistributedExecutionManager.java:57) ~[classes/:na]
+	at com.performance.engine.manager.DistributedExecutionManager.initialize(DistributedExecutionManager.java:45) ~[classes/:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleElement.invoke(InitDestroyAnnotationBeanPostProcessor.java:389) ~[spring-beans-5.3.29.jar:5.3.29]
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeInitMethods(InitDestroyAnnotationBeanPostProcessor.java:333) ~[spring-beans-5.3.29.jar:5.3.29]
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeInitialization(InitDestroyAnnotationBeanPostProcessor.java:157) ~[spring-beans-5.3.29.jar:5.3.29]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyBeanPostProcessorsBeforeInitialization(AbstractAutowireCapableBeanFactory.java:440) ~[spring-beans-5.3.29.jar:5.3.29]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1796) ~[spring-beans-5.3.29.jar:5.3.29]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:620) ~[spring-beans-5.3.29.jar:5.3.29]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542) ~[spring-beans-5.3.29.jar:5.3.29]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335) ~[spring-beans-5.3.29.jar:5.3.29]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234) ~[spring-beans-5.3.29.jar:5.3.29]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333) ~[spring-beans-5.3.29.jar:5.3.29]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208) ~[spring-beans-5.3.29.jar:5.3.29]
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:276) ~[spring-beans-5.3.29.jar:5.3.29]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1391) ~[spring-beans-5.3.29.jar:5.3.29]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1311) ~[spring-beans-5.3.29.jar:5.3.29]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.resolveFieldValue(AutowiredAnnotationBeanPostProcessor.java:659) ~[spring-beans-5.3.29.jar:5.3.29]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor$AutowiredFieldElement.inject(AutowiredAnnotationBeanPostProcessor.java:642) ~[spring-beans-5.3.29.jar:5.3.29]
+	at org.springframework.beans.factory.annotation.InjectionMetadata.inject(InjectionMetadata.java:119) ~[spring-beans-5.3.29.jar:5.3.29]
+	at org.springframework.beans.factory.annotation.AutowiredAnnotationBeanPostProcessor.postProcessProperties(AutowiredAnnotationBeanPostProcessor.java:399) ~[spring-beans-5.3.29.jar:5.3.29]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1431) ~[spring-beans-5.3.29.jar:5.3.29]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:619) ~[spring-beans-5.3.29.jar:5.3.29]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542) ~[spring-beans-5.3.29.jar:5.3.29]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335) ~[spring-beans-5.3.29.jar:5.3.29]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234) ~[spring-beans-5.3.29.jar:5.3.29]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333) ~[spring-beans-5.3.29.jar:5.3.29]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208) ~[spring-beans-5.3.29.jar:5.3.29]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:955) ~[spring-beans-5.3.29.jar:5.3.29]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:921) ~[spring-context-5.3.29.jar:5.3.29]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:583) ~[spring-context-5.3.29.jar:5.3.29]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:147) ~[spring-boot-2.7.14.jar:2.7.14]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:731) ~[spring-boot-2.7.14.jar:2.7.14]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:408) ~[spring-boot-2.7.14.jar:2.7.14]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:307) ~[spring-boot-2.7.14.jar:2.7.14]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1303) ~[spring-boot-2.7.14.jar:2.7.14]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1292) ~[spring-boot-2.7.14.jar:2.7.14]
+	at com.performance.PerformanceTestPlatformApplication.main(PerformanceTestPlatformApplication.java:33) ~[classes/:na]
+
+2025-10-21 15:44:23.784  INFO 67135 --- [           main] c.p.e.m.DistributedExecutionManager      : Distributed execution is disabled, skipping static node registration
+2025-10-21 15:44:28.260  INFO 67135 --- [           main] c.p.e.monitor.ExecutionMonitorService    : Initializing ExecutionMonitorService
+2025-10-21 15:44:28.261  INFO 67135 --- [           main] c.p.e.monitor.ExecutionMonitorService    : Added alert rule: high_error_rate
+2025-10-21 15:44:28.262  INFO 67135 --- [           main] c.p.e.monitor.ExecutionMonitorService    : Added alert rule: high_response_time
+2025-10-21 15:44:28.263  INFO 67135 --- [           main] c.p.e.monitor.ExecutionMonitorService    : Added alert rule: low_throughput
+2025-10-21 15:44:28.515 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.ApprovalController:
+	{POST [/api/approval/processes]}: createApprovalProcess(ApprovalProcess)
+	{GET [/api/approval/processes/test-plan/{testPlanId}]}: getApprovalProcessesByTestPlanId(Long)
+	{GET [/api/approval/processes/{id}]}: getApprovalProcessById(Long)
+	{PUT [/api/approval/processes/{id}]}: updateApprovalProcess(Long,ApprovalProcess)
+	{DELETE [/api/approval/processes/{id}]}: deleteApprovalProcess(Long)
+	{POST [/api/approval/steps]}: createApprovalStep(ApprovalStep)
+	{GET [/api/approval/steps/process/{processId}]}: getApprovalStepsByProcessId(Long)
+	{GET [/api/approval/steps/{id}]}: getApprovalStepById(Long)
+	{PUT [/api/approval/steps/{id}]}: updateApprovalStep(Long,ApprovalStep)
+	{DELETE [/api/approval/steps/{id}]}: deleteApprovalStep(Long)
+	{GET [/api/approval/steps/pending/{approver}]}: getPendingApprovals(String)
+	{POST [/api/approval/steps/{id}/approve]}: approveStep(Long,String,boolean,String)
+2025-10-21 15:44:28.521 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.AuthController:
+	{POST [/api/auth/login]}: login(String)
+	{GET [/api/auth/me]}: getCurrentUser(String)
+	{POST [/api/auth/internal-auth]}: internalAuth(String)
+2025-10-21 15:44:28.523 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.DistributedExecutionController:
+	{POST [/api/distributed-execution/nodes/unregister]}: unregisterNode(String)
+	{POST [/api/distributed-execution/nodes/register]}: registerNode(String,String)
+	{GET [/api/distributed-execution/nodes]}: getRegisteredNodes()
+	{GET [/api/distributed-execution/nodes/{nodeId}/available]}: isNodeAvailable(String)
+2025-10-21 15:44:28.525 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.ExecutionEngineController:
+	{POST [/api/execution-engine/tasks/{taskId}/start]}: startTaskExecution(Long,String)
+	{POST [/api/execution-engine/executions/{executionId}/stop]}: stopTaskExecution(String)
+	{POST [/api/execution-engine/executions/{executionId}/pause]}: pauseTaskExecution(String)
+	{POST [/api/execution-engine/executions/{executionId}/resume]}: resumeTaskExecution(String)
+	{GET [/api/execution-engine/executions/{executionId}/status]}: getExecutionStatus(String)
+	{GET [/api/execution-engine/executions/{executionId}/progress]}: getExecutionProgress(String)
+	{GET [/api/execution-engine/executions/{executionId}/metrics]}: getRealtimeMetrics(String)
+	{GET [/api/execution-engine/executions/{executionId}/result]}: getExecutionResult(String)
+	{GET [/api/execution-engine/executions/active]}: getActiveExecutions()
+	{POST [/api/execution-engine/executions/cleanup]}: cleanupCompletedExecutions()
+	{GET [/api/execution-engine/engines/supported]}: getSupportedEngines()
+	{GET [/api/execution-engine/engines/available]}: getAvailableEngines()
+	{GET [/api/execution-engine/engines/info]}: getAllEngineInfo()
+	{POST [/api/execution-engine/engines/refresh]}: refreshEngineAvailability()
+	{POST [/api/execution-engine/engines/recommend]}: getRecommendedEngine(LoadTestEngine,String,int,int,boolean)
+	{GET [/api/execution-engine/engines/{engineType}/availability]}: checkEngineAvailability(LoadTestEngine)
+2025-10-21 15:44:28.531 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.ExperienceRepositoryController:
+	{POST [/api/experiences]}: saveExperience(ExperienceRepository)
+	{POST [/api/experiences/{id}/usage]}: incrementUsageFrequency(Long)
+	{PUT [/api/experiences/{id}/importance]}: setImportanceLevel(Long,Integer)
+	{PUT [/api/experiences/{id}/public]}: setIsPublic(Long,Boolean)
+	{GET [/api/experiences/statistics]}: getExperienceStatistics()
+	{GET [/api/experiences/{id}]}: getExperienceById(Long)
+	{GET [/api/experiences]}: getAllExperiences(int,int)
+	{GET [/api/experiences/title/{title}]}: getExperiencesByTitle(String)
+	{GET [/api/experiences/category/{category}]}: getExperiencesByCategory(String)
+	{GET [/api/experiences/public/{isPublic}]}: getExperiencesByIsPublic(Boolean)
+	{GET [/api/experiences/importance/{level}]}: getExperiencesByImportanceLevel(Integer)
+	{GET [/api/experiences/date-range]}: getExperiencesByDateRange(LocalDateTime,LocalDateTime)
+	{GET [/api/experiences/search]}: searchExperiences(String,int,int)
+	{GET [/api/experiences/created-by/{createdBy}]}: getExperiencesByCreatedBy(String)
+	{GET [/api/experiences/category/{category}/public/{isPublic}]}: getExperiencesByCategoryAndIsPublic(String,Boolean)
+	{GET [/api/experiences/public]}: getPublicExperiences()
+	{GET [/api/experiences/high-importance]}: getHighImportanceExperiences(Integer)
+	{GET [/api/experiences/high-frequency]}: getHighFrequencyExperiences(Integer)
+	{DELETE [/api/experiences/{id}]}: deleteExperience(Long)
+	{GET [/api/experiences/count/date-range]}: countExperiencesByDateRange(LocalDateTime,LocalDateTime)
+	{GET [/api/experiences/count/category/{category}]}: countExperiencesByCategory(String)
+2025-10-21 15:44:28.536 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.LoadTestRequirementController:
+	{PUT [/api/requirements/{id}]}: updateRequirement(Long,LoadTestRequirement)
+	{DELETE [/api/requirements/{id}]}: deleteRequirement(Long)
+	{GET [/api/requirements/search/keyword]}: searchByKeyword(String,int,int)
+	{POST [/api/requirements/{id}/submit]}: submitRequirement(Long,String)
+	{POST [/api/requirements/{id}/review]}: reviewRequirement(Long,String,boolean,String)
+	{POST [/api/requirements/{id}/approve]}: approveRequirement(Long,String,String)
+	{POST [/api/requirements/{id}/reject]}: rejectRequirement(Long,String,String)
+	{POST [/api/requirements/{id}/assign]}: assignRequirement(Long,String)
+	{POST [/api/requirements/{id}/start]}: startRequirement(Long)
+	{POST [/api/requirements/{id}/complete]}: completeRequirement(Long)
+	{POST [/api/requirements/{id}/cancel]}: cancelRequirement(Long,String)
+	{GET [/api/requirements/generate-code/{projectId}]}: generateRequirementCode(Long)
+	{GET [/api/requirements/statistics]}: getRequirementStatistics()
+	{GET [/api/requirements/statistics/status]}: getStatusStatistics()
+	{GET [/api/requirements/statistics/type]}: getTypeStatistics()
+	{GET [/api/requirements/statistics/priority]}: getPriorityStatistics()
+	{GET [/api/requirements/statistics/project]}: getProjectStatistics()
+	{POST [/api/requirements/batch/update-status]}: batchUpdateStatus(List,RequirementStatus)
+	{POST [/api/requirements/batch/assign]}: batchAssignRequirements(List,String)
+	{POST [/api/requirements]}: createRequirement(LoadTestRequirementDTO)
+	{GET [/api/requirements/{id}]}: getRequirementById(Long)
+	{GET [/api/requirements/code/{requirementCode}]}: getRequirementByCode(String)
+	{GET [/api/requirements]}: getAllRequirements(int,int)
+	{GET [/api/requirements/project/{projectId}]}: getRequirementsByProject(Long)
+	{GET [/api/requirements/status/{status}]}: getRequirementsByStatus(RequirementStatus)
+	{GET [/api/requirements/requester/{requester}]}: getRequirementsByRequester(String)
+	{GET [/api/requirements/assignee/{assignee}]}: getRequirementsByAssignee(String)
+	{GET [/api/requirements/department/{department}]}: getRequirementsByDepartment(String)
+	{GET [/api/requirements/type/{type}]}: getRequirementsByType(RequirementType)
+	{GET [/api/requirements/priority/{priority}]}: getRequirementsByPriority(Integer)
+	{GET [/api/requirements/search]}: searchRequirements(Long,RequirementStatus,RequirementType,String,String,Integer,int,int)
+	{GET [/api/requirements/timerange]}: getRequirementsByTimeRange(LocalDateTime,LocalDateTime)
+	{GET [/api/requirements/overdue]}: getOverdueRequirements()
+	{GET [/api/requirements/upcoming-deadlines]}: getUpcomingDeadlines(int)
+	{GET [/api/requirements/check-code/{requirementCode}]}: checkRequirementCodeUnique(String)
+	{GET [/api/requirements/high-priority-unassigned]}: getHighPriorityUnassignedRequirements(Integer)
+	{GET [/api/requirements/pending-review/{reviewer}]}: getPendingReviewRequirements(String)
+2025-10-21 15:44:28.542 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.LoadTestTaskController:
+	{POST [/api/tasks]}: createTask(LoadTestTaskDTO)
+	{PUT [/api/tasks/{id}]}: updateTask(Long,LoadTestTaskDTO)
+	{DELETE [/api/tasks/{id}]}: deleteTask(Long)
+	{POST [/api/tasks/{id}/start]}: startTask(Long,String)
+	{POST [/api/tasks/{id}/pause]}: pauseTask(Long)
+	{POST [/api/tasks/{id}/resume]}: resumeTask(Long)
+	{POST [/api/tasks/{id}/stop]}: stopTask(Long,String)
+	{POST [/api/tasks/{id}/complete]}: completeTask(Long,Map)
+	{POST [/api/tasks/{id}/cancel]}: cancelTask(Long,String)
+	{GET [/api/tasks/statistics]}: getTaskStatistics()
+	{GET [/api/tasks/{id}/executions]}: getTaskExecutionHistory(Long)
+	{POST [/api/tasks/{id}/re-execute]}: reExecuteTask(Long,String)
+	{POST [/api/tasks/{id}/clone]}: cloneTask(Long,String)
+	{GET [/api/tasks/{id}]}: getTaskById(Long)
+	{GET [/api/tasks]}: getAllTasks(int,int)
+	{GET [/api/tasks/requirement/{requirementId}]}: getTasksByRequirement(Long)
+	{GET [/api/tasks/status/{status}]}: getTasksByStatus(TaskStatus)
+	{GET [/api/tasks/scenario-config/{scenarioConfigId}]}: getTasksByScenarioConfig(Long)
+2025-10-21 15:44:28.546 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.MonitoringController:
+	{POST [/api/monitoring/start/{executionId}]}: startMonitoring(String)
+	{POST [/api/monitoring/stop/{executionId}]}: stopMonitoring(String)
+	{POST [/api/monitoring/collect/{executionId}]}: collectMetrics(String,Map)
+	{POST [/api/monitoring/collect/{executionId}/async]}: collectMetricsAsync(String,Map)
+2025-10-21 15:44:28.551 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.PerformanceComparisonController:
+	{POST [/api/comparisons]}: saveComparison(PerformanceComparison)
+	{POST [/api/comparisons/create]}: createComparison(String,String,String,ComparisonType)
+	{POST [/api/comparisons/{id}/start]}: startComparison(Long,String)
+	{POST [/api/comparisons/{id}/complete]}: completeComparison(Long,Double,Double,Double,Double,PerformanceChange)
+	{POST [/api/comparisons/{id}/fail]}: failComparison(Long,String)
+	{PUT [/api/comparisons/{id}/results]}: updateComparisonResults(Long,String,String,String)
+	{GET [/api/comparisons/statistics]}: getComparisonStatistics()
+	{GET [/api/comparisons/statistics/performance-change-distribution]}: getPerformanceChangeDistribution()
+	{GET [/api/comparisons/statistics/response-time-change]}: getResponseTimeChangeStatistics()
+	{GET [/api/comparisons/statistics/tps-change]}: getTpsChangeStatistics()
+	{GET [/api/comparisons/{id}]}: getComparisonById(Long)
+	{GET [/api/comparisons/name/{comparisonName}]}: getComparisonByName(String)
+	{GET [/api/comparisons]}: getAllComparisons(int,int)
+	{GET [/api/comparisons/baseline/{baselineExecutionId}]}: getComparisonsByBaseline(String)
+	{GET [/api/comparisons/target/{targetExecutionId}]}: getComparisonsByTarget(String)
+	{GET [/api/comparisons/status/{comparisonStatus}]}: getComparisonsByStatus(ComparisonStatus)
+	{GET [/api/comparisons/type/{comparisonType}]}: getComparisonsByType(ComparisonType)
+	{GET [/api/comparisons/date-range]}: getComparisonsByDateRange(LocalDateTime,LocalDateTime)
+	{GET [/api/comparisons/search]}: searchComparisons(String,int,int)
+	{GET [/api/comparisons/executed-by/{executedBy}]}: getComparisonsByExecutedBy(String)
+	{GET [/api/comparisons/performance-change/{overallPerformanceChange}]}: getComparisonsByPerformanceChange(PerformanceChange)
+	{GET [/api/comparisons/execution/{executionId}]}: getComparisonsByExecutionId(String)
+	{GET [/api/comparisons/completed]}: getCompletedComparisons()
+	{GET [/api/comparisons/processing]}: getProcessingComparisons()
+	{GET [/api/comparisons/failed]}: getFailedComparisons()
+	{DELETE [/api/comparisons/{id}]}: deleteComparison(Long)
+	{GET [/api/comparisons/count/date-range]}: countComparisonsByDateRange(LocalDateTime,LocalDateTime)
+	{GET [/api/comparisons/count/status/{comparisonStatus}]}: countComparisonsByStatus(ComparisonStatus)
+	{GET [/api/comparisons/count/type/{comparisonType}]}: countComparisonsByType(ComparisonType)
+2025-10-21 15:44:28.555 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.PerformanceMetricController:
+	{POST [/api/metrics]}: saveMetric(PerformanceMetric)
+	{GET [/api/metrics/execution/{executionId}/name/{metricName}/statistics]}: getMetricStatistics(String,String,LocalDateTime,LocalDateTime)
+	{GET [/api/metrics/execution/{executionId}/name/{metricName}/timeseries]}: getTimeSeriesData(String,String,LocalDateTime,LocalDateTime)
+	{GET [/api/metrics/execution/{executionId}/name/{metricName}/aggregated]}: getAggregatedData(String,String,LocalDateTime,LocalDateTime,String)
+	{GET [/api/metrics/execution/{executionId}/names]}: getMetricNames(String)
+	{GET [/api/metrics/execution/{executionId}/types]}: getMetricTypes(String)
+	{GET [/api/metrics/execution/{executionId}/name/{metricName}/latest]}: getLatestMetricValue(String,String)
+	{GET [/api/metrics/execution/{executionId}/name/{metricName}/trend]}: getMetricTrend(String,String,int)
+	{POST [/api/metrics/collect]}: collectRealTimeMetric(String,String,MetricType,Double,String)
+	{POST [/api/metrics/collect/batch]}: collectMetricsBatch(String,MetricType,Map)
+	{POST [/api/metrics/batch]}: saveMetricsBatch(List)
+	{GET [/api/metrics/{id}]}: getMetricById(Long)
+	{GET [/api/metrics/execution/{executionId}]}: getMetricsByExecutionId(String)
+	{GET [/api/metrics/execution/{executionId}/page]}: getMetricsByExecutionIdPaged(String,Pageable)
+	{GET [/api/metrics/execution/{executionId}/type/{metricType}]}: getMetricsByExecutionIdAndType(String,MetricType)
+	{GET [/api/metrics/execution/{executionId}/name/{metricName}]}: getMetricsByExecutionIdAndName(String,String)
+	{GET [/api/metrics/execution/{executionId}/name/{metricName}/timerange]}: getMetricsByTimeRange(String,String,LocalDateTime,LocalDateTime)
+	{DELETE [/api/metrics/execution/{executionId}]}: deleteMetricsByExecutionId(String)
+2025-10-21 15:44:28.591 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.PerformanceReportController:
+	{POST [/api/performance-reports]}: saveReport(PerformanceReport)
+	{POST [/api/performance-reports/generate]}: generateReport(String,String,ReportType,ReportFormat)
+	{PUT [/api/performance-reports/{id}/status]}: updateReportStatus(Long,ReportStatus)
+	{PUT [/api/performance-reports/{id}/content]}: updateReportContent(Long,String)
+	{POST [/api/performance-reports/{id}/download]}: incrementDownloadCount(Long)
+	{GET [/api/performance-reports/statistics]}: getReportStatistics()
+	{GET [/api/performance-reports/{id}]}: getReportById(Long)
+	{GET [/api/performance-reports/execution/{executionId}]}: getReportsByExecutionId(String)
+	{GET [/api/performance-reports]}: getAllReports(int,int)
+	{GET [/api/performance-reports/name/{reportName}]}: getReportsByName(String)
+	{GET [/api/performance-reports/status/{reportStatus}]}: getReportsByStatus(ReportStatus)
+	{GET [/api/performance-reports/type/{reportType}]}: getReportsByType(ReportType)
+	{GET [/api/performance-reports/date-range]}: getReportsByDateRange(LocalDateTime,LocalDateTime)
+	{GET [/api/performance-reports/search]}: searchReports(String,int,int)
+	{GET [/api/performance-reports/generated-by/{generatedBy}]}: getReportsByGeneratedBy(String)
+	{GET [/api/performance-reports/score-range]}: getReportsByScoreRange(Integer,Integer)
+	{DELETE [/api/performance-reports/{id}]}: deleteReport(Long)
+	{GET [/api/performance-reports/count/date-range]}: countReportsByDateRange(LocalDateTime,LocalDateTime)
+	{GET [/api/performance-reports/count/status/{reportStatus}]}: countReportsByStatus(ReportStatus)
+	{GET [/api/performance-reports/count/type/{reportType}]}: countReportsByType(ReportType)
+2025-10-21 15:44:28.594 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.PerformanceTrendController:
+	{GET [/api/trends/analyzed-by/{analyzedBy}]}: getTrendsByAnalyzedBy(String)
+	{POST [/api/trends]}: saveTrend(PerformanceTrend)
+	{POST [/api/trends/create]}: createTrend(String,String,AnalysisPeriodType)
+	{POST [/api/trends/{id}/start]}: startTrendAnalysis(Long,String)
+	{POST [/api/trends/{id}/complete]}: completeTrendAnalysis(Long,TrendDirection,Double,Double)
+	{POST [/api/trends/{id}/fail]}: failTrendAnalysis(Long,String)
+	{PUT [/api/trends/{id}/results]}: updateTrendResults(Long,String,String,String)
+	{GET [/api/trends/statistics]}: getTrendStatistics()
+	{GET [/api/trends/statistics/direction-distribution]}: getTrendDirectionDistribution()
+	{GET [/api/trends/statistics/strength-statistics]}: getTrendStrengthStatistics()
+	{GET [/api/trends/{id}]}: getTrendById(Long)
+	{GET [/api/trends/name/{trendName}]}: getTrendByName(String)
+	{GET [/api/trends]}: getAllTrends(int,int)
+	{GET [/api/trends/metric/{metricName}]}: getTrendsByMetric(String)
+	{GET [/api/trends/status/{trendStatus}]}: getTrendsByStatus(TrendStatus)
+	{GET [/api/trends/period-type/{analysisPeriodType}]}: getTrendsByPeriodType(AnalysisPeriodType)
+	{GET [/api/trends/direction/{trendDirection}]}: getTrendsByDirection(TrendDirection)
+	{GET [/api/trends/date-range]}: getTrendsByDateRange(LocalDateTime,LocalDateTime)
+	{GET [/api/trends/metric/{metricName}/page]}: getTrendsByMetricPage(String,int,int)
+	{GET [/api/trends/search]}: searchTrends(String,int,int)
+	{GET [/api/trends/high-correlation]}: getHighCorrelationTrends(Double)
+	{GET [/api/trends/strong]}: getStrongTrends(Double)
+	{DELETE [/api/trends/{id}]}: deleteTrend(Long)
+	{DELETE [/api/trends/metric/{metricName}]}: deleteTrendsByMetric(String)
+	{GET [/api/trends/count/date-range]}: countTrendsByDateRange(LocalDateTime,LocalDateTime)
+	{GET [/api/trends/count/status/{trendStatus}]}: countTrendsByStatus(TrendStatus)
+	{GET [/api/trends/count/period-type/{analysisPeriodType}]}: countTrendsByPeriodType(AnalysisPeriodType)
+2025-10-21 15:44:28.598 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.PermissionController:
+	{GET [/api/permissions/{id}]}: getPermission(Long)
+	{POST [/api/permissions]}: createPermission(Permission)
+	{PUT [/api/permissions/{id}]}: updatePermission(Long,Permission)
+	{DELETE [/api/permissions/{id}]}: deletePermission(Long)
+	{GET [/api/permissions]}: getAllPermissions()
+	{POST [/api/permissions/assign-to-role]}: assignPermissionsToRole(Long,List)
+2025-10-21 15:44:28.601 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.ProjectController:
+	{GET [/api/projects/statistics]}: getProjectStatistics()
+	{POST [/api/projects]}: createProject(Project)
+	{GET [/api/projects]}: getAllProjects()
+	{GET [/api/projects/{id}]}: getProjectById(Long)
+	{GET [/api/projects/name/{name}]}: getProjectByName(String)
+	{PUT [/api/projects/{id}]}: updateProject(Long,Project)
+	{DELETE [/api/projects/{id}]}: deleteProject(Long)
+	{GET [/api/projects/status/{status}]}: getProjectsByStatus(String)
+	{GET [/api/projects/owner/{owner}]}: getProjectsByOwner(String)
+	{GET [/api/projects/search]}: searchProjects(String,int,int)
+2025-10-21 15:44:28.604 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.ReportTemplateController:
+	{GET [/api/report-templates/name/{templateName}]}: getTemplatesByName(String)
+	{GET [/api/report-templates/type/{templateType}]}: getTemplatesByType(String)
+	{GET [/api/report-templates/default/{isDefault}]}: getTemplatesByIsDefault(Boolean)
+	{GET [/api/report-templates/date-range]}: getTemplatesByDateRange(LocalDateTime,LocalDateTime)
+	{GET [/api/report-templates/search]}: searchTemplates(String,int,int)
+	{GET [/api/report-templates/created-by/{createdBy}]}: getTemplatesByCreatedBy(String)
+	{GET [/api/report-templates/default/type/{templateType}]}: getDefaultByTemplateType(String)
+	{GET [/api/report-templates/type/{templateType}/page]}: getTemplatesByTypePage(String,int,int)
+	{DELETE [/api/report-templates/{id}]}: deleteTemplate(Long)
+	{DELETE [/api/report-templates/created-by/{createdBy}]}: deleteTemplatesByCreatedBy(String)
+	{GET [/api/report-templates/count/date-range]}: countTemplatesByDateRange(LocalDateTime,LocalDateTime)
+	{GET [/api/report-templates/count/type/{templateType}]}: countTemplatesByType(String)
+	{POST [/api/report-templates]}: saveTemplate(ReportTemplate)
+	{POST [/api/report-templates/{id}/default]}: setAsDefault(Long)
+	{DELETE [/api/report-templates/{id}/default]}: unsetAsDefault(Long)
+	{GET [/api/report-templates/statistics]}: getTemplateStatistics()
+	{GET [/api/report-templates/{id}]}: getTemplateById(Long)
+	{GET [/api/report-templates]}: getAllTemplates(int,int)
+2025-10-21 15:44:28.608 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.RiskManagementController:
+	{POST [/api/risk-management/assessments]}: createRiskAssessment(RiskAssessment)
+	{GET [/api/risk-management/assessments/test-plan/{testPlanId}]}: getRiskAssessmentsByTestPlanId(Long)
+	{GET [/api/risk-management/assessments/{id}]}: getRiskAssessmentById(Long)
+	{PUT [/api/risk-management/assessments/{id}]}: updateRiskAssessment(Long,RiskAssessment)
+	{DELETE [/api/risk-management/assessments/{id}]}: deleteRiskAssessment(Long)
+	{POST [/api/risk-management/responses]}: createRiskResponse(RiskResponse)
+	{GET [/api/risk-management/responses/risk-assessment/{riskAssessmentId}]}: getRiskResponsesByRiskAssessmentId(Long)
+	{GET [/api/risk-management/responses/{id}]}: getRiskResponseById(Long)
+	{PUT [/api/risk-management/responses/{id}]}: updateRiskResponse(Long,RiskResponse)
+	{DELETE [/api/risk-management/responses/{id}]}: deleteRiskResponse(Long)
+	{POST [/api/risk-management/rollback-plans]}: createRollbackPlan(RollbackPlan)
+	{GET [/api/risk-management/rollback-plans/test-plan/{testPlanId}]}: getRollbackPlanByTestPlanId(Long)
+	{GET [/api/risk-management/rollback-plans/{id}]}: getRollbackPlanById(Long)
+	{PUT [/api/risk-management/rollback-plans/{id}]}: updateRollbackPlan(Long,RollbackPlan)
+	{DELETE [/api/risk-management/rollback-plans/{id}]}: deleteRollbackPlan(Long)
+2025-10-21 15:44:28.609 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.RoleController:
+	{GET [/api/roles/{id}]}: getRole(Long)
+	{POST [/api/roles]}: createRole(Role)
+	{PUT [/api/roles/{id}]}: updateRole(Long,Role)
+	{DELETE [/api/roles/{id}]}: deleteRole(Long)
+	{GET [/api/roles]}: getAllRoles()
+2025-10-21 15:44:28.610 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.ScenarioConfigController:
+	{POST [/api/scenario-configs]}: createScenarioConfig(ScenarioConfig)
+	{GET [/api/scenario-configs/{id}]}: getScenarioConfigById(Long)
+	{GET [/api/scenario-configs/code/{configCode}]}: getScenarioConfigByCode(String)
+	{GET [/api/scenario-configs]}: getScenarioConfigs(int,int,String,String)
+	{GET [/api/scenario-configs/project/{projectId}]}: getScenarioConfigsByProject(Long,int,int)
+	{GET [/api/scenario-configs/creator/{creator}]}: getScenarioConfigsByCreator(String)
+	{GET [/api/scenario-configs/status/{status}]}: getScenarioConfigsByStatus(ConfigStatus)
+	{GET [/api/scenario-configs/templates]}: getTemplateConfigs()
+	{GET [/api/scenario-configs/search]}: searchConfigs(String,Long,String,ConfigStatus,ScenarioType,String,int,int)
+	{PUT [/api/scenario-configs/{id}]}: updateScenarioConfig(Long,ScenarioConfig)
+	{PUT [/api/scenario-configs/{id}/status]}: updateConfigStatus(Long,ConfigStatus)
+	{POST [/api/scenario-configs/{id}/copy]}: copyConfig(Long,String,String)
+	{POST [/api/scenario-configs/{id}/template]}: createTemplate(Long,String)
+	{POST [/api/scenario-configs/template/{templateId}/create]}: createFromTemplate(Long,String,String)
+	{POST [/api/scenario-configs/{id}/validate]}: validateConfig(Long)
+	{DELETE [/api/scenario-configs/{id}]}: deleteScenarioConfig(Long)
+	{DELETE [/api/scenario-configs/batch]}: deleteScenarioConfigs(List)
+	{GET [/api/scenario-configs/statistics]}: getConfigStatistics(Long)
+	{GET [/api/scenario-configs/similar]}: findSimilarConfigs(Integer,Integer,String)
+	{DELETE [/api/scenario-configs/cleanup]}: cleanupExpiredConfigs(int)
+	{GET [/api/scenario-configs/scenario/{scenarioId}]}: getScenarioConfigsByScenarioId(Long)
+2025-10-21 15:44:28.618 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.ScenarioStepController:
+	{POST [/api/scenario-steps]}: createScenarioStep(ScenarioStep)
+	{GET [/api/scenario-steps/{id}]}: getScenarioStepById(Long)
+	{GET [/api/scenario-steps/scenario-config/{scenarioConfigId}]}: getStepsByScenarioConfigId(Long,boolean,int,int)
+	{GET [/api/scenario-steps/search]}: searchSteps(Long,StepType,StepStatus,String)
+	{PUT [/api/scenario-steps/{id}]}: updateScenarioStep(Long,ScenarioStep)
+	{PUT [/api/scenario-steps/{id}/status]}: updateStepStatus(Long,StepStatus)
+	{PUT [/api/scenario-steps/{stepId}/reorder]}: reorderSteps(Long,Long,Integer)
+	{PUT [/api/scenario-steps/{stepId}/move-up]}: moveStepUp(Long)
+	{PUT [/api/scenario-steps/{stepId}/move-down]}: moveStepDown(Long)
+	{POST [/api/scenario-steps/{stepId}/copy]}: copyStep(Long,String)
+	{DELETE [/api/scenario-steps/{id}]}: deleteScenarioStep(Long)
+	{DELETE [/api/scenario-steps/scenario-config/{scenarioConfigId}]}: deleteStepsByScenarioConfigId(Long)
+	{GET [/api/scenario-steps/statistics/type]}: getStepTypeStatistics(Long)
+	{GET [/api/scenario-steps/count/scenario-config/{scenarioConfigId}]}: countStepsByScenarioConfigId(Long,boolean)
+2025-10-21 15:44:28.619 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.ScenarioVariableController:
+	{POST [/api/scenario-variables]}: createScenarioVariable(ScenarioVariable)
+	{GET [/api/scenario-variables/{id}]}: getScenarioVariableById(Long)
+	{GET [/api/scenario-variables/scenario-config/{scenarioConfigId}]}: getVariablesByScenarioConfigId(Long,boolean,boolean,int,int)
+	{GET [/api/scenario-variables/scenario-config/{scenarioConfigId}/name/{name}]}: getVariableByName(Long,String)
+	{GET [/api/scenario-variables/type/{type}]}: getVariablesByType(VariableType)
+	{GET [/api/scenario-variables/scope/{scope}]}: getVariablesByScope(VariableScope)
+	{GET [/api/scenario-variables/search]}: searchVariables(Long,VariableType,DataType,VariableScope,Boolean)
+	{PUT [/api/scenario-variables/{id}]}: updateScenarioVariable(Long,ScenarioVariable)
+	{PUT [/api/scenario-variables/scenario-config/{scenarioConfigId}/name/{name}/current-value]}: updateVariableCurrentValue(Long,String,String)
+	{PUT [/api/scenario-variables/scenario-config/{scenarioConfigId}/clear-current-values]}: clearAllCurrentValues(Long)
+	{POST [/api/scenario-variables/{id}/generate-value]}: generateRandomValue(Long)
+	{POST [/api/scenario-variables/{id}/validate-value]}: validateVariableValue(Long,String)
+	{POST [/api/scenario-variables/{variableId}/copy]}: copyVariable(Long,String)
+	{DELETE [/api/scenario-variables/{id}]}: deleteScenarioVariable(Long)
+	{DELETE [/api/scenario-variables/scenario-config/{scenarioConfigId}]}: deleteVariablesByScenarioConfigId(Long)
+	{GET [/api/scenario-variables/statistics/type]}: getVariableTypeStatistics(Long)
+	{GET [/api/scenario-variables/count/scenario-config/{scenarioConfigId}]}: countVariablesByScenarioConfigId(Long,boolean)
+2025-10-21 15:44:28.622 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.ScriptTemplateController:
+	{GET [/api/script-templates/type/{type}]}: getTemplatesByType(ScriptType)
+	{GET [/api/script-templates/search]}: searchTemplates(ScriptType,TemplateStatus,String,String,Boolean,Boolean,int,int)
+	{DELETE [/api/script-templates/{id}]}: deleteTemplate(Long)
+	{POST [/api/script-templates]}: createTemplate(ScriptTemplate)
+	{PUT [/api/script-templates/{id}]}: updateTemplate(Long,ScriptTemplate)
+	{POST [/api/script-templates/{id}/activate]}: activateTemplate(Long)
+	{POST [/api/script-templates/{id}/deactivate]}: deactivateTemplate(Long)
+	{POST [/api/script-templates/{id}/deprecate]}: deprecateTemplate(Long,String)
+	{POST [/api/script-templates/{id}/copy]}: copyTemplate(Long,String)
+	{PUT [/api/script-templates/{id}/content]}: updateTemplateContent(Long,Map)
+	{POST [/api/script-templates/{id}/usage]}: recordUsage(Long)
+	{PUT [/api/script-templates/{id}/sort-order]}: updateSortOrder(Long,Integer)
+	{GET [/api/script-templates/generate-code]}: generateTemplateCode(ScriptType)
+	{DELETE [/api/script-templates/batch]}: batchDeleteTemplates(List)
+	{GET [/api/script-templates/code/{templateCode}]}: getTemplateByCode(String)
+	{GET [/api/script-templates/status/{status}]}: getTemplatesByStatus(TemplateStatus)
+	{GET [/api/script-templates/public]}: getPublicTemplates(TemplateStatus)
+	{GET [/api/script-templates/system]}: getSystemTemplates()
+	{GET [/api/script-templates/most-used]}: getMostUsedTemplates(int,int)
+	{GET [/api/script-templates/search/keyword]}: searchByKeyword(String,boolean,int,int)
+	{POST [/api/script-templates/batch/update-status]}: batchUpdateStatus(List,TemplateStatus)
+	{GET [/api/script-templates/statistics]}: getTemplateStatistics()
+	{GET [/api/script-templates/{id}]}: getTemplateById(Long)
+	{GET [/api/script-templates]}: getAllTemplates(int,int)
+2025-10-21 15:44:28.625 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.TestCaseController:
+	{POST [/api/testcases]}: createTestCase(TestCase)
+	{GET [/api/testcases]}: getAllTestCases()
+	{GET [/api/testcases/{id}]}: getTestCaseById(Long)
+	{GET [/api/testcases/testplan/{testPlanId}]}: getTestCasesByTestPlanId(Long)
+	{GET [/api/testcases/category/{category}]}: getTestCasesByCategory(String)
+	{GET [/api/testcases/tag/{tag}]}: getTestCasesByTag(String)
+	{PUT [/api/testcases/{id}]}: updateTestCase(Long,TestCase)
+	{DELETE [/api/testcases/{id}]}: deleteTestCase(Long)
+	{PUT [/api/testcases/{id}/toggle]}: toggleTestCaseStatus(Long)
+	{POST [/api/testcases/{id}/execute]}: executeTestCase(Long)
+	{POST [/api/testcases/execute/batch]}: executeTestCases(List)
+	{GET [/api/testcases/{id}/results]}: getTestCaseResults(Long)
+	{GET [/api/testcases/{id}/statistics]}: getTestCaseStatistics(Long)
+	{POST [/api/testcases/import]}: importTestCases(String,String)
+	{POST [/api/testcases/export]}: exportTestCases(List,String)
+	{POST [/api/testcases/{id}/copy]}: copyTestCase(Long,String)
+	{PUT [/api/testcases/{id}/move]}: moveTestCase(Long,Long)
+2025-10-21 15:44:28.626 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.TestCaseInstanceController:
+	{GET [/api/testcaseinstances/testplan/{testPlanId}]}: getTestCaseInstancesByTestPlanId(Long)
+	{GET [/api/testcaseinstances/status/{status}]}: getTestCaseInstancesByStatus(String)
+	{POST [/api/testcaseinstances]}: createTestCaseInstance(TestCaseInstance)
+	{GET [/api/testcaseinstances]}: getAllTestCaseInstances()
+	{GET [/api/testcaseinstances/{id}]}: getTestCaseInstanceById(Long)
+	{PUT [/api/testcaseinstances/{id}]}: updateTestCaseInstance(Long,TestCaseInstance)
+	{DELETE [/api/testcaseinstances/{id}]}: deleteTestCaseInstance(Long)
+	{GET [/api/testcaseinstances/testcase/{testCaseId}]}: getTestCaseInstancesByTestCaseId(Long)
+	{GET [/api/testcaseinstances/result/{result}]}: getTestCaseInstancesByResult(String)
+	{GET [/api/testcaseinstances/search]}: searchTestCaseInstances(String)
+	{POST [/api/testcaseinstances/{id}/start]}: startTest(Long)
+	{POST [/api/testcaseinstances/{id}/complete]}: completeTest(Long,String,String)
+	{POST [/api/testcaseinstances/{id}/fail]}: failTest(Long,String,String)
+	{POST [/api/testcaseinstances/{id}/skip]}: skipTest(Long,String)
+	{POST [/api/testcaseinstances/{id}/retry]}: retryTest(Long)
+2025-10-21 15:44:28.627 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.TestController:
+	{POST [/api/tests/plans]}: createTestPlan(TestPlanDTO)
+	{GET [/api/tests/plans]}: getAllTestPlans()
+	{GET [/api/tests/plans/{id}]}: getTestPlanById(Long)
+	{PUT [/api/tests/plans/{id}]}: updateTestPlan(Long,TestPlanDTO)
+	{DELETE [/api/tests/plans/{id}]}: deleteTestPlan(Long)
+	{POST [/api/tests/plans/{id}/stop]}: stopTest(Long)
+	{GET [/api/tests/plans/{id}/results]}: getTestResults(Long)
+	{GET [/api/tests/plans/{id}/summary]}: getTestSummary(Long)
+	{GET [/api/tests/system/status]}: getSystemStatus()
+	{GET [/api/tests/plans/scenario/{scenarioId}]}: getTestPlansByScenarioId(Long)
+	{GET [/api/tests/plans/scenario-config/{scenarioConfigId}]}: getTestPlansByScenarioConfigId(Long)
+	{POST [/api/tests/plans/{id}/start]}: startTest(Long)
+2025-10-21 15:44:28.632 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.TestExecutionResultController:
+	{POST [/api/execution-results]}: saveResult(TestExecutionResult)
+	{POST [/api/execution-results/batch]}: saveResults(List)
+	{PUT [/api/execution-results/{executionId}/status]}: updateExecutionStatus(String,ExecutionStatus,String)
+	{POST [/api/execution-results/{executionId}/complete]}: completeExecution(String)
+	{POST [/api/execution-results/{executionId}/fail]}: failExecution(String,String)
+	{POST [/api/execution-results/{executionId}/cancel]}: cancelExecution(String)
+	{GET [/api/execution-results/statistics/summary]}: getPerformanceSummary(LocalDateTime,LocalDateTime)
+	{GET [/api/execution-results/statistics/response-time-distribution]}: getResponseTimeDistribution()
+	{GET [/api/execution-results/{id}]}: getResultById(Long)
+	{GET [/api/execution-results/execution/{executionId}]}: getResultByExecutionId(String)
+	{GET [/api/execution-results]}: getAllResults(int,int)
+	{GET [/api/execution-results/scenario/{testScenario}]}: getResultsByScenario(String)
+	{GET [/api/execution-results/scenario/{testScenario}/page]}: getResultsByScenarioPage(String,int,int)
+	{GET [/api/execution-results/status/{status}]}: getResultsByStatus(ExecutionStatus)
+	{GET [/api/execution-results/time-range]}: getResultsByTimeRange(LocalDateTime,LocalDateTime)
+	{GET [/api/execution-results/running]}: getRunningExecutions()
+	{GET [/api/execution-results/completed]}: getCompletedExecutions()
+	{GET [/api/execution-results/failed]}: getFailedExecutions()
+	{DELETE [/api/execution-results/{id}]}: deleteResult(Long)
+2025-10-21 15:44:28.635 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.TestReportController:
+	{POST [/api/test-reports]}: saveReport(TestReport)
+	{POST [/api/test-reports/generate]}: generateReport(String,String,ReportType,ReportFormat)
+	{PUT [/api/test-reports/{id}/status]}: updateReportStatus(Long,ReportStatus)
+	{POST [/api/test-reports/{id}/download]}: incrementDownloadCount(Long)
+	{GET [/api/test-reports/statistics]}: getReportStatistics()
+	{GET [/api/test-reports/{id}]}: getReportById(Long)
+	{GET [/api/test-reports]}: getAllReports(int,int)
+	{GET [/api/test-reports/name/{reportName}]}: getReportsByName(String)
+	{GET [/api/test-reports/status/{reportStatus}]}: getReportsByStatus(ReportStatus)
+	{GET [/api/test-reports/type/{reportType}]}: getReportsByType(ReportType)
+	{GET [/api/test-reports/date-range]}: getReportsByDateRange(LocalDateTime,LocalDateTime)
+	{GET [/api/test-reports/search]}: searchReports(String,int,int)
+	{GET [/api/test-reports/generated-by/{generatedBy}]}: getReportsByGeneratedBy(String)
+	{GET [/api/test-reports/score-range]}: getReportsByScoreRange(Integer,Integer)
+	{DELETE [/api/test-reports/{id}]}: deleteReport(Long)
+	{GET [/api/test-reports/count/date-range]}: countReportsByDateRange(LocalDateTime,LocalDateTime)
+	{GET [/api/test-reports/count/status/{reportStatus}]}: countReportsByStatus(ReportStatus)
+	{GET [/api/test-reports/count/type/{reportType}]}: countReportsByType(ReportType)
+	{GET [/api/test-reports/execution/{executionId}]}: getReportByExecutionId(String)
+2025-10-21 15:44:28.639 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.TestScenarioController:
+	{POST [/api/test-scenarios]}: createTestScenario(TestScenario)
+	{GET [/api/test-scenarios/{id}]}: getTestScenarioById(Long)
+	{GET [/api/test-scenarios]}: getAllTestScenarios()
+	{GET [/api/test-scenarios/page]}: getTestScenarios(int,int,String,String)
+	{PUT [/api/test-scenarios/{id}]}: updateTestScenario(Long,TestScenario)
+	{DELETE [/api/test-scenarios/{id}]}: deleteTestScenario(Long)
+	{GET [/api/test-scenarios/search/name]}: getTestScenariosByName(String)
+	{GET [/api/test-scenarios/project/{projectId}/page]}: getTestScenariosByProjectId(Long,int,int)
+	{GET [/api/test-scenarios/project/{projectId}]}: getTestScenariosByProjectId(Long)
+	{GET [/api/test-scenarios/category/{category}]}: getTestScenariosByCategory(String)
+	{GET [/api/test-scenarios/risk-level/{riskLevel}]}: getTestScenariosByRiskLevel(String)
+	{GET [/api/test-scenarios/priority/{priority}]}: getTestScenariosByPriority(Integer)
+	{GET [/api/test-scenarios/enabled]}: getEnabledTestScenarios()
+	{GET [/api/test-scenarios/search]}: searchTestScenarios(Long,String,String,Boolean,int,int)
+	{POST [/api/test-scenarios/{id}/copy]}: copyTestScenario(Long,String,String)
+	{GET [/api/test-scenarios/statistics]}: getTestScenarioStatistics()
+2025-10-21 15:44:28.641 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.TestScriptController:
+	{GET [/api/scripts/search/keyword]}: searchByKeyword(String,int,int)
+	{POST [/api/scripts/batch/update-status]}: batchUpdateStatus(List,ScriptStatus)
+	{POST [/api/scripts/upload]}: uploadScript(MultipartFile,String,String,Long,String)
+	{PUT [/api/scripts/{id}]}: updateScript(Long,TestScript)
+	{DELETE [/api/scripts/{id}]}: deleteScript(Long)
+	{POST [/api/scripts/{id}/validate]}: validateScript(Long)
+	{POST [/api/scripts/{id}/publish]}: publishScript(Long)
+	{POST [/api/scripts/{id}/deprecate]}: deprecateScript(Long,String)
+	{POST [/api/scripts/{id}/copy]}: copyScript(Long,String)
+	{GET [/api/scripts/{id}/content]}: getScriptContent(Long)
+	{PUT [/api/scripts/{id}/content]}: updateScriptContent(Long,Map)
+	{POST [/api/scripts/{id}/versions]}: createVersion(Long,String,String)
+	{GET [/api/scripts/{id}/versions]}: getVersionHistory(Long)
+	{GET [/api/scripts/generate-code]}: generateScriptCode(Long,ScriptType)
+	{GET [/api/scripts/statistics]}: getScriptStatistics()
+	{DELETE [/api/scripts/batch]}: batchDeleteScripts(List)
+	{POST [/api/scripts]}: createScript(TestScript)
+	{POST [/api/scripts/from-template/{templateId}]}: createScriptFromTemplate(Long,TestScript)
+	{GET [/api/scripts/{id}]}: getScriptById(Long)
+	{GET [/api/scripts/code/{scriptCode}]}: getScriptByCode(String)
+	{GET [/api/scripts]}: getAllScripts(int,int)
+	{GET [/api/scripts/project/{projectId}]}: getScriptsByProject(Long)
+	{GET [/api/scripts/status/{status}]}: getScriptsByStatus(ScriptStatus)
+	{GET [/api/scripts/type/{type}]}: getScriptsByType(ScriptType)
+	{GET [/api/scripts/search]}: searchScripts(Long,ScriptStatus,ScriptType,String,String,String,LoadTestEngine,Boolean,int,int)
+	{GET [/api/scripts/templates]}: getTemplateScripts()
+	{GET [/api/scripts/most-used]}: getMostUsedScripts(int,int)
+2025-10-21 15:44:28.644 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.TestSuiteController:
+	{POST [/api/testsuites]}: createTestSuite(TestSuite)
+	{GET [/api/testsuites]}: getAllTestSuites()
+	{GET [/api/testsuites/{id}]}: getTestSuiteById(Long)
+	{PUT [/api/testsuites/{id}]}: updateTestSuite(Long,TestSuite)
+	{DELETE [/api/testsuites/{id}]}: deleteTestSuite(Long)
+	{GET [/api/testsuites/project/{projectId}]}: getTestSuitesByProjectId(Long)
+	{GET [/api/testsuites/owner/{owner}]}: getTestSuitesByOwner(String)
+	{GET [/api/testsuites/search]}: searchTestSuites(String)
+	{PUT [/api/testsuites/{id}/toggle]}: toggleTestSuiteStatus(Long,boolean)
+	{GET [/api/testsuites/service/{service}]}: getTestSuitesByService(String)
+2025-10-21 15:44:28.647 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.UserController:
+	{POST [/api/users]}: createUser(User)
+	{PUT [/api/users/{id}/department]}: updateDepartment(Long,Map)
+	{PUT [/api/users/{id}]}: updateUser(Long,User)
+	{DELETE [/api/users/{id}]}: deleteUser(Long)
+	{GET [/api/users/{id}/roles]}: getUserRoles(Long)
+	{POST [/api/users/{id}/roles]}: assignRolesToUser(Long,List)
+	{POST [/api/users/{id}/lock]}: lockUser(Long)
+	{POST [/api/users/{id}/unlock]}: unlockUser(Long)
+	{GET [/api/users/{id}]}: getUserById(Long)
+	{GET [/api/users]}: getAllUsers(int,int,String,String)
+	{GET [/api/users/status/{isActive}]}: getUsersByStatus(Boolean,int,int)
+2025-10-21 15:44:28.650 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.n.NodeController:
+	{POST [/api/node/unregister]}: unregisterNode(NodeIdRequest)
+	{POST [/api/node/register]}: registerNode(NodeRegistrationRequest)
+	{GET [/api/node/status/{nodeId}]}: getNodeStatus(String)
+	{GET [/api/node/status]}: getAllNodeStatuses()
+	{POST [/api/node/availability]}: setNodeAvailability(NodeAvailabilityRequest)
+	{POST [/api/node/heartbeat]}: updateHeartbeat(NodeIdRequest)
+	{POST [/api/node/metrics/resource]}: receiveResourceMetrics(NodeResourceMetricsRequest)
+	{POST [/api/node/metrics/jmeter]}: receiveJMeterMetrics(NodeJMeterMetricsRequest)
+	{GET [/api/node/available]}: getAvailableNodes()
+2025-10-21 15:44:28.651 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	c.p.c.n.NodeExecutionController:
+	{GET [/api/node/execution/status]}: getExecutionStatus(String)
+	{POST [/api/node/execution/upload-script]}: uploadScript(MultipartFile)
+	{GET [/api/node/execution/node-status]}: getNodeStatus()
+	{POST [/api/node/execution/start]}: startExecution(String,String,Map)
+	{POST [/api/node/execution/stop]}: stopExecution(String)
+2025-10-21 15:44:28.652 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	s.d.s.w.Swagger2ControllerWebMvc:
+	{GET [/v2/api-docs], produces [application/json || application/hal+json]}: getDocumentation(String,HttpServletRequest)
+2025-10-21 15:44:28.654 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	s.d.s.w.ApiResourceController:
+	{GET [/swagger-resources/configuration/security], produces [application/json]}: securityConfiguration()
+	{GET [/swagger-resources], produces [application/json]}: swaggerResources()
+	{GET [/swagger-resources/configuration/ui], produces [application/json]}: uiConfiguration()
+2025-10-21 15:44:28.656 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	s.d.o.w.OpenApiControllerWebMvc:
+	{GET [/v3/api-docs], produces [application/json || application/hal+json]}: getDocumentation(String,HttpServletRequest)
+2025-10-21 15:44:28.659 TRACE 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 
+	o.s.b.a.w.s.e.BasicErrorController:
+	{ [/error]}: error(HttpServletRequest)
+	{ [/error], produces [text/html]}: errorHtml(HttpServletRequest,HttpServletResponse)
+2025-10-21 15:44:28.665 DEBUG 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerMapping : 506 mappings in 'requestMappingHandlerMapping'
+2025-10-21 15:44:28.811  INFO 67135 --- [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 13 endpoint(s) beneath base path '/actuator'
+2025-10-21 15:44:28.894  WARN 67135 --- [           main] com.performance.config.OssConfig         : OSS credentials not configured properly, returning null client. Please set oss.accessKeyId and oss.accessKeySecret in application.yml
+2025-10-21 15:44:28.933  WARN 67135 --- [           main] .s.s.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: c77e2603-a9aa-492d-8a9e-cc3e18b41834
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2025-10-21 15:44:29.043  INFO 67135 --- [           main] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@37b48520, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@59ea8f1b, org.springframework.web.filter.CorsFilter@4aebeda8, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@6873c7e6, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@7e634ead, org.springframework.security.web.session.SessionManagementFilter@3116e9f2, org.springframework.security.web.access.ExceptionTranslationFilter@b8c4bcb, org.springframework.security.web.access.intercept.FilterSecurityInterceptor@aab2419]
+2025-10-21 15:44:29.130 DEBUG 67135 --- [           main] s.w.s.m.m.a.RequestMappingHandlerAdapter : ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2025-10-21 15:44:29.199 DEBUG 67135 --- [           main] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/, /swagger-ui/] in 'viewControllerHandlerMapping'
+2025-10-21 15:44:29.225 DEBUG 67135 --- [           main] o.s.w.s.handler.SimpleUrlHandlerMapping  : Patterns [/webjars/**, /**, /swagger-ui/**, /swagger-ui.html] in 'resourceHandlerMapping'
+2025-10-21 15:44:29.239 DEBUG 67135 --- [           main] .m.m.a.ExceptionHandlerExceptionResolver : ControllerAdvice beans: 0 @ExceptionHandler, 1 ResponseBodyAdvice
+2025-10-21 15:44:29.509  INFO 67135 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2025-10-21 15:44:29.531  INFO 67135 --- [           main] c.p.PerformanceTestPlatformApplication   : Started PerformanceTestPlatformApplication in 14.586 seconds (JVM running for 15.059)
+2025-10-21 15:44:29.618  INFO 67135 --- [           main] com.performance.config.DataInitializer   : Initializing default data...
+Hibernate: 
+    select
+        role0_.id as id1_18_,
+        role0_.created_at as created_2_18_,
+        role0_.description as descript3_18_,
+        role0_.name as name4_18_,
+        role0_.updated_at as updated_5_18_ 
+    from
+        roles role0_ 
+    where
+        role0_.name=?
+Hibernate: 
+    select
+        permission0_.role_id as role_id1_17_0_,
+        permission0_.permission_id as permissi2_17_0_,
+        permission1_.id as id1_12_1_,
+        permission1_.created_at as created_2_12_1_,
+        permission1_.description as descript3_12_1_,
+        permission1_.name as name4_12_1_,
+        permission1_.updated_at as updated_5_12_1_ 
+    from
+        role_permissions permission0_ 
+    inner join
+        permissions permission1_ 
+            on permission0_.permission_id=permission1_.id 
+    where
+        permission0_.role_id=?
+2025-10-21 15:44:29.711  INFO 67135 --- [           main] com.performance.config.DataInitializer   : ADMIN role already exists
+Hibernate: 
+    select
+        role0_.id as id1_18_,
+        role0_.created_at as created_2_18_,
+        role0_.description as descript3_18_,
+        role0_.name as name4_18_,
+        role0_.updated_at as updated_5_18_ 
+    from
+        roles role0_ 
+    where
+        role0_.name=?
+Hibernate: 
+    select
+        permission0_.role_id as role_id1_17_0_,
+        permission0_.permission_id as permissi2_17_0_,
+        permission1_.id as id1_12_1_,
+        permission1_.created_at as created_2_12_1_,
+        permission1_.description as descript3_12_1_,
+        permission1_.name as name4_12_1_,
+        permission1_.updated_at as updated_5_12_1_ 
+    from
+        role_permissions permission0_ 
+    inner join
+        permissions permission1_ 
+            on permission0_.permission_id=permission1_.id 
+    where
+        permission0_.role_id=?
+2025-10-21 15:44:29.719  INFO 67135 --- [           main] com.performance.config.DataInitializer   : USER role already exists
+Hibernate: 
+    select
+        user0_.id as id1_38_,
+        user0_.created_at as created_2_38_,
+        user0_.department as departme3_38_,
+        user0_.email as email4_38_,
+        user0_.employee_id as employee5_38_,
+        user0_.last_login_at as last_log6_38_,
+        user0_.updated_at as updated_7_38_,
+        user0_.username as username8_38_ 
+    from
+        users user0_ 
+    where
+        user0_.username=?
+Hibernate: 
+    select
+        roles0_.user_id as user_id1_37_0_,
+        roles0_.role_id as role_id2_37_0_,
+        role1_.id as id1_18_1_,
+        role1_.created_at as created_2_18_1_,
+        role1_.description as descript3_18_1_,
+        role1_.name as name4_18_1_,
+        role1_.updated_at as updated_5_18_1_ 
+    from
+        user_roles roles0_ 
+    inner join
+        roles role1_ 
+            on roles0_.role_id=role1_.id 
+    where
+        roles0_.user_id=?
+Hibernate: 
+    select
+        permission0_.role_id as role_id1_17_0_,
+        permission0_.permission_id as permissi2_17_0_,
+        permission1_.id as id1_12_1_,
+        permission1_.created_at as created_2_12_1_,
+        permission1_.description as descript3_12_1_,
+        permission1_.name as name4_12_1_,
+        permission1_.updated_at as updated_5_12_1_ 
+    from
+        role_permissions permission0_ 
+    inner join
+        permissions permission1_ 
+            on permission0_.permission_id=permission1_.id 
+    where
+        permission0_.role_id=?
+2025-10-21 15:44:29.738  INFO 67135 --- [           main] com.performance.config.DataInitializer   : Admin user liaoliao already exists
+2025-10-21 15:44:29.739  INFO 67135 --- [           main] com.performance.config.DataInitializer   : Default data initialization completed.
+🚀 性能测试平台启动成功！
+📊 访问地址: http://localhost:8080
+📚 API文档: http://localhost:8080/swagger-ui/
+📈 监控面板: http://localhost:8080/actuator
+2025-10-21 15:46:50.487  INFO 67135 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2025-10-21 15:46:50.487  INFO 67135 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2025-10-21 15:46:50.487 DEBUG 67135 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Detected StandardServletMultipartResolver
+2025-10-21 15:46:50.487 DEBUG 67135 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Detected AcceptHeaderLocaleResolver
+2025-10-21 15:46:50.488 DEBUG 67135 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Detected FixedThemeResolver
+2025-10-21 15:46:50.489 DEBUG 67135 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Detected org.springframework.web.servlet.view.DefaultRequestToViewNameTranslator@627b0e71
+2025-10-21 15:46:50.489 DEBUG 67135 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Detected org.springframework.web.servlet.support.SessionFlashMapManager@24af33a1
+2025-10-21 15:46:50.489 DEBUG 67135 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : enableLoggingRequestDetails='false': request parameters and headers will be masked to prevent unsafe logging of potentially sensitive data
+2025-10-21 15:46:50.490  INFO 67135 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
+2025-10-21 15:46:50.514 DEBUG 67135 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : POST "/api/scenario-configs", parameters={}
+2025-10-21 15:46:50.520 TRACE 67135 --- [nio-8080-exec-1] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.performance.controller.ScenarioConfigController#createScenarioConfig(ScenarioConfig)
+2025-10-21 15:46:50.607 DEBUG 67135 --- [nio-8080-exec-1] o.s.web.method.HandlerMethod             : Could not resolve parameter [0] in public org.springframework.http.ResponseEntity<?> com.performance.controller.ScenarioConfigController.createScenarioConfig(com.performance.model.ScenarioConfig): JSON parse error: Cannot deserialize value of type `com.performance.model.ScenarioConfig$ConfigStatus` from String "ACTIVE": not one of the values accepted for Enum class: [DRAFT, ARCHIVED, VALIDATING, INVALID, VALID, PUBLISHED, DEPRECATED]; nested exception is com.fasterxml.jackson.databind.exc.InvalidFormatException: Cannot deserialize value of type `com.performance.model.ScenarioConfig$ConfigStatus` from String "ACTIVE": not one of the values accepted for Enum class: [DRAFT, ARCHIVED, VALIDATING, INVALID, VALID, PUBLISHED, DEPRECATED]
+ at [Source: (org.springframework.util.StreamUtils$NonClosingInputStream); line: 1, column: 66] (through reference chain: com.performance.model.ScenarioConfig["status"])
+2025-10-21 15:46:50.610  WARN 67135 --- [nio-8080-exec-1] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Cannot deserialize value of type `com.performance.model.ScenarioConfig$ConfigStatus` from String "ACTIVE": not one of the values accepted for Enum class: [DRAFT, ARCHIVED, VALIDATING, INVALID, VALID, PUBLISHED, DEPRECATED]; nested exception is com.fasterxml.jackson.databind.exc.InvalidFormatException: Cannot deserialize value of type `com.performance.model.ScenarioConfig$ConfigStatus` from String "ACTIVE": not one of the values accepted for Enum class: [DRAFT, ARCHIVED, VALIDATING, INVALID, VALID, PUBLISHED, DEPRECATED]<EOL> at [Source: (org.springframework.util.StreamUtils$NonClosingInputStream); line: 1, column: 66] (through reference chain: com.performance.model.ScenarioConfig["status"])]
+2025-10-21 15:46:50.610 DEBUG 67135 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed 400 BAD_REQUEST
+2025-10-21 15:46:50.614 DEBUG 67135 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : "ERROR" dispatch for POST "/error", parameters={}
+2025-10-21 15:46:50.616 TRACE 67135 --- [nio-8080-exec-1] s.w.s.m.m.a.RequestMappingHandlerMapping : 2 matching mappings: [{ [/error]}, { [/error], produces [text/html]}]
+2025-10-21 15:46:50.617 TRACE 67135 --- [nio-8080-exec-1] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to org.springframework.boot.autoconfigure.web.servlet.error.BasicErrorController#error(HttpServletRequest)
+2025-10-21 15:46:50.629 DEBUG 67135 --- [nio-8080-exec-1] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/json, application/*+json]
+2025-10-21 15:46:50.630 DEBUG 67135 --- [nio-8080-exec-1] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [{timestamp=Tue Oct 21 15:46:50 CST 2025, status=400, error=Bad Request, path=/api/scenario-configs}]
+2025-10-21 15:46:50.645 DEBUG 67135 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Exiting from "ERROR" dispatch, status 400
+2025-10-21 15:47:55.169 DEBUG 67135 --- [nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : POST "/api/scenario-configs", parameters={}
+2025-10-21 15:47:55.170 TRACE 67135 --- [nio-8080-exec-2] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.performance.controller.ScenarioConfigController#createScenarioConfig(ScenarioConfig)
+2025-10-21 15:47:55.173 DEBUG 67135 --- [nio-8080-exec-2] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.performance.model.ScenarioConfig@15603013]
+2025-10-21 15:47:55.203  INFO 67135 --- [nio-8080-exec-2] c.p.controller.ScenarioConfigController  : Creating scenario config: 测试配置
+2025-10-21 15:47:55.213  INFO 67135 --- [nio-8080-exec-2] c.p.service.ScenarioConfigService        : Creating scenario config: 测试配置
+Hibernate: 
+    select
+        scenarioco0_.id as col_0_0_ 
+    from
+        scenario_configs scenarioco0_ 
+    where
+        scenarioco0_.config_code=? limit ?
+Hibernate: 
+    insert 
+    into
+        scenario_configs
+        (id, advanced_settings, alert_rules, base_url, category, concurrent_users, config_code, created_at, creator, custom_params, data_cleanup, data_isolation, description, duration_minutes, enable_monitoring, environment_variables, execution_count, is_template, last_execution_result, last_execution_time, load_generator_count, load_generator_type, maintainer, max_error_rate, max_response_time, monitoring_config, name, network_config, parent_config_id, priority, project_id, ramp_down_minutes, ramp_up_minutes, resource_requirements, scenario_id, status, steady_state_minutes, tags, target_environment, target_success_rate, target_throughput, test_data_config, type, updated_at, validation_message, validation_status) 
+    values
+        (default, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+2025-10-21 15:47:55.251  INFO 67135 --- [nio-8080-exec-2] c.p.service.ScenarioConfigService        : Successfully created scenario config with ID: 2
+2025-10-21 15:47:55.275 DEBUG 67135 --- [nio-8080-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/json, application/*+json]
+2025-10-21 15:47:55.276 DEBUG 67135 --- [nio-8080-exec-2] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [com.performance.model.ScenarioConfig@15603013]
+2025-10-21 15:47:55.277 DEBUG 67135 --- [nio-8080-exec-2] o.s.web.servlet.DispatcherServlet        : Completed 201 CREATED
+2025-10-21 15:48:05.288 DEBUG 67135 --- [nio-8080-exec-4] o.s.web.servlet.DispatcherServlet        : POST "/api/scenario-steps", parameters={}
+2025-10-21 15:48:05.289 TRACE 67135 --- [nio-8080-exec-4] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.performance.controller.ScenarioStepController#createScenarioStep(ScenarioStep)
+2025-10-21 15:48:05.295 DEBUG 67135 --- [nio-8080-exec-4] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.performance.model.ScenarioStep@23326ec7]
+2025-10-21 15:48:05.301  INFO 67135 --- [nio-8080-exec-4] c.p.controller.ScenarioStepController    : Creating scenario step: 百度首页访问
+2025-10-21 15:48:05.309  INFO 67135 --- [nio-8080-exec-4] c.p.service.ScenarioStepService          : Creating scenario step: 百度首页访问
+Hibernate: 
+    select
+        scenarioco0_.id as id1_20_0_,
+        scenarioco0_.advanced_settings as advanced2_20_0_,
+        scenarioco0_.alert_rules as alert_ru3_20_0_,
+        scenarioco0_.base_url as base_url4_20_0_,
+        scenarioco0_.category as category5_20_0_,
+        scenarioco0_.concurrent_users as concurre6_20_0_,
+        scenarioco0_.config_code as config_c7_20_0_,
+        scenarioco0_.created_at as created_8_20_0_,
+        scenarioco0_.creator as creator9_20_0_,
+        scenarioco0_.custom_params as custom_10_20_0_,
+        scenarioco0_.data_cleanup as data_cl11_20_0_,
+        scenarioco0_.data_isolation as data_is12_20_0_,
+        scenarioco0_.description as descrip13_20_0_,
+        scenarioco0_.duration_minutes as duratio14_20_0_,
+        scenarioco0_.enable_monitoring as enable_15_20_0_,
+        scenarioco0_.environment_variables as environ16_20_0_,
+        scenarioco0_.execution_count as executi17_20_0_,
+        scenarioco0_.is_template as is_temp18_20_0_,
+        scenarioco0_.last_execution_result as last_ex19_20_0_,
+        scenarioco0_.last_execution_time as last_ex20_20_0_,
+        scenarioco0_.load_generator_count as load_ge21_20_0_,
+        scenarioco0_.load_generator_type as load_ge22_20_0_,
+        scenarioco0_.maintainer as maintai23_20_0_,
+        scenarioco0_.max_error_rate as max_err24_20_0_,
+        scenarioco0_.max_response_time as max_res25_20_0_,
+        scenarioco0_.monitoring_config as monitor26_20_0_,
+        scenarioco0_.name as name27_20_0_,
+        scenarioco0_.network_config as network28_20_0_,
+        scenarioco0_.parent_config_id as parent_46_20_0_,
+        scenarioco0_.priority as priorit29_20_0_,
+        scenarioco0_.project_id as project30_20_0_,
+        scenarioco0_.ramp_down_minutes as ramp_do31_20_0_,
+        scenarioco0_.ramp_up_minutes as ramp_up32_20_0_,
+        scenarioco0_.resource_requirements as resourc33_20_0_,
+        scenarioco0_.scenario_id as scenari34_20_0_,
+        scenarioco0_.status as status35_20_0_,
+        scenarioco0_.steady_state_minutes as steady_36_20_0_,
+        scenarioco0_.tags as tags37_20_0_,
+        scenarioco0_.target_environment as target_38_20_0_,
+        scenarioco0_.target_success_rate as target_39_20_0_,
+        scenarioco0_.target_throughput as target_40_20_0_,
+        scenarioco0_.test_data_config as test_da41_20_0_,
+        scenarioco0_.type as type42_20_0_,
+        scenarioco0_.updated_at as updated43_20_0_,
+        scenarioco0_.validation_message as validat44_20_0_,
+        scenarioco0_.validation_status as validat45_20_0_ 
+    from
+        scenario_configs scenarioco0_ 
+    where
+        scenarioco0_.id=?
+Hibernate: 
+    select
+        count(scenariost0_.id)>0 as col_0_0_ 
+    from
+        scenario_steps scenariost0_ 
+    where
+        scenariost0_.scenario_config_id=? 
+        and scenariost0_.step_order=?
+Hibernate: 
+    select
+        count(scenariost0_.id)>0 as col_0_0_ 
+    from
+        scenario_steps scenariost0_ 
+    where
+        scenariost0_.scenario_config_id=? 
+        and scenariost0_.name=?
+Hibernate: 
+    insert 
+    into
+        scenario_steps
+        (id, content_type, created_at, custom_metrics, custom_properties, data_parameters, data_source, delay_after_seconds, delay_before_seconds, description, enable_monitoring, execution_condition, execution_percentage, expected_status_code, form_parameters, http_method, name, notes, parameterization, path_parameters, post_script, pre_script, query_parameters, request_body, request_headers, request_url, response_assertions, response_extractors, retry_condition, retry_count, retry_interval_seconds, scenario_config_id, script_language, skip_on_failure, status, step_order, stop_on_failure, tags, think_time_seconds, timeout_seconds, type, updated_at, weight) 
+    values
+        (default, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+2025-10-21 15:48:05.329  INFO 67135 --- [nio-8080-exec-4] c.p.service.ScenarioStepService          : Successfully created scenario step with ID: 1
+2025-10-21 15:48:05.335 DEBUG 67135 --- [nio-8080-exec-4] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/json, application/*+json]
+2025-10-21 15:48:05.335 DEBUG 67135 --- [nio-8080-exec-4] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [com.performance.model.ScenarioStep@23326ec7]
+2025-10-21 15:48:05.336 DEBUG 67135 --- [nio-8080-exec-4] o.s.web.servlet.DispatcherServlet        : Completed 201 CREATED
+2025-10-21 15:48:24.105 DEBUG 67135 --- [nio-8080-exec-6] o.s.web.servlet.DispatcherServlet        : POST "/api/scenario-steps", parameters={}
+2025-10-21 15:48:24.106 TRACE 67135 --- [nio-8080-exec-6] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.performance.controller.ScenarioStepController#createScenarioStep(ScenarioStep)
+2025-10-21 15:48:24.111 DEBUG 67135 --- [nio-8080-exec-6] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.performance.model.ScenarioStep@1d244e78]
+2025-10-21 15:48:24.111  INFO 67135 --- [nio-8080-exec-6] c.p.controller.ScenarioStepController    : Creating scenario step: 测试步骤2
+2025-10-21 15:48:24.112  INFO 67135 --- [nio-8080-exec-6] c.p.service.ScenarioStepService          : Creating scenario step: 测试步骤2
+2025-10-21 15:48:24.113 ERROR 67135 --- [nio-8080-exec-6] c.p.controller.ScenarioStepController    : Create scenario step failed: 场景配置ID不能为空
+2025-10-21 15:48:24.114 DEBUG 67135 --- [nio-8080-exec-6] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'text/plain', given [*/*] and supported [text/plain, */*, text/plain, */*, application/json, application/*+json, application/json, application/*+json]
+2025-10-21 15:48:24.115 DEBUG 67135 --- [nio-8080-exec-6] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing ["创建失败: 场景配置ID不能为空"]
+2025-10-21 15:48:24.116 DEBUG 67135 --- [nio-8080-exec-6] o.s.web.servlet.DispatcherServlet        : Completed 400 BAD_REQUEST
+2025-10-21 15:49:20.687 DEBUG 67135 --- [nio-8080-exec-7] o.s.web.servlet.DispatcherServlet        : POST "/api/scenario-steps", parameters={}
+2025-10-21 15:49:20.690 TRACE 67135 --- [nio-8080-exec-7] s.w.s.m.m.a.RequestMappingHandlerMapping : Mapped to com.performance.controller.ScenarioStepController#createScenarioStep(ScenarioStep)
+2025-10-21 15:49:20.691 DEBUG 67135 --- [nio-8080-exec-7] m.m.a.RequestResponseBodyMethodProcessor : Read "application/json;charset=UTF-8" to [com.performance.model.ScenarioStep@6db56c1f]
+2025-10-21 15:49:20.691  INFO 67135 --- [nio-8080-exec-7] c.p.controller.ScenarioStepController    : Creating scenario step: 测试步骤3
+2025-10-21 15:49:20.692  INFO 67135 --- [nio-8080-exec-7] c.p.service.ScenarioStepService          : Creating scenario step: 测试步骤3
+Hibernate: 
+    select
+        scenarioco0_.id as id1_20_0_,
+        scenarioco0_.advanced_settings as advanced2_20_0_,
+        scenarioco0_.alert_rules as alert_ru3_20_0_,
+        scenarioco0_.base_url as base_url4_20_0_,
+        scenarioco0_.category as category5_20_0_,
+        scenarioco0_.concurrent_users as concurre6_20_0_,
+        scenarioco0_.config_code as config_c7_20_0_,
+        scenarioco0_.created_at as created_8_20_0_,
+        scenarioco0_.creator as creator9_20_0_,
+        scenarioco0_.custom_params as custom_10_20_0_,
+        scenarioco0_.data_cleanup as data_cl11_20_0_,
+        scenarioco0_.data_isolation as data_is12_20_0_,
+        scenarioco0_.description as descrip13_20_0_,
+        scenarioco0_.duration_minutes as duratio14_20_0_,
+        scenarioco0_.enable_monitoring as enable_15_20_0_,
+        scenarioco0_.environment_variables as environ16_20_0_,
+        scenarioco0_.execution_count as executi17_20_0_,
+        scenarioco0_.is_template as is_temp18_20_0_,
+        scenarioco0_.last_execution_result as last_ex19_20_0_,
+        scenarioco0_.last_execution_time as last_ex20_20_0_,
+        scenarioco0_.load_generator_count as load_ge21_20_0_,
+        scenarioco0_.load_generator_type as load_ge22_20_0_,
+        scenarioco0_.maintainer as maintai23_20_0_,
+        scenarioco0_.max_error_rate as max_err24_20_0_,
+        scenarioco0_.max_response_time as max_res25_20_0_,
+        scenarioco0_.monitoring_config as monitor26_20_0_,
+        scenarioco0_.name as name27_20_0_,
+        scenarioco0_.network_config as network28_20_0_,
+        scenarioco0_.parent_config_id as parent_46_20_0_,
+        scenarioco0_.priority as priorit29_20_0_,
+        scenarioco0_.project_id as project30_20_0_,
+        scenarioco0_.ramp_down_minutes as ramp_do31_20_0_,
+        scenarioco0_.ramp_up_minutes as ramp_up32_20_0_,
+        scenarioco0_.resource_requirements as resourc33_20_0_,
+        scenarioco0_.scenario_id as scenari34_20_0_,
+        scenarioco0_.status as status35_20_0_,
+        scenarioco0_.steady_state_minutes as steady_36_20_0_,
+        scenarioco0_.tags as tags37_20_0_,
+        scenarioco0_.target_environment as target_38_20_0_,
+        scenarioco0_.target_success_rate as target_39_20_0_,
+        scenarioco0_.target_throughput as target_40_20_0_,
+        scenarioco0_.test_data_config as test_da41_20_0_,
+        scenarioco0_.type as type42_20_0_,
+        scenarioco0_.updated_at as updated43_20_0_,
+        scenarioco0_.validation_message as validat44_20_0_,
+        scenarioco0_.validation_status as validat45_20_0_ 
+    from
+        scenario_configs scenarioco0_ 
+    where
+        scenarioco0_.id=?
+Hibernate: 
+    select
+        count(scenariost0_.id)>0 as col_0_0_ 
+    from
+        scenario_steps scenariost0_ 
+    where
+        scenariost0_.scenario_config_id=? 
+        and scenariost0_.step_order=?
+Hibernate: 
+    select
+        count(scenariost0_.id)>0 as col_0_0_ 
+    from
+        scenario_steps scenariost0_ 
+    where
+        scenariost0_.scenario_config_id=? 
+        and scenariost0_.name=?
+Hibernate: 
+    insert 
+    into
+        scenario_steps
+        (id, content_type, created_at, custom_metrics, custom_properties, data_parameters, data_source, delay_after_seconds, delay_before_seconds, description, enable_monitoring, execution_condition, execution_percentage, expected_status_code, form_parameters, http_method, name, notes, parameterization, path_parameters, post_script, pre_script, query_parameters, request_body, request_headers, request_url, response_assertions, response_extractors, retry_condition, retry_count, retry_interval_seconds, scenario_config_id, script_language, skip_on_failure, status, step_order, stop_on_failure, tags, think_time_seconds, timeout_seconds, type, updated_at, weight) 
+    values
+        (default, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+2025-10-21 15:49:20.699  INFO 67135 --- [nio-8080-exec-7] c.p.service.ScenarioStepService          : Successfully created scenario step with ID: 2
+2025-10-21 15:49:20.700 DEBUG 67135 --- [nio-8080-exec-7] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Using 'application/json', given [*/*] and supported [application/json, application/*+json, application/json, application/*+json]
+2025-10-21 15:49:20.701 DEBUG 67135 --- [nio-8080-exec-7] o.s.w.s.m.m.a.HttpEntityMethodProcessor  : Writing [com.performance.model.ScenarioStep@6db56c1f]
+2025-10-21 15:49:20.704 DEBUG 67135 --- [nio-8080-exec-7] o.s.web.servlet.DispatcherServlet        : Completed 201 CREATED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  16:48 min
+[INFO] Finished at: 2025-10-21T16:00:44+08:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.springframework.boot:spring-boot-maven-plugin:2.7.14:run (default-cli) on project performance-test-platform: Application finished with exit code: 137 -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoExecutionException

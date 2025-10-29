@@ -1,32 +1,12 @@
 <template>
   <div class="test-plan-list">
     <div class="header">
-      <h2>压测计划管理</h2>
-      <el-button type="primary" @click="handleCreate">创建压测计划</el-button>
+      <h2>测试计划列表</h2>
+      <el-button type="primary" @click="handleCreate">创建测试计划</el-button>
     </div>
     
-    <el-table :data="testPlans" v-loading="loading" style="width: 100%">
-      <el-table-column prop="id" label="ID" width="80" />
-      <el-table-column prop="name" label="计划名称" width="150" />
-      <el-table-column prop="projectName" label="所属项目" width="120">
-        <template #default="scope">
-          {{ getProjectName(scope.row.projectId) }}
-        </template>
-      </el-table-column>
-      <el-table-column prop="monitorUrl" label="监控URL" width="150" />
-      <el-table-column prop="executor" label="执行人" width="100" />
-      <!-- 新增关联测试场景列 -->
-      <el-table-column label="测试场景" width="120">
-        <template #default="scope">
-          {{ getScenarioName(scope.row.scenarioId) }}
-        </template>
-      </el-table-column>
-      <!-- 新增关联场景配置列 -->
-      <el-table-column label="场景配置" width="120">
-        <template #default="scope">
-          {{ getScenarioConfigName(scope.row.scenarioConfigId) }}
-        </template>
-      </el-table-column>
+    <el-table :data="testPlans" style="width: 100%" v-loading="loading">
+      <el-table-column prop="name" label="计划名称" width="200" />
       <el-table-column prop="status" label="状态" width="100">
         <template #default="scope">
           <el-tag :type="getStatusTagType(scope.row.status)">
@@ -34,7 +14,22 @@
           </el-tag>
         </template>
       </el-table-column>
-      <el-table-column prop="createdAt" label="创建时间" width="180" />
+      <el-table-column prop="scenarioId" label="测试场景" width="150">
+        <template #default="scope">
+          {{ getScenarioName(scope.row.scenarioId) }}
+        </template>
+      </el-table-column>
+      <el-table-column prop="scenarioConfigId" label="场景配置" width="150">
+        <template #default="scope">
+          {{ getScenarioConfigName(scope.row.scenarioConfigId) }}
+        </template>
+      </el-table-column>
+      <el-table-column prop="executor" label="执行人" width="120" />
+      <el-table-column prop="createdAt" label="创建时间" width="180">
+        <template #default="scope">
+          {{ formatDateTime(scope.row.createdAt) }}
+        </template>
+      </el-table-column>
       <el-table-column label="操作" width="200" fixed="right">
         <template #default="scope">
           <el-button size="small" @click="handleView(scope.row)">查看</el-button>
@@ -54,6 +49,7 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import { TestPlan, TestStatus } from '@/types/test'
 import * as testApi from '@/api/test'
 import * as scenarioApi from '@/api/scenario'
+import { formatDateTime } from '@/utils/dateUtils'
 
 const router = useRouter()
 const testPlans = ref<TestPlan[]>([])

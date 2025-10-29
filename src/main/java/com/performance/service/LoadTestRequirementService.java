@@ -3,13 +3,18 @@ package com.performance.service;
 import com.performance.model.LoadTestRequirement;
 import com.performance.model.LoadTestRequirement.RequirementStatus;
 import com.performance.model.LoadTestRequirement.RequirementType;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+
+// 添加分页相关的导入
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
+// 添加DTO导入
+import com.performance.dto.LoadTestRequirementDTO;
 
 /**
  * 压测需求管理Service接口
@@ -18,11 +23,23 @@ public interface LoadTestRequirementService {
     
     /**
      * 创建压测需求
+     * @param requirement 压测需求对象
+     * @return 创建的压测需求
      */
     LoadTestRequirement createRequirement(LoadTestRequirement requirement);
     
     /**
+     * 创建压测需求（从DTO）
+     * @param requirementDTO 压测需求DTO对象
+     * @return 创建的压测需求
+     */
+    LoadTestRequirement createRequirementFromDTO(LoadTestRequirementDTO requirementDTO);
+    
+    /**
      * 更新压测需求
+     * @param id 需求ID
+     * @param requirement 压测需求对象
+     * @return 更新后的压测需求
      */
     LoadTestRequirement updateRequirement(Long id, LoadTestRequirement requirement);
     

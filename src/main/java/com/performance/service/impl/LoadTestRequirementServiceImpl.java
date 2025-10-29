@@ -3,7 +3,9 @@ package com.performance.service.impl;
 import com.performance.model.LoadTestRequirement;
 import com.performance.model.LoadTestRequirement.RequirementStatus;
 import com.performance.model.LoadTestRequirement.RequirementType;
+import com.performance.model.Project;
 import com.performance.repository.LoadTestRequirementRepository;
+import com.performance.repository.ProjectRepository;
 import com.performance.service.LoadTestRequirementService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,6 +14,9 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+// 添加DTO导入
+import com.performance.dto.LoadTestRequirementDTO;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -30,17 +35,27 @@ public class LoadTestRequirementServiceImpl implements LoadTestRequirementServic
     @Autowired
     private LoadTestRequirementRepository requirementRepository;
     
+    @Autowired
+    private ProjectRepository projectRepository;
+    
     @Override
     public LoadTestRequirement createRequirement(LoadTestRequirement requirement) {
         logger.info("Creating load test requirement: {}", requirement.getName());
         
+        // 预处理：如果提供了projectId但没有设置project对象，则根据projectId查找并设置project对象
+        if (requirement.getProjectId() != null && requirement.getProject() == null) {
+            projectRepository.findById(requirement.getProjectId()).ifPresent(requirement::setProject);
+        }
+        
+        // 预处理：生成需求编号（如果未提供）
+        if (requirement.getRequirementCode() == null || requirement.getRequirementCode().isEmpty()) {
+            if (requirement.getProject() != null) {
+                requirement.setRequirementCode(generateRequirementCode(requirement.getProject().getId()));
+            }
+        }
+        
         // 验证必填字段
         validateRequirement(requirement);
-        
-        // 生成需求编号（如果未提供）
-        if (requirement.getRequirementCode() == null || requirement.getRequirementCode().isEmpty()) {
-            requirement.setRequirementCode(generateRequirementCode(requirement.getProject().getId()));
-        }
         
         // 验证需求编号唯一性
         if (!isRequirementCodeUnique(requirement.getRequirementCode())) {
@@ -57,6 +72,43 @@ public class LoadTestRequirementServiceImpl implements LoadTestRequirementServic
         logger.info("Created load test requirement with ID: {}", savedRequirement.getId());
         
         return savedRequirement;
+    }
+    
+    @Override
+    public LoadTestRequirement createRequirementFromDTO(LoadTestRequirementDTO requirementDTO) {
+        // 将DTO转换为实体对象
+        LoadTestRequirement requirement = new LoadTestRequirement();
+        requirement.setName(requirementDTO.getName());
+        requirement.setDescription(requirementDTO.getDescription());
+        requirement.setRequester(requirementDTO.getRequester());
+        requirement.setDepartment(requirementDTO.getDepartment());
+        requirement.setExpectedStartTime(requirementDTO.getExpectedStartTime());
+        requirement.setExpectedEndTime(requirementDTO.getExpectedEndTime());
+        requirement.setPriority(requirementDTO.getPriority());
+        requirement.setStatus(requirementDTO.getStatus());
+        requirement.setType(requirementDTO.getType());
+        requirement.setTargetSystem(requirementDTO.getTargetSystem());
+        requirement.setTestObjectives(requirementDTO.getTestObjectives());
+        requirement.setAcceptanceCriteria(requirementDTO.getAcceptanceCriteria());
+        requirement.setTechnicalRequirements(requirementDTO.getTechnicalRequirements());
+        requirement.setEnvironmentRequirements(requirementDTO.getEnvironmentRequirements());
+        requirement.setDataRequirements(requirementDTO.getDataRequirements());
+        requirement.setRiskAssessment(requirementDTO.getRiskAssessment());
+        requirement.setAssignee(requirementDTO.getAssignee());
+        requirement.setReviewer(requirementDTO.getReviewer());
+        requirement.setReviewedAt(requirementDTO.getReviewedAt());
+        requirement.setReviewComments(requirementDTO.getReviewComments());
+        requirement.setApprovedAt(requirementDTO.getApprovedAt());
+        requirement.setApprover(requirementDTO.getApprover());
+        requirement.setApprovalComments(requirementDTO.getApprovalComments());
+        
+        // 设置projectId，让后续处理逻辑处理转换为project对象
+        if (requirementDTO.getProjectId() != null) {
+            requirement.setProjectId(requirementDTO.getProjectId());
+        }
+        
+        // 调用原有的创建方法
+        return createRequirement(requirement);
     }
     
     @Override
@@ -468,7 +520,8 @@ public class LoadTestRequirementServiceImpl implements LoadTestRequirementServic
             throw new IllegalArgumentException("需求名称不能为空");
         }
         
-        if (requirement.getProject() == null) {
+        // 检查是否提供了project对象或projectId
+        if (requirement.getProject() == null && requirement.getProjectId() == null) {
             throw new IllegalArgumentException("所属项目不能为空");
         }
         

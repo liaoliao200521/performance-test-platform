@@ -1,3 +1,33 @@
+// 分页响应接口
+export interface PageResponse<T> {
+  content: T[]
+  pageable: {
+    pageNumber: number
+    pageSize: number
+    sort: {
+      sorted: boolean
+      unsorted: boolean
+      empty: boolean
+    }
+    offset: number
+    paged: boolean
+    unpaged: boolean
+  }
+  totalPages: number
+  totalElements: number
+  last: boolean
+  size: number
+  number: number
+  sort: {
+    sorted: boolean
+    unsorted: boolean
+    empty: boolean
+  }
+  first: boolean
+  numberOfElements: number
+  empty: boolean
+}
+
 export interface ScenarioConfig {
   id?: number
   name: string
@@ -34,6 +64,8 @@ export interface ScenarioConfig {
   alertRules?: string
   customParams?: string
   advancedSettings?: string
+  testScriptId?: number // 关联的测试脚本ID
+  testScriptType?: 'NONE' | 'UPLOAD' | 'CONFIG' // 测试脚本类型
   executionCount?: number
   lastExecutionTime?: string
   lastExecutionResult?: string

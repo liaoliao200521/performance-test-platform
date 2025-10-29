@@ -1,12 +1,15 @@
 import { createRouter, createWebHistory, RouteRecordRaw } from 'vue-router'
 import Dashboard from '@/views/dashboard/Dashboard.vue'
 import TaskList from '@/views/task/TaskList.vue'
-import TaskForm from '@/views/task/TaskForm.vue'
+// 删除了 TaskForm 导入
+import TaskWizard from '@/views/task/TaskWizard.vue'
+import TaskDetail from '@/views/task/TaskDetail.vue'
 import RequirementList from '@/views/requirement/RequirementList.vue'
 import RequirementForm from '@/views/requirement/RequirementForm.vue'
 import ScenarioList from '@/views/scenario/ScenarioList.vue'
-import ScenarioForm from '@/views/scenario/ScenarioForm.vue'
+// 删除了 ScenarioForm 导入
 import ScenarioDetail from '@/views/scenario/ScenarioDetail.vue'
+import ScenarioConfigWizard from '@/views/scenario/ScenarioConfigWizard.vue'
 import ProjectList from '@/views/project/ProjectList.vue'
 import ProjectForm from '@/views/project/ProjectForm.vue'
 import Test from '@/views/Test.vue'
@@ -34,15 +37,23 @@ const routes: Array<RouteRecordRaw> = [
     name: 'TaskList',
     component: TaskList
   },
+  // 删除了 /tasks/create 路由
   {
-    path: '/tasks/create',
-    name: 'TaskCreate',
-    component: TaskForm
+    path: '/tasks/wizard',
+    name: 'TaskWizard',
+    component: TaskWizard
   },
+  // 修改了 /tasks/edit/:id 路由，使用 TaskWizard 代替 TaskForm
   {
     path: '/tasks/edit/:id',
     name: 'TaskEdit',
-    component: TaskForm,
+    component: TaskWizard,
+    props: true
+  },
+  {
+    path: '/tasks/detail/:id',
+    name: 'TaskDetail',
+    component: TaskDetail,
     props: true
   },
   {
@@ -66,21 +77,29 @@ const routes: Array<RouteRecordRaw> = [
     name: 'ScenarioList',
     component: ScenarioList
   },
-  {
-    path: '/scenarios/create',
-    name: 'ScenarioCreate',
-    component: ScenarioForm
-  },
+  // 删除了 /scenarios/create 路由
   {
     path: '/scenarios/edit/:id',
     name: 'ScenarioEdit',
-    component: ScenarioForm,
+    // 修改了 /scenarios/edit/:id 路由，使用 ScenarioConfigWizard 代替 ScenarioForm
+    component: ScenarioConfigWizard,
     props: true
   },
   {
     path: '/scenarios/detail/:id',
     name: 'ScenarioDetail',
     component: ScenarioDetail,
+    props: true
+  },
+  {
+    path: '/scenarios/wizard',
+    name: 'ScenarioConfigWizard',
+    component: ScenarioConfigWizard
+  },
+  {
+    path: '/scenarios/wizard/:id',
+    name: 'ScenarioConfigWizardEdit',
+    component: ScenarioConfigWizard,
     props: true
   },
   {

@@ -8,9 +8,11 @@ com/performance/service/impl/ScriptTemplateServiceImpl$1.class
 com/performance/service/LoadTestTaskService.class
 com/performance/service/TestReportService.class
 com/performance/engine/monitor/ExecutionMonitorService$ExecutionMonitorData.class
+com/performance/service/TaskQueueService.class
 com/performance/service/ExperienceRepositoryService$ExperienceStatistics.class
 com/performance/service/impl/TestScriptServiceImpl.class
 com/performance/repository/RoleRepository.class
+com/performance/dto/ScenarioConfigDTO.class
 com/performance/controller/node/NodeExecutionController.class
 com/performance/model/LoadTestRequirement$RequirementType.class
 com/performance/model/User.class
@@ -99,9 +101,11 @@ com/performance/service/InternalAuthService.class
 com/performance/controller/UserController.class
 com/performance/model/Project.class
 com/performance/service/TestExecutionResultService.class
+com/performance/engine/jmx/JmxScriptGenerator.class
 com/performance/config/SwaggerUIConfig.class
 com/performance/model/PerformanceTrend$TrendStatistics.class
 com/performance/service/ScenarioVariableService$1.class
+com/performance/service/TaskExecutionHelper.class
 com/performance/report/PerformanceReport$ReportType.class
 com/performance/model/ScenarioConfig.class
 com/performance/controller/TestScenarioController.class
@@ -110,15 +114,18 @@ com/performance/model/LoadTestTask$TaskType.class
 com/performance/model/RiskResponse.class
 com/performance/controller/TestScriptController.class
 com/performance/engine/manager/ExecutionEngineManager.class
+com/performance/dto/ApprovalStepDTO.class
 com/performance/controller/ScriptTemplateController.class
 com/performance/model/PerformanceComparison$PerformanceChangeDistribution.class
 com/performance/repository/LoadTestTaskRepository.class
+com/performance/dto/LoadTestTaskDTO.class
 com/performance/controller/ApprovalController.class
 com/performance/model/ApprovalStep$StepStatus.class
 com/performance/engine/impl/JMeterExecutionEngine.class
 com/performance/report/ReportTemplate.class
 com/performance/engine/manager/DistributedExecutionManager.class
 com/performance/controller/ExperienceRepositoryController.class
+com/performance/dto/RiskAssessmentDTO.class
 com/performance/service/impl/LoadTestRequirementServiceImpl.class
 com/performance/model/ScenarioVariable$VariableScope.class
 com/performance/engine/AbstractExecutionEngine.class
@@ -129,10 +136,12 @@ com/performance/service/MonitorRuleService.class
 com/performance/engine/ExecutionEngine.class
 com/performance/model/RiskAssessment.class
 com/performance/service/impl/ApprovalServiceImpl.class
+com/performance/dto/ApprovalProcessDTO.class
 com/performance/controller/PerformanceTrendController.class
 com/performance/service/impl/UserServiceImpl.class
 com/performance/repository/TestScriptRepository.class
 com/performance/model/TestCaseResult.class
+com/performance/controller/TaskExecutionController.class
 com/performance/model/MonitorRule$RuleType.class
 com/performance/controller/DistributedExecutionController.class
 com/performance/model/ScenarioStep$StepType.class
@@ -160,6 +169,7 @@ com/performance/model/PerformanceComparison$ComparisonType.class
 com/performance/engine/monitor/ExecutionMonitorService$MonitorEvent.class
 com/performance/engine/manager/ExecutionEngineManager$ExecutionSummary.class
 com/performance/service/TestExecutionResultService$ResponseTimeDistribution.class
+com/performance/dto/ProjectDTO.class
 com/performance/service/impl/RoleServiceImpl.class
 com/performance/service/TestScriptService.class
 com/performance/service/RiskManagementService.class
@@ -173,6 +183,7 @@ com/performance/service/impl/MonitoringServiceImpl.class
 com/performance/model/StorageFile$FileType.class
 com/performance/model/NotificationMethod.class
 com/performance/engine/config/ExecutionConfig.class
+com/performance/config/JacksonConfig.class
 com/performance/service/ApprovalService.class
 com/performance/model/ScriptTemplate$TemplateStatus.class
 com/performance/controller/ScenarioConfigController.class
@@ -207,6 +218,7 @@ com/performance/controller/TestCaseInstanceController.class
 com/performance/engine/monitor/ExecutionMonitorService$2.class
 com/performance/model/RollbackPlan.class
 com/performance/model/TestScript$ScriptType.class
+com/performance/service/TaskQueueService$TaskQueueItem.class
 com/performance/service/impl/AlertServiceImpl.class
 com/performance/controller/ScenarioVariableController.class
 com/performance/controller/node/NodeController$NodeIdRequest.class
@@ -224,6 +236,7 @@ com/performance/model/PerformanceMetric.class
 com/performance/service/UserService.class
 com/performance/repository/ScriptTemplateRepository.class
 com/performance/repository/RiskResponseRepository.class
+com/performance/dto/RollbackPlanDTO.class
 com/performance/model/ScenarioStep$StepStatus.class
 com/performance/model/RiskResponse$ResponseType.class
 com/performance/model/ApprovalProcess$ApprovalType.class
@@ -237,6 +250,7 @@ com/performance/service/ScenarioStepService.class
 com/performance/util/MetricUtils.class
 com/performance/model/StorageFile.class
 com/performance/engine/ExecutionEngine$ExecutionMetrics.class
+com/performance/model/OnCreate.class
 com/performance/service/ExperienceRepositoryService.class
 com/performance/config/SpringFoxWebMvcConfig.class
 com/performance/engine/result/ExecutionResult$ExecutionSummary.class
@@ -271,6 +285,7 @@ com/performance/service/impl/MonitorConfigServiceImpl.class
 com/performance/config/DistributedExecutionConfig$DistributedNode.class
 com/performance/config/SecurityConfig.class
 com/performance/controller/node/NodeController$NodeAvailabilityRequest.class
+com/performance/dto/LoadTestRequirementDTO.class
 com/performance/dto/TestPlanDTO.class
 com/performance/model/ApprovalProcess$ProcessStatus.class
 com/performance/service/impl/TestServiceImpl.class
@@ -285,6 +300,7 @@ com/performance/controller/RiskManagementController.class
 com/performance/repository/ReportTemplateRepository.class
 com/performance/service/impl/MonitorRuleServiceImpl.class
 com/performance/model/PerformanceTrend$TrendStrengthStatistics.class
+com/performance/engine/jmx/JmxScriptGenerator$1.class
 com/performance/repository/ScenarioStepRepository.class
 com/performance/repository/PerformanceMetricRepository.class
 com/performance/engine/factory/ExecutionEngineFactory.class
@@ -298,4 +314,5 @@ com/performance/service/MonitorConfigService$ValidationResult.class
 com/performance/model/LoadTestTask$TaskStatus.class
 com/performance/service/MonitorConfigService.class
 com/performance/service/ProjectService.class
+com/performance/service/impl/TaskExecutionHelperImpl.class
 com/performance/model/PerformanceComparison.class

@@ -1,58 +1,21 @@
 <template>
   <div class="test-scenario-list">
-    <div class="test-scenario-list-header">
+    <div class="header">
       <h2>测试场景列表</h2>
       <el-button type="primary" @click="handleCreate">创建测试场景</el-button>
     </div>
     
-    <div class="test-scenario-list-filters">
-      <el-form :inline="true" :model="filters" class="filter-form">
-        <el-form-item label="场景名称">
-          <el-input v-model="filters.name" placeholder="请输入场景名称" clearable />
-        </el-form-item>
-        <el-form-item label="项目">
-          <el-select v-model="filters.projectId" placeholder="请选择项目" clearable>
-            <el-option
-              v-for="project in projects"
-              :key="project.id"
-              :label="project.name"
-              :value="project.id"
-            />
-          </el-select>
-        </el-form-item>
-        <el-form-item label="分类">
-          <el-input v-model="filters.category" placeholder="请输入分类" clearable />
-        </el-form-item>
-        <el-form-item label="风险等级">
-          <el-select v-model="filters.riskLevel" placeholder="请选择风险等级" clearable>
-            <el-option label="低" value="LOW" />
-            <el-option label="中" value="MEDIUM" />
-            <el-option label="高" value="HIGH" />
-            <el-option label="严重" value="CRITICAL" />
-          </el-select>
-        </el-form-item>
-        <el-form-item label="启用状态">
-          <el-select v-model="filters.enabled" placeholder="请选择状态" clearable>
-            <el-option label="启用" :value="true" />
-            <el-option label="禁用" :value="false" />
-          </el-select>
-        </el-form-item>
-        <el-form-item>
-          <el-button type="primary" @click="handleSearch">查询</el-button>
-          <el-button @click="handleReset">重置</el-button>
-        </el-form-item>
-      </el-form>
-    </div>
+    <TestScenarioFilter 
+      :projects="projects"
+      :filters="filters"
+      @search="handleSearch"
+      @reset="handleReset"
+    />
     
-    <div class="test-scenario-list-content">
+    <div class="content">
       <el-table :data="scenarios" style="width: 100%" v-loading="loading">
-        <el-table-column prop="name" label="场景名称" width="150" />
+        <el-table-column prop="name" label="场景名称" width="200" />
         <el-table-column prop="category" label="分类" width="120" />
-        <el-table-column prop="projectName" label="所属项目" width="120">
-          <template #default="scope">
-            {{ getProjectName(scope.row.projectId) }}
-          </template>
-        </el-table-column>
         <el-table-column prop="riskLevel" label="风险等级" width="100">
           <template #default="scope">
             <el-tag :type="getRiskLevelType(scope.row.riskLevel)">
@@ -60,9 +23,14 @@
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="priority" label="优先级" width="100">
+        <el-table-column prop="priority" label="优先级" width="80">
           <template #default="scope">
-            <el-rate v-model="scope.row.priority" :max="5" disabled />
+            <el-rate v-model="scope.row.priority" disabled />
+          </template>
+        </el-table-column>
+        <el-table-column prop="projectId" label="归属项目" width="120">
+          <template #default="scope">
+            {{ getProjectName(scope.row.projectId) }}
           </template>
         </el-table-column>
         <el-table-column prop="enabled" label="状态" width="80">
@@ -73,7 +41,11 @@
           </template>
         </el-table-column>
         <el-table-column prop="creator" label="创建人" width="100" />
-        <el-table-column prop="createdAt" label="创建时间" width="180" />
+        <el-table-column prop="createdAt" label="创建时间" width="180">
+          <template #default="scope">
+            {{ formatDateTime(scope.row.createdAt) }}
+          </template>
+        </el-table-column>
         <el-table-column label="操作" width="250" fixed="right">
           <template #default="scope">
             <el-button size="small" @click="handleView(scope.row)">查看</el-button>
@@ -103,9 +75,11 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
+import TestScenarioFilter from '@/components/scenario/TestScenarioFilter.vue'
 import { TestScenario } from '@/types/scenario'
 import * as scenarioApi from '@/api/scenario'
 import * as projectApi from '@/api/project'
+import { formatDateTime } from '@/utils/dateUtils'
 
 const router = useRouter()
 
@@ -288,27 +262,23 @@ onMounted(() => {
   padding: 20px;
 }
 
-.test-scenario-list-header {
+.header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 20px;
 }
 
-.test-scenario-list-header h2 {
+.header h2 {
   font-size: 24px;
   color: #333;
 }
 
-.test-scenario-list-filters {
-  margin-bottom: 20px;
+.content {
+  background: white;
   padding: 20px;
-  background-color: #f5f7fa;
   border-radius: 4px;
-}
-
-.filter-form .el-form-item {
-  margin-right: 20px;
+  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
 }
 
 .pagination-container {

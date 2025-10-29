@@ -20,7 +20,11 @@
             <el-tag :type="getStatusType(scope.row.status)">{{ scope.row.status }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="createdAt" label="创建时间" />
+        <el-table-column prop="createdAt" label="创建时间">
+          <template #default="scope">
+            {{ formatDateTime(scope.row.createdAt) }}
+          </template>
+        </el-table-column>
         <el-table-column label="操作" width="200">
           <template #default="scope">
             <el-button size="small" @click="handleEdit(scope.row)">编辑</el-button>
@@ -52,6 +56,7 @@ import { ElMessage, ElMessageBox } from 'element-plus'
 import ProjectFilter from '@/components/project/ProjectFilter.vue'
 import { Project } from '@/types/project'
 import * as projectApi from '@/api/project'
+import { formatDateTime } from '@/utils/dateUtils'
 
 const router = useRouter()
 
@@ -109,7 +114,7 @@ const handleView = (project: Project) => {
 
 // 处理删除项目
 const handleDelete = (project: Project) => {
-  ElMessageBox.confirm(`确定要删除项目 "${project.name}" 吗？`, '提示', {
+  ElMessageBox.confirm(`确定要删除项目 "${project.name}" 含？`, '提示', {
     confirmButtonText: '确定',
     cancelButtonText: '取消',
     type: 'warning'

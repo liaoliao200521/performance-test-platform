@@ -1,9 +1,6 @@
 import axios from 'axios'
 import { Project } from '@/types/project'
 
-// 由于后端没有提供Project的API，这里我们创建一个模拟的API
-// 在实际项目中，您需要根据后端API进行调整
-
 const API_BASE_URL = '/api/projects'
 
 // 创建项目
